@@ -1,4 +1,4 @@
-import { CalendarCheckIcon, ChevronRightIcon, PlugIcon } from "lucide-react";
+import { ChevronRightIcon, ClipboardListIcon, PlugIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { data, href, Link } from "react-router";
 
@@ -132,7 +132,7 @@ export default function BookingsRoute({
 
       {bookings.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-16 text-center">
-          <CalendarCheckIcon
+          <ClipboardListIcon
             aria-hidden="true"
             className="size-10 text-muted-foreground"
           />
