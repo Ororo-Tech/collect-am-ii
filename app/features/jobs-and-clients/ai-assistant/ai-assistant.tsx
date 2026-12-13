@@ -151,7 +151,7 @@ export function AIAssistant({
 
         {contextualActions.length > 0 && (
           <div className="mt-4 space-y-2">
-            <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">
+            <p className="text-ink-muted text-label-caps uppercase">
               Contextual Actions:
             </p>
             {contextualActions.map((action) => {

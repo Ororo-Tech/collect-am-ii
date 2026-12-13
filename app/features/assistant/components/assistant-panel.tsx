@@ -117,13 +117,12 @@ export function AssistantPanel({
       <Button
         aria-keyshortcuts="Meta+K Control+K"
         onClick={() => setOpen(true)}
-        size="sm"
         type="button"
         variant="outline"
       >
         <SparklesIcon aria-hidden="true" />
         <span className="hidden sm:inline">{t("open")}</span>
-        <kbd className="text-muted-foreground hidden font-mono text-[10px] lg:inline">
+        <kbd className="text-ink-muted hidden rounded-[5px] bg-surface-muted px-1.5 py-0.5 font-sans text-[11px] leading-none lg:inline">
           ⌘K
         </kbd>
       </Button>

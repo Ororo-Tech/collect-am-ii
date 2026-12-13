@@ -86,7 +86,7 @@ export default function EditProductRoute({
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h1 className="font-semibold text-2xl tracking-tight">
+            <h1 className="font-medium text-2xl tracking-tight">
               {product.name}
             </h1>
             {isArchived ? (

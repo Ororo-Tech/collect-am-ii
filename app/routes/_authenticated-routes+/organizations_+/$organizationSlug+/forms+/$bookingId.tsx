@@ -207,10 +207,7 @@ function PricedLines({
         </ul>
       )}
       {quote.unmatched.map((item) => (
-        <p
-          className="text-amber-700 text-xs dark:text-amber-400"
-          key={item.question}
-        >
+        <p className="text-warning-ink text-xs" key={item.question}>
           {t("unmatched", { answer: item.answer, question: item.question })}
         </p>
       ))}
@@ -331,7 +328,7 @@ export default function BookingRoute({
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-semibold text-2xl tracking-tight">{title}</h1>
+            <h1 className="font-medium text-2xl tracking-tight">{title}</h1>
             <BookingStatusBadge status={booking.status} />
           </div>
           <p className="text-muted-foreground text-sm">

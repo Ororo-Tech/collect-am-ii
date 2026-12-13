@@ -160,7 +160,7 @@ export default function BookingFormsRoute({
   return (
     <div className="mx-auto flex w-full max-w-[900px] flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
       <header className="space-y-1">
-        <h1 className="font-semibold text-2xl tracking-tight">{t("title")}</h1>
+        <h1 className="font-medium text-2xl tracking-tight">{t("title")}</h1>
         <p className="max-w-2xl text-muted-foreground">{t("description")}</p>
       </header>
 

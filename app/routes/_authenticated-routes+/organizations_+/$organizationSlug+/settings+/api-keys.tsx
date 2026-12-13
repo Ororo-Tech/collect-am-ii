@@ -139,7 +139,7 @@ export default function ApiKeysSettingsRoute({
       <div className="mx-auto w-full max-w-4xl space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <h2 className="leading-none font-semibold">{t("pageTitle")}</h2>
+            <h2 className="leading-none font-medium">{t("pageTitle")}</h2>
             <p className="text-muted-foreground text-sm">
               {t("description") ||
                 "Manage your organization's API keys for programmatic access."}

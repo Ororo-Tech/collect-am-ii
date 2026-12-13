@@ -143,7 +143,7 @@ export function BusinessDocuments({
     >
       <div className="flex items-center justify-between gap-2 px-2">
         <h2
-          className="text-muted-foreground text-xs font-medium uppercase tracking-wide"
+          className="text-ink-muted text-label-caps uppercase"
           id="business-documents"
         >
           {t("title")}

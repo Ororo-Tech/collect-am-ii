@@ -316,7 +316,7 @@ export default function JobsAndClientsRoute({
       <div className="bg-card text-card-foreground hidden h-screen w-80 shrink-0 border-l lg:block">
         <div className="flex h-full flex-col">
           <div className="border-b p-6 shrink-0">
-            <h2 className="text-xl font-semibold">AI Assistant</h2>
+            <h2 className="text-xl font-medium">AI Assistant</h2>
           </div>
           <div className="flex-1 min-h-0">
             <AIAssistant

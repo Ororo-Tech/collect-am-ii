@@ -716,7 +716,7 @@ export default function BuilderEditorRoute({
     return (
       <div className="flex flex-1 items-center justify-center p-8">
         <div className="text-center">
-          <h2 className="mb-2 font-semibold text-xl">Template not found</h2>
+          <h2 className="mb-2 font-medium text-xl">Template not found</h2>
           <p className="mb-4 text-muted-foreground">
             It may have been deleted.
           </p>
@@ -777,7 +777,7 @@ export default function BuilderEditorRoute({
             <h1 className="min-w-0 flex-1 md:max-w-72">
               <input
                 aria-label="Template name"
-                className="w-full min-w-0 truncate rounded-md border border-transparent bg-transparent px-2 py-1 font-semibold text-base outline-none transition-colors hover:border-input focus:border-ring focus:ring-2 focus:ring-ring/30"
+                className="w-full min-w-0 truncate rounded-md border border-transparent bg-transparent px-2 py-1 font-medium text-base outline-none transition-colors hover:border-input focus:border-ring focus:ring-2 focus:ring-ring/30"
                 data-testid="template-editor-title"
                 maxLength={120}
                 onBlur={(event) => {

@@ -82,7 +82,7 @@ export default function OrganizationMembersRoute({
     <div className="px-4 py-4 md:py-6 lg:px-6">
       <div className="@container/main mx-auto flex w-full max-w-5xl flex-col gap-y-6">
         <div className="flex flex-col gap-2">
-          <h2 className="leading-none font-semibold">{t("pageTitle")}</h2>
+          <h2 className="leading-none font-medium">{t("pageTitle")}</h2>
 
           <p className="text-muted-foreground text-sm">
             {teamMemberTable.currentUsersRole === "member"

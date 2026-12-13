@@ -762,7 +762,7 @@ export default function CheckoutPageEditRoute({
         </Button>
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold truncate">
+            <h1 className="text-2xl font-medium truncate">
               {checkoutPage.name}
             </h1>
             <Badge variant={checkoutStatusBadge.variant}>
@@ -795,17 +795,15 @@ export default function CheckoutPageEditRoute({
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-lg border bg-background p-4">
           <div className="text-muted-foreground text-xs">Views</div>
-          <div className="text-xl font-semibold">{checkoutPage.viewCount}</div>
+          <div className="text-xl font-medium">{checkoutPage.viewCount}</div>
         </div>
         <div className="rounded-lg border bg-background p-4">
           <div className="text-muted-foreground text-xs">Payments</div>
-          <div className="text-xl font-semibold">
-            {checkoutPage.paymentCount}
-          </div>
+          <div className="text-xl font-medium">{checkoutPage.paymentCount}</div>
         </div>
         <div className="rounded-lg border bg-background p-4">
           <div className="text-muted-foreground text-xs">Revenue</div>
-          <div className="text-xl font-semibold">
+          <div className="text-xl font-medium">
             {formatMinorUnits({
               amountMinor: checkoutPage.totalRevenueMinor,
               currency: checkoutPage.defaultCurrency,

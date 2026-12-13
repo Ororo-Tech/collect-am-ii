@@ -57,7 +57,6 @@ export function ThemeToggle() {
       <DropdownMenuTrigger asChild>
         <Button
           aria-label={t("dropdownMenuButtonLabel")}
-          className="size-8"
           // Playwright shouldn't try to click the button before it's hydrated
           disabled={!hydrated}
           size="icon"

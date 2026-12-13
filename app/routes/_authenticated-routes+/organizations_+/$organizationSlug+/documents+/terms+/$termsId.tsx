@@ -106,7 +106,7 @@ export default function TermsRoute({
             {t("list.title")}
           </Link>
         </p>
-        <h1 className="font-semibold text-2xl tracking-tight">{terms.name}</h1>
+        <h1 className="font-medium text-2xl tracking-tight">{terms.name}</h1>
       </header>
 
       {previewed ? (
@@ -117,7 +117,7 @@ export default function TermsRoute({
           className="flex flex-col gap-2"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold">
+            <h2 className="font-medium">
               {t("versions.previewTitle", { version: previewed.version })}
             </h2>
             <Button

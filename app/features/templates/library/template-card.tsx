@@ -101,7 +101,7 @@ export function TemplateCard({
       >
         <TemplateThumbnail className="border-b" src={previewUrl} />
         <div className="flex flex-col gap-0.5 px-4 pt-3 pb-1">
-          <span className="truncate pr-8 font-semibold text-sm">
+          <span className="truncate pr-8 font-medium text-sm">
             {template.name}
           </span>
           <span className="text-muted-foreground text-xs">
@@ -111,7 +111,7 @@ export function TemplateCard({
       </Link>
       <div className="flex flex-wrap items-center gap-1.5 px-4 pt-2 pb-3">
         {template.isDefault ? (
-          <span className="inline-flex h-[22px] items-center rounded-md bg-primary/10 px-2 font-semibold text-primary text-xs">
+          <span className="inline-flex h-[22px] items-center rounded-md bg-primary/10 px-2 font-medium text-primary text-xs">
             Default
           </span>
         ) : null}

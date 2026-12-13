@@ -36,7 +36,7 @@ function CodeBlock({ code }: { code: string; language: string }) {
           variant="outline"
         >
           {copied ? (
-            <Check className="h-4 w-4 text-green-600" />
+            <Check className="h-4 w-4 text-positive" />
           ) : (
             <Copy className="h-4 w-4" />
           )}
@@ -61,15 +61,13 @@ export function ApiDocsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold">{t("title")}</h1>
+        <h1 className="text-4xl font-medium">{t("title")}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{t("description")}</p>
       </div>
 
       {/* Introduction Section */}
       <section className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold">
-          {t("introduction.title")}
-        </h2>
+        <h2 className="mb-4 text-2xl font-medium">{t("introduction.title")}</h2>
         <div className="space-y-4 text-muted-foreground">
           <p>{t("introduction.overview")}</p>
           <p>{t("introduction.features")}</p>
@@ -78,7 +76,7 @@ export function ApiDocsPage() {
 
       {/* Getting Started Section */}
       <section className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold">
+        <h2 className="mb-4 text-2xl font-medium">
           {t("gettingStarted.title")}
         </h2>
         <div className="space-y-6">
@@ -122,7 +120,7 @@ export function ApiDocsPage() {
 
       {/* API Documentation */}
       <section className="mb-12">
-        <h2 className="mb-6 text-2xl font-semibold">
+        <h2 className="mb-6 text-2xl font-medium">
           {t("apiDocumentation.title")}
         </h2>
 
@@ -141,7 +139,7 @@ export function ApiDocsPage() {
               </p>
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">
+              <h4 className="mb-2 font-medium">
                 {t("apiDocumentation.preview.request.title")}
               </h4>
               <CodeBlock
@@ -157,7 +155,7 @@ export function ApiDocsPage() {
               />
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">
+              <h4 className="mb-2 font-medium">
                 {t("apiDocumentation.preview.response.title")}
               </h4>
               <p className="mb-2 text-sm text-muted-foreground">
@@ -175,7 +173,7 @@ export function ApiDocsPage() {
               />
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">
+              <h4 className="mb-2 font-medium">
                 {t("apiDocumentation.preview.queryParams.title")}
               </h4>
               <ul className="list-inside list-disc space-y-1 text-sm text-muted-foreground">
@@ -209,7 +207,7 @@ export function ApiDocsPage() {
               </p>
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">
+              <h4 className="mb-2 font-medium">
                 {t("apiDocumentation.export.request.title")}
               </h4>
               <CodeBlock
@@ -225,7 +223,7 @@ export function ApiDocsPage() {
               />
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">
+              <h4 className="mb-2 font-medium">
                 {t("apiDocumentation.export.response.title")}
               </h4>
               <p className="mb-2 text-sm text-muted-foreground">
@@ -243,7 +241,7 @@ Binary PDF content
               />
             </div>
             <div>
-              <h4 className="mb-2 font-semibold">
+              <h4 className="mb-2 font-medium">
                 {t("apiDocumentation.export.queryParams.title")}
               </h4>
               <ul className="list-inside list-disc space-y-1 text-sm text-muted-foreground">
@@ -262,7 +260,7 @@ Binary PDF content
 
             {/* Use Cases Section */}
             <div className="mt-8">
-              <h4 className="mb-4 text-lg font-semibold">
+              <h4 className="mb-4 text-lg font-medium">
                 {t("apiDocumentation.export.useCases.title")}
               </h4>
               <p className="mb-6 text-muted-foreground">
@@ -322,7 +320,7 @@ Binary PDF content
 
       {/* Payload Schema Section */}
       <section className="mb-12">
-        <h2 className="mb-6 text-2xl font-semibold">
+        <h2 className="mb-6 text-2xl font-medium">
           {t("payloadSchema.title")}
         </h2>
         <p className="mb-6 text-muted-foreground">
@@ -333,7 +331,7 @@ Binary PDF content
           {getAllTemplateSchemas().map((templateSchema: TemplateSchema) => (
             <div className="space-y-4" key={templateSchema.templateType}>
               <div>
-                <h3 className="mb-2 text-xl font-semibold capitalize">
+                <h3 className="mb-2 text-xl font-medium capitalize">
                   {templateSchema.templateType} Template
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -351,7 +349,7 @@ Binary PDF content
                     key={section.sectionId}
                   >
                     <div className="mb-4">
-                      <h4 className="mb-1 font-semibold">{section.label}</h4>
+                      <h4 className="mb-1 font-medium">{section.label}</h4>
                       <p className="text-sm text-muted-foreground">
                         Section ID:{" "}
                         <code className="rounded bg-muted px-1">
@@ -364,16 +362,16 @@ Binary PDF content
                       <table className="w-full text-sm">
                         <thead>
                           <tr className="border-b">
-                            <th className="px-3 py-2 text-left font-semibold">
+                            <th className="px-3 py-2 text-left font-medium">
                               Field
                             </th>
-                            <th className="px-3 py-2 text-left font-semibold">
+                            <th className="px-3 py-2 text-left font-medium">
                               Type
                             </th>
-                            <th className="px-3 py-2 text-left font-semibold">
+                            <th className="px-3 py-2 text-left font-medium">
                               Required
                             </th>
-                            <th className="px-3 py-2 text-left font-semibold">
+                            <th className="px-3 py-2 text-left font-medium">
                               Description
                             </th>
                           </tr>
@@ -410,7 +408,7 @@ Binary PDF content
                     </div>
 
                     <div className="mt-4 rounded-md border bg-muted/50 p-3">
-                      <p className="mb-2 text-xs font-semibold">
+                      <p className="mb-2 text-xs font-medium">
                         Field Structure:
                       </p>
                       <pre className="overflow-x-auto rounded bg-background p-2 text-xs">

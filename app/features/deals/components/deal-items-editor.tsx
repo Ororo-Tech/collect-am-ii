@@ -297,7 +297,7 @@ export function DealItemsEditor({
                         value={row.description}
                       />
                       {isCaution(row) ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-900 text-xs dark:bg-amber-950 dark:text-amber-200">
+                        <span className="inline-flex items-center gap-1 rounded-sm bg-warning-soft px-2 py-0.5 font-medium text-warning-ink text-xs">
                           <ShieldCheckIcon
                             aria-hidden="true"
                             className="size-3"
@@ -461,7 +461,7 @@ export function DealItemsEditor({
           <dt className="text-muted-foreground">{t("taxTotal")}</dt>
           <dd className="text-right">{money(totals.taxMinor)}</dd>
           <dt className="border-t pt-1 font-medium">{t("total")}</dt>
-          <dd className="border-t pt-1 text-right font-semibold">
+          <dd className="border-t pt-1 text-right font-medium">
             {money(totals.totalMinor)}
           </dd>
         </dl>

@@ -141,7 +141,7 @@ export default function NewWorkflowRoute() {
   return (
     <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-8 px-4 py-6 lg:px-6">
       <header className="space-y-1">
-        <h1 className="font-semibold text-2xl tracking-tight">
+        <h1 className="font-medium text-2xl tracking-tight">
           {t("gallery.title")}
         </h1>
         <p className="max-w-2xl text-muted-foreground">
@@ -156,7 +156,7 @@ export default function NewWorkflowRoute() {
           key={category}
         >
           <h2
-            className="font-semibold text-muted-foreground text-sm uppercase tracking-wide"
+            className="font-medium text-muted-foreground text-sm uppercase tracking-wide"
             id={`samples-${category}`}
           >
             {t(SAMPLE_CATEGORY_KEYS[category])}
@@ -170,7 +170,7 @@ export default function NewWorkflowRoute() {
                   key={sampleKey}
                 >
                   <div className="space-y-1">
-                    <h3 className="font-semibold">
+                    <h3 className="font-medium">
                       {t(SAMPLE_TEXT_KEYS[sampleKey].name)}
                     </h3>
                     <p className="text-muted-foreground text-sm">
@@ -180,7 +180,7 @@ export default function NewWorkflowRoute() {
                   <ul className="flex flex-wrap gap-1.5">
                     {highlightsFor(steps).map((highlight) => (
                       <li
-                        className="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary text-xs"
+                        className="rounded-sm bg-surface-muted px-2 py-0.5 font-medium text-ink-secondary text-xs"
                         key={highlight}
                       >
                         {highlight}
@@ -205,7 +205,7 @@ export default function NewWorkflowRoute() {
       <StickyActionBar className="justify-between gap-4 sm:flex-nowrap">
         {/* On phones the button says it all. */}
         <div className="hidden min-w-0 space-y-0.5 sm:block">
-          <h2 className="font-semibold">{t("gallery.blankTitle")}</h2>
+          <h2 className="font-medium">{t("gallery.blankTitle")}</h2>
           <p className="text-muted-foreground text-sm">
             {t("gallery.blankDescription")}
           </p>

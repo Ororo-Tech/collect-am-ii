@@ -284,7 +284,7 @@ export function InlineEditor({
                     </div>
                   ) : (
                     <div className="min-h-[200px] p-4 border rounded">
-                      <p className="text-gray-500">Loading editor...</p>
+                      <p className="text-ink-muted">Loading editor...</p>
                     </div>
                   )}
                 </div>

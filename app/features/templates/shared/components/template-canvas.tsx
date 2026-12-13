@@ -312,9 +312,7 @@ export function TemplateCanvas({
               aria-hidden="true"
               className="size-10 text-muted-foreground/50"
             />
-            <h3 className="font-semibold text-foreground">
-              This page is empty
-            </h3>
+            <h3 className="font-medium text-foreground">This page is empty</h3>
             <p className="text-muted-foreground text-sm">
               Use Add section on the left to put the header, line items and
               totals back.

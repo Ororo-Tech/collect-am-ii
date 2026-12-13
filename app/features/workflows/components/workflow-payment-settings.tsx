@@ -51,7 +51,7 @@ export function WorkflowPaymentSettings({
     >
       <div className="space-y-1">
         <h2
-          className="flex items-center gap-2 font-semibold text-sm"
+          className="flex items-center gap-2 font-medium text-sm"
           id="workflow-payment-title"
         >
           <LandmarkIcon aria-hidden="true" className="size-4" />

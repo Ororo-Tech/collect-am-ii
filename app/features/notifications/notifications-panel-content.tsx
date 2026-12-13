@@ -35,7 +35,7 @@ export function NotificationsPanelContent({
   if (notifications.length === 0) {
     return (
       <div className="flex min-h-24 flex-col items-center justify-center gap-2 p-4">
-        <p className="text-foreground text-lg font-semibold">
+        <p className="text-foreground text-lg font-medium">
           {t("noNotificationsTitle")}
         </p>
 

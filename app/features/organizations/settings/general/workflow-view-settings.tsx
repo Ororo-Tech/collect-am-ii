@@ -27,11 +27,11 @@ function StepsPreview() {
       className="flex h-36 flex-col justify-center gap-1.5 border-b bg-muted/60 px-10"
     >
       {row("bg-primary/15", "w-24")}
-      <span className="ml-5 flex h-5 items-center rounded-md border border-sky-300 border-dashed bg-sky-50 px-2 dark:border-sky-800 dark:bg-sky-950/40">
-        <span className="h-1.5 w-16 rounded-full bg-sky-300/70" />
+      <span className="ml-5 flex h-5 items-center rounded-md border border-info/45 border-dashed bg-info-soft px-2">
+        <span className="h-1.5 w-16 rounded-full bg-info/35" />
       </span>
       {row("bg-primary/15", "w-28")}
-      {row("bg-sky-200 dark:bg-sky-900", "w-20")}
+      {row("bg-info-soft", "w-20")}
     </span>
   );
 }
@@ -45,12 +45,12 @@ function CanvasPreview() {
       className="relative block h-36 border-b bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-muted/60 [background-size:12px_12px]"
     >
       <span className="absolute inset-y-3 left-[14%] w-[34%] rounded-lg border bg-background/60" />
-      <span className="absolute inset-y-3 right-[14%] w-[34%] rounded-lg border border-sky-200 bg-sky-50/70 dark:border-sky-900 dark:bg-sky-950/30" />
+      <span className="absolute inset-y-3 right-[14%] w-[34%] rounded-lg border border-info/30 bg-info-soft/70" />
       <span className="absolute top-6 left-[18%] h-5 w-[26%] rounded-md border bg-background" />
       <span className={cn(line, "top-11 left-[31%] h-2 w-0.5")} />
       <span className={cn(line, "top-[3.25rem] left-[31%] h-0.5 w-[38%]")} />
       <span className={cn(line, "top-[3.25rem] left-[69%] h-2 w-0.5")} />
-      <span className="absolute top-[3.75rem] right-[18%] h-5 w-[26%] rounded-md border border-sky-300 border-dashed bg-sky-50 dark:border-sky-800 dark:bg-sky-950/40" />
+      <span className="absolute top-[3.75rem] right-[18%] h-5 w-[26%] rounded-md border border-info/45 border-dashed bg-info-soft" />
       <span className={cn(line, "top-[5rem] left-[69%] h-2 w-0.5")} />
       <span className={cn(line, "top-[5.5rem] left-[31%] h-0.5 w-[38%]")} />
       <span className={cn(line, "top-[5.5rem] left-[31%] h-2 w-0.5")} />
@@ -96,7 +96,7 @@ export function WorkflowViewSettings({
   return (
     <Form className="flex flex-col gap-5" method="POST">
       <div className="flex flex-col gap-1.5">
-        <h2 className="font-semibold leading-none">{t("title")}</h2>
+        <h2 className="font-medium leading-none">{t("title")}</h2>
         <p className="text-muted-foreground text-sm">
           {t("description", { organizationName })}
         </p>
@@ -128,7 +128,7 @@ export function WorkflowViewSettings({
                 value={option.value}
               />
               <span className="flex flex-col gap-1">
-                <span className="font-semibold">{option.label}</span>
+                <span className="font-medium">{option.label}</span>
                 <span className="text-muted-foreground text-sm leading-snug">
                   {option.description}
                 </span>
@@ -149,7 +149,7 @@ export function WorkflowViewSettings({
           className="flex flex-col items-start gap-1 font-normal"
           htmlFor={`${id}-switch`}
         >
-          <span className="font-semibold">{t("allowSwitch")}</span>
+          <span className="font-medium">{t("allowSwitch")}</span>
           <span className="text-muted-foreground text-sm leading-snug">
             {t("allowSwitchDescription")}
           </span>

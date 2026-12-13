@@ -289,7 +289,7 @@ export function TermsEditor({
       </Card>
 
       <section aria-labelledby="terms-clauses" className="flex flex-col gap-3">
-        <h2 className="font-semibold text-lg" id="terms-clauses">
+        <h2 className="font-medium text-lg" id="terms-clauses">
           {t("clauses", { count: clauses.length })}
         </h2>
         <ol className="flex flex-col gap-3">

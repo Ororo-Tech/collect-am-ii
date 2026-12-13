@@ -78,7 +78,7 @@ export function OrganizationSwitcher({
               </Avatar>
 
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">
+                <span className="truncate font-medium">
                   {currentOrganization.name}
                 </span>
 

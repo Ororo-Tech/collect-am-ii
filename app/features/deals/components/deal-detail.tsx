@@ -318,11 +318,11 @@ export function StepsProgress({
               <span
                 aria-current={step.status === "active" ? "step" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs",
+                  "inline-flex items-center gap-1.5 rounded-sm border border-line px-2.5 py-1 text-xs",
                   step.status === "done" &&
-                    "border-transparent bg-primary/10 text-primary",
+                    "border-transparent bg-positive-soft text-positive-ink",
                   step.status === "active" &&
-                    "border-primary bg-card font-medium text-foreground",
+                    "border-action bg-card font-medium text-ink",
                   step.status === "pending" && "text-muted-foreground",
                 )}
               >
@@ -802,9 +802,7 @@ function ProposalDiffTable({
       after
     ) : (
       <span className="flex flex-col items-end">
-        <span className="rounded bg-amber-200/70 px-1 font-medium dark:bg-amber-400/25">
-          {after}
-        </span>
+        <span className="rounded bg-warning/20 px-1 font-medium">{after}</span>
         <span className="text-muted-foreground text-xs line-through">
           {before}
         </span>
@@ -907,7 +905,7 @@ function ProposalReview({
   const money = (amountMinor: number) =>
     formatMoney({ amountMinor, currency, locale: i18n.language });
   return (
-    <div className="space-y-3 rounded-xl border border-amber-300/60 bg-amber-50 p-4 dark:border-amber-400/30 dark:bg-amber-400/10">
+    <div className="space-y-3 rounded-xl border border-warning/45 bg-warning-soft p-4">
       <div className="space-y-1">
         <p className="font-medium">
           {t("proposalTitle", { name: customerName })}
@@ -983,7 +981,7 @@ function PurchaseOrderCard({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3 text-sm">
-        <p className="font-semibold text-base tabular-nums">
+        <p className="font-medium text-base tabular-nums">
           {purchaseOrder.number}
         </p>
         {purchaseOrder.fileName ? (
@@ -1130,7 +1128,7 @@ function PaymentStep({ deal, step }: { deal: DealView; step: DealStepView }) {
       <CardContent className="space-y-4">
         <div>
           <p className="text-muted-foreground text-sm">{t("amountDue")}</p>
-          <p className="font-semibold text-3xl tabular-nums tracking-tight">
+          <p className="font-medium text-3xl tabular-nums tracking-tight">
             {formatMoney({
               amountMinor: step.amountDueMinor ?? 0,
               currency: deal.currency,
@@ -1516,7 +1514,7 @@ export function DealDetail({
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-semibold text-2xl tracking-tight">
+            <h1 className="font-medium text-2xl tracking-tight">
               {deal.title}
             </h1>
             <DealStatusBadge status={deal.status} />

@@ -56,7 +56,7 @@ function Statement({
           <dd className="tabular-nums">{row.value}</dd>
         </div>
       ))}
-      <div className="flex items-center justify-between gap-3 px-3 py-2 font-semibold">
+      <div className="flex items-center justify-between gap-3 px-3 py-2 font-medium">
         <dt>{settlement.refundedAt ? t("refunded") : t("toRefund")}</dt>
         <dd className="tabular-nums">{money(settlement.refundMinor ?? 0)}</dd>
       </div>

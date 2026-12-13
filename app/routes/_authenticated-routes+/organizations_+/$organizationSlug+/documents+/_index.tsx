@@ -119,7 +119,7 @@ function TypeSection({
     <section aria-labelledby={headingId} className="flex flex-col gap-3.5">
       <div className="flex items-center justify-between gap-3">
         <h2
-          className="flex items-center gap-2 font-semibold text-[15px]"
+          className="flex items-center gap-2 font-medium text-[15px]"
           id={headingId}
         >
           <info.icon
@@ -142,7 +142,7 @@ function TypeSection({
       {templates.length === 0 ? (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-5">
           <div className="flex max-w-2xl flex-col gap-1">
-            <span className="font-semibold">
+            <span className="font-medium">
               No {info.label.toLowerCase()} template yet
             </span>
             <span className="text-muted-foreground text-sm">
@@ -177,7 +177,7 @@ function TypeSection({
             <span className="flex size-9 items-center justify-center rounded-full bg-muted">
               <PlusIcon aria-hidden="true" className="size-[18px]" />
             </span>
-            <span className="font-semibold text-foreground text-sm">
+            <span className="font-medium text-foreground text-sm">
               New {info.label.toLowerCase()}
             </span>
             <span className="max-w-44 text-xs">
@@ -241,10 +241,10 @@ export default function TemplatesRoute({
       <Link
         aria-current={selected ? "page" : undefined}
         className={cn(
-          "inline-flex h-[34px] items-center gap-1.5 rounded-full border px-3 font-medium text-sm transition-colors",
+          "inline-flex h-[34px] items-center gap-1.5 rounded-[10px] border px-[11px] text-caption transition-colors",
           selected
-            ? "border-foreground bg-foreground text-background"
-            : "bg-card hover:bg-accent",
+            ? "border-transparent bg-surface-selected font-medium text-ink"
+            : "border-line-control bg-surface-panel text-ink shadow-hairline hover:bg-surface-sunken",
         )}
         key={value ?? "all"}
         preventScrollReset
@@ -254,7 +254,7 @@ export default function TemplatesRoute({
         <span
           className={cn(
             "text-xs",
-            selected ? "text-background/70" : "text-muted-foreground",
+            selected ? "text-ink-secondary" : "text-ink-muted",
           )}
         >
           {count}
@@ -268,7 +268,7 @@ export default function TemplatesRoute({
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1.5">
           <h1
-            className="font-semibold text-2xl tracking-tight"
+            className="font-medium text-2xl tracking-tight"
             data-testid="template-builder-heading"
           >
             {t("title")}
@@ -294,7 +294,7 @@ export default function TemplatesRoute({
               className="mt-0.5 size-5 shrink-0 text-muted-foreground"
             />
             <div className="flex flex-col gap-1">
-              <span className="font-semibold">{t("setupBanner.title")}</span>
+              <span className="font-medium">{t("setupBanner.title")}</span>
               <span className="text-muted-foreground text-sm">
                 {t("setupBanner.body")}
               </span>

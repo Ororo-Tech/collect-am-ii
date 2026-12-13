@@ -199,7 +199,7 @@ export default function BookingFormRoute({
             {t("title")}
           </Link>
         </p>
-        <h1 className="font-semibold text-2xl tracking-tight">{source.name}</h1>
+        <h1 className="font-medium text-2xl tracking-tight">{source.name}</h1>
       </header>
 
       <Form className="flex flex-col gap-6" method="POST" {...form.props}>

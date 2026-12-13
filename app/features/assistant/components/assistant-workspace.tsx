@@ -53,7 +53,7 @@ function WorkspaceNavigation({
           {t("newChat")}
         </Link>
       </Button>
-      <h2 className="text-muted-foreground px-2 text-xs font-medium uppercase tracking-wide">
+      <h2 className="text-ink-muted px-2 text-label-caps uppercase">
         {t("history.title")}
       </h2>
       {conversations.length === 0 ? (

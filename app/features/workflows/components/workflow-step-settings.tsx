@@ -178,14 +178,14 @@ export function WorkflowStepSettings({
           >
             <Icon aria-hidden="true" className="size-3.5" />
           </span>
-          <span className="font-semibold text-muted-foreground text-xs uppercase tracking-wide">
+          <span className="text-ink-muted text-label-caps uppercase">
             {t("editor.stepOf", { number: index + 1, total })} ·{" "}
             {t(KIND_KEYS[step.kind])}
           </span>
         </div>
         <Field htmlFor={fieldId("name")} label={t("editor.stepName")}>
           <Input
-            className="font-semibold"
+            className="font-medium"
             id={fieldId("name")}
             maxLength={80}
             onChange={(event) => onChange({ name: event.target.value })}

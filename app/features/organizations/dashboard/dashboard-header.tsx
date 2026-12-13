@@ -50,10 +50,10 @@ export function DashboardHeader({
   return (
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="space-y-1">
-        <h1 className="font-semibold text-2xl tracking-tight">
+        <h1 className="font-medium text-title-l">
           {firstName ? t("greeting", { name: firstName }) : t("greetingNoName")}
         </h1>
-        <p className="text-muted-foreground">
+        <p className="text-ink-muted">
           {t("summary", { count: period, organizationName })}
         </p>
       </div>
@@ -61,16 +61,16 @@ export function DashboardHeader({
       <div className="flex flex-wrap items-center gap-2">
         <nav
           aria-label={t("periodLabel")}
-          className="flex rounded-lg border bg-card p-0.5"
+          className="flex gap-0.5 rounded-[10px] bg-surface-muted p-[3px]"
         >
           {DASHBOARD_PERIODS.map((days) => (
             <Link
               aria-current={days === period ? "page" : undefined}
               className={cn(
-                "flex h-9 items-center rounded-md px-3 font-medium text-sm transition-colors",
+                "flex h-control-sm items-center rounded-sm px-3.5 text-caption transition-colors",
                 days === period
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
+                  ? "bg-surface-panel text-ink shadow-raised"
+                  : "text-ink-subtle hover:text-ink",
               )}
               key={days}
               preventScrollReset
