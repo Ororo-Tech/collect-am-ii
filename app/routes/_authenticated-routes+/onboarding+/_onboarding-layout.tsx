@@ -35,7 +35,7 @@ export default function OnboardingLayout({ loaderData }: Route.ComponentProps) {
         <div className="z-10 mt-auto">
           <blockquote className="space-y-2">
             <p className="text-xl">&ldquo;{t("quote")}&rdquo;</p>
-            <footer className="font-mono font-semibold text-sm">
+            <footer className="font-mono font-medium text-sm">
               {t("quoteAuthor")}
             </footer>
           </blockquote>

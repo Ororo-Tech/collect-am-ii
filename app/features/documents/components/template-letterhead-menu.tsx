@@ -83,7 +83,7 @@ export function TemplateLetterheadMenu({
       </PopoverTrigger>
       <PopoverContent align="end" className="flex w-80 flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <p className="font-semibold text-sm">{t("title")}</p>
+          <p className="font-medium text-sm">{t("title")}</p>
           <p className="text-muted-foreground text-xs">{status}</p>
         </div>
         {controls.editable ? (

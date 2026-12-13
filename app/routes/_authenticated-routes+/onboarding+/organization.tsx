@@ -104,7 +104,7 @@ export default function OrganizationOnboardingRoute({
       <FieldSet disabled={isSubmitting}>
         <FieldGroup>
           <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-bold">{t("heading")}</h1>
+            <h1 className="text-2xl font-medium">{t("heading")}</h1>
             <p
               className="text-muted-foreground text-sm text-pretty"
               id={form.descriptionId}

@@ -340,7 +340,7 @@ export function WorkflowCanvas({
           />
           <div
             aria-hidden="true"
-            className="absolute top-0 rounded-2xl border border-sky-200 bg-sky-50/60 dark:border-sky-900 dark:bg-sky-950/25"
+            className="absolute top-0 rounded-2xl border border-info/30 bg-info-soft/60"
             style={{
               height,
               left: LANE_X.customer - LANE_WIDTH / 2,
@@ -355,10 +355,8 @@ export function WorkflowCanvas({
             >
               <div
                 className={cn(
-                  "font-bold text-xs uppercase tracking-wider",
-                  lane === "you"
-                    ? "text-foreground/80"
-                    : "text-sky-800 dark:text-sky-300",
+                  "text-label-caps uppercase",
+                  lane === "you" ? "text-foreground/80" : "text-info-ink",
                 )}
               >
                 {t(
@@ -396,7 +394,7 @@ export function WorkflowCanvas({
           })}
 
           <div
-            className="absolute flex items-center justify-center gap-2 rounded-full bg-foreground font-semibold text-background text-sm"
+            className="absolute flex items-center justify-center gap-2 rounded-full bg-foreground font-medium text-background text-sm"
             style={{
               height: PILL_HEIGHT,
               left: LANE_X.you - PILL_WIDTH / 2,
@@ -422,21 +420,21 @@ export function WorkflowCanvas({
               return (
                 <button
                   className={cn(
-                    "absolute flex items-center gap-3 rounded-xl border-dashed bg-sky-50 px-3.5 text-left dark:bg-sky-950/40",
+                    "absolute flex items-center gap-3 rounded-xl border-dashed bg-info-soft px-3.5 text-left",
                     selected
                       ? "border-2 border-primary"
-                      : "border-[1.5px] border-sky-300 dark:border-sky-800",
+                      : "border-[1.5px] border-info/45",
                   )}
                   key={`${step.key}-gate`}
                   onClick={() => onSelect(step.key)}
                   style={style}
                   type="button"
                 >
-                  <span className="flex size-[34px] shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-background text-sky-800 dark:border-sky-800 dark:text-sky-300">
+                  <span className="flex size-[34px] shrink-0 items-center justify-center rounded-lg border border-info/30 bg-background text-info-ink">
                     <UserCheckIcon aria-hidden="true" className="size-[18px]" />
                   </span>
                   <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="truncate font-semibold text-sm">
+                    <span className="truncate font-medium text-sm">
                       {t(gateText(step).title)}
                     </span>
                     <span className="truncate text-muted-foreground text-xs">
@@ -475,7 +473,7 @@ export function WorkflowCanvas({
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="flex items-center gap-1.5">
-                    <span className="truncate font-semibold text-sm">
+                    <span className="truncate font-medium text-sm">
                       {step.name || t("editor.untitledStep")}
                     </span>
                     {isAutomaticStep(step, row.stepIndex) ? (
@@ -570,7 +568,7 @@ export function WorkflowCanvas({
           })}
 
           <div
-            className="absolute flex items-center justify-center gap-2 rounded-full border border-green-300 bg-green-100 font-semibold text-green-900 text-sm dark:border-green-800 dark:bg-green-950 dark:text-green-200"
+            className="absolute flex items-center justify-center gap-2 rounded-full border border-positive/45 bg-positive-soft font-medium text-positive-ink text-sm"
             style={{
               height: PILL_HEIGHT,
               left: LANE_X.you - PILL_WIDTH / 2,
@@ -585,7 +583,7 @@ export function WorkflowCanvas({
       </div>
 
       <div className="absolute top-4 left-4 flex w-44 flex-col gap-1.5 rounded-xl border bg-card p-2.5 shadow-md">
-        <span className="px-1 pb-0.5 font-semibold text-muted-foreground text-xs">
+        <span className="px-1 pb-0.5 font-medium text-muted-foreground text-xs">
           {t("editor.canvas.addStep")}
         </span>
         {KINDS.map((kind) => {
@@ -638,7 +636,7 @@ export function WorkflowCanvas({
           <MinusIcon aria-hidden="true" />
         </Button>
         <button
-          className="w-12 text-center font-semibold text-xs tabular-nums"
+          className="w-12 text-center font-medium text-xs tabular-nums"
           onClick={() => zoomTo(1)}
           title={t("editor.canvas.zoomHint")}
           type="button"

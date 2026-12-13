@@ -71,7 +71,7 @@ function CheckoutHeader({
           src={header.storeLogo}
         />
       ) : null}
-      <h1 className="text-xl font-semibold">{pageName ?? header.storeName}</h1>
+      <h1 className="text-xl font-medium">{pageName ?? header.storeName}</h1>
     </header>
   );
 }

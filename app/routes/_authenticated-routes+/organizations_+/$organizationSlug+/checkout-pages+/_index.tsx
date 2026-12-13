@@ -166,7 +166,7 @@ export default function CheckoutPagesIndexRoute({
     <div className="flex flex-1 flex-col gap-6 px-4 py-4 md:py-6 lg:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">Checkout Pages</h1>
+          <h1 className="text-2xl font-medium">Checkout Pages</h1>
           <p className="text-muted-foreground mt-1 text-sm">
             Create and manage your public checkout links.
           </p>
@@ -269,7 +269,7 @@ function CheckoutPageCardComponent({
       <Card className="flex min-w-0 flex-col gap-0 py-0">
         <CardHeader className="space-y-1.5 p-3 pb-2">
           <div className="flex items-start justify-between gap-2">
-            <h2 className="line-clamp-2 text-sm font-semibold leading-tight">
+            <h2 className="line-clamp-2 text-sm font-medium leading-tight">
               {page.name}
             </h2>
             <Badge className="shrink-0 text-[10px]" variant={status.variant}>

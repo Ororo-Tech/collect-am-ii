@@ -57,7 +57,7 @@ export function TierCardPrice({
   return (
     <CardDescription
       className={cn(
-        "text-foreground flex items-end text-xl font-bold",
+        "text-foreground flex items-end text-xl font-medium",
         className,
       )}
       {...props}

@@ -857,7 +857,7 @@ export default function NewCheckoutPageRoute({
           <span className="sr-only">Back</span>
         </Button>
         <div>
-          <h1 className="text-2xl font-semibold">Create checkout page</h1>
+          <h1 className="text-2xl font-medium">Create checkout page</h1>
           <p className="text-muted-foreground text-sm">
             Step {stepIndex + 1} of {steps.length}: {step.label}
           </p>
@@ -1009,7 +1009,7 @@ export default function NewCheckoutPageRoute({
                     </p>
                     {!slugCheckPending &&
                     slugAvailability.kind === "available" ? (
-                      <p className="text-emerald-700 dark:text-emerald-400">
+                      <p className="text-positive-ink">
                         This URL is available.
                       </p>
                     ) : null}

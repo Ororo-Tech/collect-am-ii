@@ -173,7 +173,7 @@ export default function PublicCheckoutRoute({
           <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-muted">
             <ClockIcon aria-hidden className="size-9 text-muted-foreground" />
           </div>
-          <h1 className="mt-5 text-xl font-semibold tracking-tight">
+          <h1 className="mt-5 text-xl font-medium tracking-tight">
             This checkout link has expired
           </h1>
           <p className="text-muted-foreground mt-2 text-sm text-pretty">
@@ -196,13 +196,10 @@ export default function PublicCheckoutRoute({
     return (
       <div className="min-h-screen flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-md rounded-xl border bg-background p-8 text-center shadow-sm">
-          <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-green-500/15">
-            <BadgeCheckIcon
-              aria-hidden
-              className="size-10 text-green-600 dark:text-green-400"
-            />
+          <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-positive-soft">
+            <BadgeCheckIcon aria-hidden className="size-10 text-positive" />
           </div>
-          <h1 className="mt-5 text-xl font-semibold tracking-tight">
+          <h1 className="mt-5 text-xl font-medium tracking-tight">
             Payment complete
           </h1>
           <p className="text-muted-foreground mt-2 text-sm text-pretty">
@@ -226,7 +223,7 @@ export default function PublicCheckoutRoute({
     return (
       <div className="min-h-screen flex items-center justify-center px-4 py-10">
         <div className="w-full max-w-sm rounded-lg border bg-background p-6 shadow-sm">
-          <h1 className="text-xl font-semibold">{checkoutPage.name}</h1>
+          <h1 className="text-xl font-medium">{checkoutPage.name}</h1>
           <p className="text-muted-foreground text-sm mt-1">
             This checkout is password protected.
           </p>

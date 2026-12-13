@@ -72,7 +72,7 @@ function SectionsList() {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <h2 className="px-1.5 pb-1 font-semibold text-muted-foreground text-xs uppercase tracking-wide">
+      <h2 className="px-1.5 pb-1 text-ink-muted text-label-caps uppercase">
         Sections
       </h2>
       <ul className="flex flex-col gap-0.5">
@@ -89,8 +89,8 @@ function SectionsList() {
               className={cn(
                 "group flex items-center gap-1 rounded-lg py-1 pr-1 pl-1.5",
                 selected
-                  ? "bg-primary/10 shadow-[inset_2px_0_0_var(--primary)]"
-                  : "hover:bg-accent",
+                  ? "bg-surface-selected text-ink [&_svg]:text-ink"
+                  : "hover:bg-surface-muted",
               )}
               key={section.id}
             >
@@ -269,7 +269,7 @@ function DocumentStyle({ letterheadOn }: { letterheadOn: boolean }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="px-1.5 font-semibold text-muted-foreground text-xs uppercase tracking-wide">
+      <h2 className="px-1.5 text-ink-muted text-label-caps uppercase">
         Document style
       </h2>
       {palette.length > 0 && letterheadOn ? (

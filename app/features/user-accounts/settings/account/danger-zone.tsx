@@ -39,7 +39,7 @@ function Strong({
   className?: string;
 }) {
   return (
-    <span className={cn("text-foreground font-semibold", className)}>
+    <span className={cn("text-foreground font-medium", className)}>
       {children}
     </span>
   );

@@ -114,9 +114,7 @@ export default function WorkflowsRoute({
     <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-semibold text-2xl tracking-tight">
-            {t("title")}
-          </h1>
+          <h1 className="font-medium text-2xl tracking-tight">{t("title")}</h1>
           <p className="max-w-2xl text-muted-foreground">{t("description")}</p>
         </div>
         <Button asChild>
@@ -129,7 +127,7 @@ export default function WorkflowsRoute({
 
       <nav
         aria-label={t("statusLabel")}
-        className="flex w-fit rounded-lg border bg-card p-0.5"
+        className="flex w-fit gap-0.5 rounded-[10px] bg-surface-muted p-[3px]"
       >
         {(
           [
@@ -140,10 +138,10 @@ export default function WorkflowsRoute({
           <Link
             aria-current={value === archived ? "page" : undefined}
             className={cn(
-              "flex h-9 items-center rounded-md px-3 font-medium text-sm transition-colors",
+              "flex h-control-sm items-center rounded-sm px-3.5 text-caption transition-colors",
               value === archived
-                ? "bg-accent text-foreground"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-surface-panel text-ink shadow-raised"
+                : "text-ink-subtle hover:text-ink",
             )}
             key={label}
             to={to}
@@ -184,7 +182,7 @@ export default function WorkflowsRoute({
               key={workflow.id}
             >
               <div className="space-y-1">
-                <h2 className="font-semibold">{workflow.name}</h2>
+                <h2 className="font-medium">{workflow.name}</h2>
                 <p className="text-muted-foreground text-sm">
                   {t("steps", { count: workflow.steps.length })}
                   {workflow.description ? ` · ${workflow.description}` : null}

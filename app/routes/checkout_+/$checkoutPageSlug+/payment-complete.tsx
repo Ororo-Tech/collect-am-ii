@@ -189,13 +189,10 @@ export default function CheckoutPaymentCompleteRoute({
       <div className="w-full max-w-md rounded-xl border bg-background p-8 text-center shadow-sm">
         {succeeded ? (
           <>
-            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-green-500/15">
-              <BadgeCheckIcon
-                aria-hidden
-                className="size-10 text-green-600 dark:text-green-400"
-              />
+            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-positive-soft">
+              <BadgeCheckIcon aria-hidden className="size-10 text-positive" />
             </div>
-            <h1 className="mt-5 text-xl font-semibold tracking-tight">
+            <h1 className="mt-5 text-xl font-medium tracking-tight">
               Payment successful
             </h1>
             <p className="text-muted-foreground mt-2 text-sm text-pretty">
@@ -218,7 +215,7 @@ export default function CheckoutPaymentCompleteRoute({
             <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-destructive/10">
               <CircleXIcon aria-hidden className="size-10 text-destructive" />
             </div>
-            <h1 className="mt-5 text-xl font-semibold tracking-tight">
+            <h1 className="mt-5 text-xl font-medium tracking-tight">
               Payment could not be completed
             </h1>
             <p className="text-muted-foreground mt-2 text-sm text-pretty">
@@ -229,7 +226,7 @@ export default function CheckoutPaymentCompleteRoute({
           </>
         ) : (
           <>
-            <h1 className="text-xl font-semibold tracking-tight">Payment</h1>
+            <h1 className="text-xl font-medium tracking-tight">Payment</h1>
             <p className="text-muted-foreground mt-2 text-sm text-pretty">
               If you completed a payment, you should receive a confirmation
               email. Otherwise return to checkout to try again.

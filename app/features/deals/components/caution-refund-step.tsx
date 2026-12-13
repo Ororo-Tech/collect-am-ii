@@ -72,7 +72,7 @@ function Totals({
         <div
           className={cn(
             "flex items-center justify-between gap-3 px-3 py-2",
-            row.strong && "font-semibold",
+            row.strong && "font-medium",
           )}
           key={row.label}
         >

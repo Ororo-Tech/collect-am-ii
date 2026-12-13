@@ -50,7 +50,7 @@ export default function PricingRoute() {
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <h1 className="text-primary">{tPage("pageTitle")}</h1>
 
-          <h2 className="mt-2 text-4xl font-bold sm:text-5xl">
+          <h2 className="mt-2 text-4xl font-medium sm:text-5xl">
             {tPage("pricingHeading")}
           </h2>
 

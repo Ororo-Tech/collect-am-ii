@@ -103,7 +103,7 @@ export default function LoginRoute({
     <FieldSet disabled={isSubmitting}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-2xl font-medium">
             {inviteLinkInfo
               ? t("form.joinOrganization", {
                   creatorName: inviteLinkInfo.creatorName,

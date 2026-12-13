@@ -241,7 +241,7 @@ const createColumns = ({
           {row.original.status === "emailInvitePending" ? (
             <TbLoader />
           ) : (
-            <TbCircleCheckFilled className="fill-green-500 dark:fill-green-400" />
+            <TbCircleCheckFilled className="fill-positive" />
           )}
           {t(`status.${row.original.status}`)}
         </Badge>

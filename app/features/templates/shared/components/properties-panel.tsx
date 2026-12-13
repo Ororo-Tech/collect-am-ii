@@ -1810,7 +1810,7 @@ export function PropertiesPanel({
                   <div className="flex items-center gap-2">
                     <input
                       checked={showTaxRate}
-                      className="h-4 w-4 rounded border-gray-300"
+                      className="h-4 w-4 rounded border-line-control"
                       id="showTaxRate"
                       onChange={(e) =>
                         updateData("showTaxRate", e.target.checked)
@@ -1908,7 +1908,7 @@ export function PropertiesPanel({
                   <div className="flex items-center gap-2">
                     <input
                       checked={showDiscountRate}
-                      className="h-4 w-4 rounded border-gray-300"
+                      className="h-4 w-4 rounded border-line-control"
                       id="showDiscountRate"
                       onChange={(e) =>
                         updateData("showDiscountRate", e.target.checked)
@@ -1944,7 +1944,7 @@ export function PropertiesPanel({
                 Total
               </Label>
               <CurrencyInput
-                className="mt-1 font-semibold"
+                className="mt-1 font-medium"
                 disabled
                 id="total"
                 value={String(section.data.total || "")}
@@ -3866,7 +3866,7 @@ export function PropertiesPanel({
                   <div className="flex items-center gap-2">
                     <input
                       checked={showTaxRate}
-                      className="h-4 w-4 rounded border-gray-300"
+                      className="h-4 w-4 rounded border-line-control"
                       id="showTaxRate"
                       onChange={(e) =>
                         updateData("showTaxRate", e.target.checked)
@@ -3964,7 +3964,7 @@ export function PropertiesPanel({
                   <div className="flex items-center gap-2">
                     <input
                       checked={showDiscountRate}
-                      className="h-4 w-4 rounded border-gray-300"
+                      className="h-4 w-4 rounded border-line-control"
                       id="showDiscountRate"
                       onChange={(e) =>
                         updateData("showDiscountRate", e.target.checked)
@@ -4000,7 +4000,7 @@ export function PropertiesPanel({
                 Total
               </Label>
               <CurrencyInput
-                className="mt-1 font-semibold"
+                className="mt-1 font-medium"
                 disabled
                 id="total"
                 value={String(section.data.total || "")}
@@ -4062,7 +4062,7 @@ export function PropertiesPanel({
     >
       <div className="p-4 border-b border-border flex items-center justify-between">
         <h3
-          className="font-semibold text-foreground"
+          className="font-medium text-foreground"
           data-testid="content-editor-heading"
         >
           {sectionInfo?.name ?? "Content Editor"}
@@ -4090,7 +4090,7 @@ export function PropertiesPanel({
               className="mt-0.5 size-4 shrink-0 text-muted-foreground"
             />
             <div className="flex flex-col gap-1 text-xs">
-              <span className="font-semibold text-sm">From the letterhead</span>
+              <span className="font-medium text-sm">From the letterhead</span>
               <span className="text-muted-foreground">
                 Your logo, business name and contact details come from this
                 template's letterhead. Change them under Documents, Letterhead,
@@ -4101,12 +4101,12 @@ export function PropertiesPanel({
         ) : null}
         {sectionInfo?.filledByDeal ? (
           <div
-            className="flex gap-2.5 rounded-lg border border-sky-200 bg-sky-50 p-3 text-sky-950 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-100"
+            className="flex gap-2.5 rounded-lg border border-info/30 bg-info-soft p-3 text-info-ink"
             data-testid="filled-by-deal"
           >
             <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             <div className="flex flex-col gap-1.5 text-xs">
-              <span className="font-semibold text-sm">
+              <span className="font-medium text-sm">
                 Filled in by each deal
               </span>
               <span>

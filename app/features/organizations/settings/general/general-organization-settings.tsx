@@ -113,7 +113,7 @@ export function GeneralOrganizationSettings({
               <FieldDescription id={fields.name.descriptionId}>
                 <Trans
                   components={{
-                    bold: <span className="font-semibold text-foreground" />,
+                    bold: <span className="font-medium text-foreground" />,
                     warning: (
                       <WarningHoverCard
                         content={t("form.nameWarningContent")}

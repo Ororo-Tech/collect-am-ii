@@ -26,12 +26,11 @@ export const KIND_ICONS = {
 
 /** The tinted tile behind a step's icon, one colour per kind. */
 export const KIND_TILE_CLASSES = {
-  document: "bg-primary/10 text-primary",
-  payment: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
-  receipt: "bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300",
-  caution: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
-  cautionRefund:
-    "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200",
+  document: "bg-surface-muted text-ink-secondary",
+  payment: "bg-info-soft text-info-ink",
+  receipt: "bg-positive-soft text-positive-ink",
+  caution: "bg-warning-soft text-warning-ink",
+  cautionRefund: "bg-warning-soft text-warning-ink",
 } as const satisfies Record<WorkflowStepKind, string>;
 
 export const KIND_KEYS = {

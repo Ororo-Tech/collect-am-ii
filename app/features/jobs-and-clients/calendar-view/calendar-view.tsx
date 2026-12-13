@@ -152,7 +152,7 @@ export function CalendarView({
           >
             <ChevronLeft className="size-4" />
           </Button>
-          <h3 className="flex-1 text-center text-lg font-semibold">
+          <h3 className="flex-1 text-center text-lg font-medium">
             {formattedDate}
           </h3>
           <Button

@@ -81,7 +81,7 @@ export function NotificationsButton({
               ? t("openUnreadNotifications")
               : t("openNotifications")
           }
-          className="relative size-8"
+          className="relative"
           // Playwright shouldn't try to click the button before it's hydrated
           disabled={!hydrated}
           size="icon"
@@ -91,7 +91,7 @@ export function NotificationsButton({
           {optimisticShowBadge && (
             <NotificationsDot
               blinking={true}
-              className="absolute -top-0.5 -right-0.5 motion-reduce:-top-1.5 motion-reduce:-right-1.5"
+              className="absolute top-[7px] right-[7px] rounded-full ring-2 ring-surface-panel motion-reduce:top-1 motion-reduce:right-1 motion-reduce:ring-0"
             />
           )}
         </Button>
@@ -103,7 +103,7 @@ export function NotificationsButton({
         className="min-w-svw p-2 sm:w-md sm:min-w-[unset]"
       >
         <div className="flex items-center justify-between">
-          <p className="text-base font-semibold" id="notifications-header">
+          <p className="text-base font-medium" id="notifications-header">
             {t("notifications")}
           </p>
 

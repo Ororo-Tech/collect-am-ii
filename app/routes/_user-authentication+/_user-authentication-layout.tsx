@@ -42,7 +42,7 @@ export default function UserAuthenticationLayout({
           {tCommon("appName")}
         </Link>
         <div className="z-10 mt-auto max-w-md space-y-3">
-          <p className="text-3xl font-semibold tracking-tight text-balance">
+          <p className="text-3xl font-medium tracking-tight text-balance">
             {t("panelTitle")}
           </p>
           <p className="text-muted-foreground text-pretty">

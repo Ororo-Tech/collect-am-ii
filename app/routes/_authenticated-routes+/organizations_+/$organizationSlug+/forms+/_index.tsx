@@ -95,9 +95,7 @@ export default function BookingsRoute({
     <div className="mx-auto flex w-full max-w-[1000px] flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-semibold text-2xl tracking-tight">
-            {t("title")}
-          </h1>
+          <h1 className="font-medium text-2xl tracking-tight">{t("title")}</h1>
           <p className="max-w-2xl text-muted-foreground">{t("description")}</p>
         </div>
         <Button asChild variant="outline">
@@ -110,16 +108,16 @@ export default function BookingsRoute({
 
       <nav
         aria-label={t("title")}
-        className="flex self-start rounded-lg border bg-card p-0.5"
+        className="flex self-start gap-0.5 rounded-[10px] bg-surface-muted p-[3px]"
       >
         {(["new", "all"] as const).map((value) => (
           <Link
             aria-current={value === status ? "page" : undefined}
             className={cn(
-              "flex h-9 items-center gap-2 rounded-md px-3 font-medium text-sm transition-colors",
+              "flex h-control-sm items-center gap-2 rounded-sm px-3.5 text-caption transition-colors",
               value === status
-                ? "bg-accent text-foreground"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-surface-panel text-ink shadow-raised"
+                : "text-ink-subtle hover:text-ink",
             )}
             key={value}
             to={urlFor({ page: 1, status: value })}

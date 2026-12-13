@@ -94,7 +94,7 @@ export function DealItemsTable({
         <dt className="text-muted-foreground">{t("taxTotal")}</dt>
         <dd className="text-right">{money(totals.taxMinor)}</dd>
         <dt className="border-t pt-1 font-medium">{t("total")}</dt>
-        <dd className="border-t pt-1 text-right font-semibold">
+        <dd className="border-t pt-1 text-right font-medium">
           {money(totals.totalMinor)}
         </dd>
       </dl>

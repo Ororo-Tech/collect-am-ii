@@ -22,7 +22,7 @@ const ErrorMessage = ({
       className="bg-destructive/10 dark:bg-destructive/5 border-destructive/50 dark:border-destructive/80 flex h-full flex-col items-center justify-center"
       variant="destructive"
     >
-      <AlertTitle className="font-semibold">{title}</AlertTitle>
+      <AlertTitle className="font-medium">{title}</AlertTitle>
       <AlertDescription>{description}</AlertDescription>
     </Alert>
   </div>

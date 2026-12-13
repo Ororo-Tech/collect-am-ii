@@ -230,7 +230,7 @@ function ItemsTable({
         <dt className="text-muted-foreground">{t("taxTotal")}</dt>
         <dd className="text-right">{money(totals.taxMinor)}</dd>
         <dt className="border-t pt-1 font-medium">{t("total")}</dt>
-        <dd className="border-t pt-1 text-right font-semibold">
+        <dd className="border-t pt-1 text-right font-medium">
           {money(totals.totalMinor)}
         </dd>
       </dl>
@@ -410,7 +410,7 @@ function TermsPanel({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-0.5">
-          <h3 className="font-semibold" id="deal-terms-title">
+          <h3 className="font-medium" id="deal-terms-title">
             {terms.name}
           </h3>
           <p className="text-muted-foreground text-sm">{t("readFirst")}</p>
@@ -540,7 +540,7 @@ function FigureInputs({
               className={cn(
                 "h-9 text-right tabular-nums",
                 width,
-                changed && "border-amber-500 bg-amber-50 dark:bg-amber-400/10",
+                changed && "border-warning bg-warning-soft",
               )}
               inputMode="decimal"
               onChange={(event) => onChange({ [field]: event.target.value })}
@@ -865,7 +865,7 @@ function ChangesForm({
           <dt className="text-muted-foreground">{t("taxTotal")}</dt>
           <dd className="text-right">{valid ? money(totals.taxMinor) : "—"}</dd>
           <dt className="font-medium">{t("estimatedTotal")}</dt>
-          <dd className="text-right font-semibold">
+          <dd className="text-right font-medium">
             {valid ? money(totals.totalMinor) : "—"}
           </dd>
         </dl>
@@ -943,17 +943,17 @@ function AnswerPanel({
   return (
     <div className="space-y-4 rounded-xl border bg-muted/30 p-4">
       <div
-        className="flex flex-wrap gap-1 rounded-lg border bg-card p-0.5"
+        className="flex flex-wrap gap-0.5 rounded-[10px] bg-surface-muted p-[3px]"
         role="tablist"
       >
         {tabs.map(([value, label]) => (
           <button
             aria-selected={tab === value}
             className={cn(
-              "flex h-9 items-center rounded-md px-3 font-medium text-sm transition-colors",
+              "flex h-control-sm items-center rounded-sm px-3.5 text-caption transition-colors",
               tab === value
-                ? "bg-accent text-foreground"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-surface-panel text-ink shadow-raised"
+                : "text-ink-subtle hover:text-ink",
             )}
             key={value}
             onClick={() => setTab(value)}
@@ -1156,7 +1156,7 @@ function PaymentStep({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="font-semibold text-3xl tabular-nums tracking-tight">
+        <p className="font-medium text-3xl tabular-nums tracking-tight">
           {money(amountMinor)}
         </p>
         {payment.bankTransfer ? (
@@ -1349,7 +1349,7 @@ function CurrentStep({
         />
         <ItemsTable currency={room.currency} items={document.current.items} />
         {document.proposal ? (
-          <div className="rounded-lg border border-amber-300/60 bg-amber-50 p-4 text-sm dark:border-amber-400/30 dark:bg-amber-400/10">
+          <div className="rounded-lg border border-warning/45 bg-warning-soft p-4 text-sm">
             <p className="font-medium">{tRoom("proposal.title")}</p>
             <p className="text-muted-foreground">
               {tRoom("proposal.description", {
@@ -1668,7 +1668,7 @@ export function DealRoom({
               />
             ) : null}
             <div>
-              <p className="font-semibold">{room.organization.name}</p>
+              <p className="font-medium">{room.organization.name}</p>
               {room.organization.billingEmail ? (
                 <a
                   className="text-muted-foreground text-xs hover:underline"
@@ -1683,9 +1683,7 @@ export function DealRoom({
         </header>
 
         <div className="space-y-1">
-          <h1 className="font-semibold text-2xl tracking-tight">
-            {room.title}
-          </h1>
+          <h1 className="font-medium text-2xl tracking-tight">{room.title}</h1>
           <p className="text-muted-foreground text-sm">
             {t("preparedFor", {
               name: room.customer.companyName

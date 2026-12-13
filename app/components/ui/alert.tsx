@@ -5,16 +5,23 @@ import type * as React from "react";
 import { cn } from "~/lib/utils";
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border px-4 py-3 text-sm grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current",
+  "relative w-full rounded-lg border px-3.5 py-3 text-sm grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current",
   {
     defaultVariants: {
       variant: "default",
     },
     variants: {
       variant: {
-        default: "bg-card text-card-foreground",
+        critical:
+          "border-transparent bg-critical-soft text-critical-ink [&>svg]:text-critical *:data-[slot=alert-description]:text-critical-ink/90",
+        default: "bg-card text-card-foreground border-line [&>svg]:text-icon",
+        info: "border-transparent bg-info-soft text-info-ink [&>svg]:text-info *:data-[slot=alert-description]:text-info-ink/90",
+        positive:
+          "border-transparent bg-positive-soft text-positive-ink [&>svg]:text-positive *:data-[slot=alert-description]:text-positive-ink/90",
+        warning:
+          "border-transparent bg-warning-soft text-warning-ink [&>svg]:text-warning *:data-[slot=alert-description]:text-warning-ink/90",
         destructive:
-          "text-destructive bg-card [&>svg]:text-current *:data-[slot=alert-description]:text-destructive/90",
+          "border-transparent bg-critical-soft text-critical-ink [&>svg]:text-critical *:data-[slot=alert-description]:text-critical-ink/90",
       },
     },
   },

@@ -61,7 +61,7 @@ describe("AppHeader Component", () => {
       name: /open notifications/i,
     });
     expect(notificationButton).toBeInTheDocument();
-    expect(notificationButton).toHaveClass("size-8");
+    expect(notificationButton).toHaveClass("size-control-md");
   });
 
   test("given: no breadcrumbs, should: render header without breadcrumbs but with notification button", () => {

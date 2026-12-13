@@ -116,34 +116,51 @@ export default function OrganizationDashboardRoute({
             period={dashboardData.period}
             stats={dashboardData.stats}
           />
-          <div className="flex flex-wrap gap-4">
-            <CollectedChart
-              currency={dashboardData.currency}
-              daily={dashboardData.stats.daily}
-              period={dashboardData.period}
-            />
-            <NeedsAttention
-              attention={dashboardData.attention}
-              organizationSlug={organizationSlug}
-            />
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <RecentPayments payments={dashboardData.recentPayments} />
-            <OpenDeals
-              currency={dashboardData.currency}
-              openDeals={dashboardData.openDeals}
-              organizationSlug={organizationSlug}
-            />
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <TemplatesSummary
-              organizationSlug={organizationSlug}
-              templates={dashboardData.templates}
-            />
-            <RecentActivity
-              activity={dashboardData.activity}
-              organizationSlug={organizationSlug}
-            />
+          {/*
+           * Two columns that stack their own cards, so a short card never
+           * leaves a gap beside a tall one. Below lg the columns dissolve
+           * (`contents`) and `order-*` interleaves the cards in one column.
+           */}
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)] lg:items-start">
+            <div className="contents lg:flex lg:flex-col lg:gap-4">
+              <div className="order-1 min-w-0 lg:order-none">
+                <CollectedChart
+                  currency={dashboardData.currency}
+                  daily={dashboardData.stats.daily}
+                  period={dashboardData.period}
+                />
+              </div>
+              <div className="order-3 min-w-0 lg:order-none">
+                <RecentPayments payments={dashboardData.recentPayments} />
+              </div>
+              <div className="order-5 min-w-0 lg:order-none">
+                <TemplatesSummary
+                  organizationSlug={organizationSlug}
+                  templates={dashboardData.templates}
+                />
+              </div>
+            </div>
+            <div className="contents lg:flex lg:flex-col lg:gap-4">
+              <div className="order-2 min-w-0 lg:order-none">
+                <NeedsAttention
+                  attention={dashboardData.attention}
+                  organizationSlug={organizationSlug}
+                />
+              </div>
+              <div className="order-4 min-w-0 lg:order-none">
+                <OpenDeals
+                  currency={dashboardData.currency}
+                  openDeals={dashboardData.openDeals}
+                  organizationSlug={organizationSlug}
+                />
+              </div>
+              <div className="order-6 min-w-0 lg:order-none">
+                <RecentActivity
+                  activity={dashboardData.activity}
+                  organizationSlug={organizationSlug}
+                />
+              </div>
+            </div>
           </div>
         </>
       )}

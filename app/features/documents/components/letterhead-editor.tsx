@@ -56,7 +56,7 @@ type TextKey =
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4 border-b pb-6 last:border-b-0">
-      <h2 className="font-semibold text-base">{title}</h2>
+      <h2 className="font-medium text-base">{title}</h2>
       {children}
     </section>
   );
@@ -402,7 +402,7 @@ export function LetterheadEditor({
             ) : null}
             {warnings.map((warning) => (
               <p
-                className="flex items-start gap-2 text-amber-700 text-sm dark:text-amber-400"
+                className="flex items-start gap-2 text-warning-ink text-sm"
                 key={warning}
               >
                 <TriangleAlertIcon
@@ -521,7 +521,7 @@ export function LetterheadEditor({
         <div className="min-w-0">
           <div className="flex flex-col gap-3 lg:sticky lg:top-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-semibold text-base">{t("preview.label")}</h2>
+              <h2 className="font-medium text-base">{t("preview.label")}</h2>
               <fieldset className="flex flex-wrap gap-1">
                 <legend className="sr-only">{t("preview.label")}</legend>
                 {PREVIEW_TYPES.map((type) => (

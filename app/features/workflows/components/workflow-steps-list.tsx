@@ -24,7 +24,7 @@ import { cn } from "~/lib/utils";
 export function AutoBadge() {
   const { t } = useTranslation("workflows");
   return (
-    <span className="inline-flex h-[18px] shrink-0 items-center gap-0.5 rounded-full bg-amber-100 px-1.5 font-semibold text-[11px] text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+    <span className="inline-flex h-[18px] shrink-0 items-center gap-0.5 rounded-[6px] bg-warning-soft px-1.5 font-medium text-[11px] text-warning-ink">
       <ZapIcon aria-hidden="true" className="size-2.5 fill-current" />
       {t("editor.auto")}
     </span>
@@ -86,7 +86,7 @@ export function WorkflowStepsList({
     <div className="mx-auto flex w-full max-w-2xl flex-col">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h2 className="font-semibold text-base">
+          <h2 className="font-medium text-base">
             {t("editor.stepCount", { count: steps.length })}
           </h2>
           <p className="text-muted-foreground text-sm">
@@ -99,7 +99,7 @@ export function WorkflowStepsList({
             {t("editor.lanes.you")}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-sm bg-sky-300 dark:bg-sky-800" />
+            <span className="size-2.5 rounded-sm bg-info/35" />
             {t("editor.lanes.customer")}
           </span>
         </div>
@@ -119,8 +119,7 @@ export function WorkflowStepsList({
                   aria-current={selected ? "step" : undefined}
                   className={cn(
                     "flex w-full items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-xs transition-shadow",
-                    customer &&
-                      "bg-linear-to-r from-sky-50 to-card to-40% dark:from-sky-950/40",
+                    customer && "bg-linear-to-r from-info-soft to-card to-40%",
                     selected
                       ? "border-primary ring-4 ring-primary/15"
                       : "hover:shadow-sm",
@@ -130,7 +129,7 @@ export function WorkflowStepsList({
                   onClick={() => onSelect(step.key)}
                   type="button"
                 >
-                  <span className="w-5 shrink-0 text-center font-semibold text-muted-foreground text-xs">
+                  <span className="w-5 shrink-0 text-center font-medium text-muted-foreground text-xs">
                     {index + 1}
                   </span>
                   <span
@@ -143,7 +142,7 @@ export function WorkflowStepsList({
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-center gap-1.5">
-                      <span className="truncate font-semibold text-sm">
+                      <span className="truncate font-medium text-sm">
                         {step.name || t("editor.untitledStep")}
                       </span>
                       {isAutomaticStep(step, index) ? <AutoBadge /> : null}
@@ -161,9 +160,9 @@ export function WorkflowStepsList({
                   ) : null}
                   <span
                     className={cn(
-                      "inline-flex h-[22px] shrink-0 items-center rounded-full px-2 font-semibold text-[11px]",
+                      "inline-flex h-[22px] shrink-0 items-center rounded-[6px] px-2 font-medium text-[11px]",
                       customer
-                        ? "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200"
+                        ? "bg-info-soft text-info-ink"
                         : "bg-muted text-muted-foreground",
                     )}
                   >
@@ -178,19 +177,19 @@ export function WorkflowStepsList({
                   <li aria-hidden="true">{connector}</li>
                   <li>
                     <button
-                      className="ml-11 flex w-[calc(100%-2.75rem)] items-center gap-2.5 rounded-lg border-[1.5px] border-sky-300 border-dashed bg-sky-50 px-3 py-2 text-left dark:border-sky-800 dark:bg-sky-950/40"
+                      className="ml-11 flex w-[calc(100%-2.75rem)] items-center gap-2.5 rounded-lg border-[1.5px] border-info/45 border-dashed bg-info-soft px-3 py-2 text-left"
                       onClick={() => onSelect(step.key)}
                       type="button"
                     >
                       <UserCheckIcon
                         aria-hidden="true"
-                        className="size-4 shrink-0 text-sky-800 dark:text-sky-300"
+                        className="size-4 shrink-0 text-info-ink"
                       />
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="font-semibold text-sky-950 text-sm dark:text-sky-100">
+                        <span className="font-medium text-info-ink text-sm">
                           {t(gateText(step).title)}
                         </span>
-                        <span className="text-sky-900/80 text-xs dark:text-sky-200/80">
+                        <span className="text-info-ink/80 text-xs">
                           {t(gateText(step).description)}
                         </span>
                       </span>

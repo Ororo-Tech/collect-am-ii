@@ -217,7 +217,7 @@ export function WorkflowEditor({
         <div className="flex min-w-0 flex-[1_1_320px] flex-col">
           <input
             aria-label={t("editor.name")}
-            className="-ml-1.5 w-full max-w-lg rounded-md border border-transparent bg-transparent px-1.5 py-0.5 font-semibold text-lg outline-none hover:border-input focus:border-ring focus:ring-2 focus:ring-ring/30"
+            className="-ml-1.5 w-full max-w-lg rounded-md border border-transparent bg-transparent px-1.5 py-0.5 font-medium text-lg outline-none hover:border-input focus:border-ring focus:ring-2 focus:ring-ring/30"
             defaultValue={workflow.name}
             maxLength={120}
             name="name"
@@ -237,7 +237,7 @@ export function WorkflowEditor({
 
         <div className="flex flex-wrap items-center gap-3">
           {issues.length === 0 ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-green-700 text-sm dark:text-green-400">
+            <span className="inline-flex items-center gap-1.5 font-medium text-positive-ink text-sm">
               <CircleCheckIcon aria-hidden="true" className="size-4" />
               {t("editor.ready")}
             </span>

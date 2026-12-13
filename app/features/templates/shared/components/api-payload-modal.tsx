@@ -38,7 +38,7 @@ function CopyableSection({
           variant="outline"
         >
           {copied ? (
-            <Check className="h-4 w-4 text-green-600" />
+            <Check className="h-4 w-4 text-positive" />
           ) : (
             <Copy className="h-4 w-4" />
           )}

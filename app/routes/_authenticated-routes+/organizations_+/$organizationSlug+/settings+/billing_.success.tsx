@@ -78,9 +78,9 @@ export default function BillingSuccessRoute({ params }: Route.ComponentProps) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-4 py-4 md:py-6 lg:px-6">
       <div className="flex max-w-xl flex-col items-center px-4 text-center">
-        <BadgeCheckIcon className="mx-auto size-16 text-green-400 dark:text-green-500" />
+        <BadgeCheckIcon className="mx-auto size-16 text-positive" />
 
-        <h3 className="text-foreground mt-2 text-lg font-semibold">
+        <h3 className="text-foreground mt-2 text-lg font-medium">
           {t("paymentSuccessful")}
         </h3>
 

@@ -133,13 +133,13 @@ export function ResizableLogo({
       </button>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute -inset-1 rounded border border-dashed border-blue-400 transition-opacity group-hover/logo:opacity-100 ${
+        className={`pointer-events-none absolute -inset-1 rounded border border-dashed border-focus transition-opacity group-hover/logo:opacity-100 ${
           isDragging ? "opacity-100" : "opacity-0"
         }`}
       />
       <button
         aria-label={`Resize logo (${currentHeight}px tall). Use arrow keys to adjust.`}
-        className={`absolute -right-2.5 -bottom-2.5 size-3 cursor-nwse-resize touch-none rounded-sm border border-blue-500 bg-white shadow-sm transition-opacity group-hover/logo:opacity-100 focus-visible:opacity-100 ${
+        className={`absolute -right-2.5 -bottom-2.5 size-3 cursor-nwse-resize touch-none rounded-sm border border-focus bg-white shadow-sm transition-opacity group-hover/logo:opacity-100 focus-visible:opacity-100 ${
           isDragging ? "opacity-100" : "opacity-0"
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -153,7 +153,7 @@ export function ResizableLogo({
         type="button"
       />
       {isDragging && (
-        <span className="pointer-events-none absolute top-full left-0 mt-2 rounded bg-gray-900 px-1.5 py-0.5 text-[10px] text-white tabular-nums">
+        <span className="pointer-events-none absolute top-full left-0 mt-2 rounded bg-action px-1.5 py-0.5 text-[10px] text-on-action tabular-nums">
           {currentHeight}px
         </span>
       )}

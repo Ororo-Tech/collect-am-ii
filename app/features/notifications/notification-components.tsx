@@ -33,11 +33,11 @@ export function NotificationsDot({
   return (
     <div
       className={cn(
-        "text-primary flex items-center justify-center rounded-full",
+        "text-critical flex items-center justify-center rounded-full",
         // Position + styling depending on blinking.
-        !blinking && "bg-primary/10 p-1",
+        !blinking && "bg-critical/10 p-1",
         // Only apply these reduced-motion tweaks when blinking is enabled.
-        blinking && "motion-reduce:bg-primary/10 motion-reduce:p-1",
+        blinking && "motion-reduce:bg-critical/10 motion-reduce:p-1",
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function NotificationsDot({
       {blinking && (
         <span
           className={cn(
-            "bg-primary absolute size-2 animate-ping rounded-full opacity-75",
+            "bg-critical absolute size-2 animate-ping rounded-full opacity-75",
             "motion-reduce:animate-none",
           )}
         />

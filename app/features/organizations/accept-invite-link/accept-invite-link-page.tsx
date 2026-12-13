@@ -47,7 +47,7 @@ export function AcceptInviteLinkPage({
         </div>
 
         <div className="text-center">
-          <h1 className="text-foreground text-xl font-bold tracking-tight sm:text-6xl">
+          <h1 className="text-foreground text-xl font-medium tracking-tight sm:text-6xl">
             {t("inviteYouToJoin", { inviterName, organizationName })}
           </h1>
 

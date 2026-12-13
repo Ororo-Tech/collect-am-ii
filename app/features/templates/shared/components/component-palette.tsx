@@ -149,7 +149,7 @@ export function ComponentPalette({
   const paletteContent = (
     <div className="p-4">
       <h2
-        className="text-lg font-bold mb-2"
+        className="text-lg font-medium mb-2"
         data-testid="component-palette-heading"
       >
         Components
@@ -252,9 +252,9 @@ function DraggableComponent({
         <div className="text-primary mt-0.5">{iconMap[component.type]}</div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-semibold">{component.label}</h3>
+            <h3 className="text-sm font-medium">{component.label}</h3>
             {isAlreadyAdded && (
-              <Check className="h-4 w-4 text-green-600 shrink-0" />
+              <Check className="h-4 w-4 text-positive shrink-0" />
             )}
           </div>
           <p className="text-xs text-muted-foreground line-clamp-2">

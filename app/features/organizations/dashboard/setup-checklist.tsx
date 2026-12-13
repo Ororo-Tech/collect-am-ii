@@ -104,7 +104,7 @@ export function SetupChecklist({
     <div className="flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-semibold text-2xl tracking-tight">
+          <h1 className="font-medium text-title-l">
             {firstName
               ? t("welcome", { appName: tCommon("appName"), name: firstName })
               : t("welcomeNoName", { appName: tCommon("appName") })}
@@ -129,11 +129,11 @@ export function SetupChecklist({
       <div className="flex flex-wrap items-start gap-4">
         <section
           aria-labelledby="setup-title"
-          className="min-w-0 flex-[2_1_560px] rounded-xl border bg-card"
+          className="min-w-0 flex-[2_1_560px] rounded-xl border border-line bg-card"
         >
           <div className="flex flex-col gap-3 px-5 pt-5 pb-4">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-semibold text-base" id="setup-title">
+              <h2 className="font-medium text-title-s" id="setup-title">
                 {t("title")}
               </h2>
               <span className="text-muted-foreground text-sm tabular-nums">
@@ -145,34 +145,39 @@ export function SetupChecklist({
               aria-valuemax={steps.length}
               aria-valuemin={0}
               aria-valuenow={done}
-              className="h-1.5 overflow-hidden rounded-full bg-muted"
+              className="flex h-2 gap-0.5"
               role="progressbar"
             >
-              <div
-                className="h-full rounded-full bg-primary"
-                style={{ width: `${(done / steps.length) * 100}%` }}
-              />
+              {steps.map((step, index) => (
+                <span
+                  className={cn(
+                    "flex-1 rounded-[2px]",
+                    index < done ? "bg-meter-fill" : "bg-surface-muted",
+                  )}
+                  key={step.titleKey}
+                />
+              ))}
             </div>
           </div>
           <ol>
             {steps.map((step, index) => (
               <li
-                className="flex items-start gap-3.5 border-t px-5 py-4"
+                className="flex items-start gap-3.5 border-line-soft border-t px-5 py-4"
                 key={step.key}
               >
                 {step.done ? (
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700 dark:bg-green-400/15 dark:text-green-400">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-positive-soft text-positive-ink">
                     <CheckIcon aria-label={t("done")} className="size-4" />
                   </span>
                 ) : (
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border font-semibold text-muted-foreground text-xs">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-line-control font-medium text-ink-muted text-xs">
                     {index + 1}
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
                   <span
                     className={cn(
-                      "block font-semibold",
+                      "block font-medium",
                       step.done && "text-muted-foreground",
                     )}
                   >
@@ -201,7 +206,7 @@ export function SetupChecklist({
           className="flex min-w-0 flex-[1_1_300px] flex-col gap-3"
         >
           <h2
-            className="font-semibold text-muted-foreground text-xs uppercase tracking-wider"
+            className="text-label-caps text-ink-muted uppercase"
             id="setup-preview-title"
           >
             {t("preview.title")}
@@ -227,13 +232,13 @@ export function SetupChecklist({
             },
           ].map((card) => (
             <div
-              className="flex flex-col gap-1.5 rounded-xl border border-dashed bg-card px-4 py-4"
+              className="flex flex-col gap-1.5 rounded-xl border border-line-control border-dashed bg-surface-sunken px-4 py-4"
               key={card.key}
             >
               <span className="font-medium text-muted-foreground">
                 {card.label}
               </span>
-              <span className="font-semibold text-2xl text-muted-foreground tabular-nums">
+              <span className="font-normal text-kpi text-muted-foreground tabular-nums">
                 {card.value}
               </span>
               <span className="text-muted-foreground text-sm">{card.note}</span>

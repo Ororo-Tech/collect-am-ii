@@ -19,11 +19,11 @@ export function NotFound({ className }: NotFoundProps) {
       )}
     >
       <div className="text-center">
-        <p className="text-primary text-base font-semibold">
+        <p className="text-primary text-base font-medium">
           {t("notFound.status")}
         </p>
 
-        <h1 className="text-foreground mt-4 text-3xl font-bold tracking-tighter sm:text-5xl">
+        <h1 className="text-foreground mt-4 text-3xl font-medium tracking-tighter sm:text-5xl">
           {t("notFound.title")}
         </h1>
 
