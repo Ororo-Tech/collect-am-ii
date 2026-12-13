@@ -1,6 +1,6 @@
 import {
-  CalendarCheckIcon,
   CircleHelpIcon,
+  ClipboardListIcon,
   FileTextIcon,
   HandshakeIcon,
   LayoutDashboardIcon,
@@ -109,7 +109,7 @@ export function AppSidebar({
               }),
             },
             {
-              icon: CalendarCheckIcon,
+              icon: ClipboardListIcon,
               title: t("app.bookings"),
               url: href("/organizations/:organizationSlug/forms", {
                 organizationSlug,
