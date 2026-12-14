@@ -97,6 +97,7 @@ export async function retrieveBookingSources(organizationId: string) {
   return await prisma.bookingSource.findMany({
     include: {
       _count: { select: { requests: true } },
+      form: { select: { publishedVersionId: true, slug: true } },
       workflow: { select: { id: true, name: true } },
     },
     orderBy: { createdAt: "asc" },

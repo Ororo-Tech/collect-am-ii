@@ -100,10 +100,15 @@ export async function receiveBookingResponse({
   organizationId,
   sourceId,
   payload,
+  formVersionId,
 }: {
   organizationId: string;
   sourceId: string;
-  payload: BookingResponsePayload;
+  payload: Omit<BookingResponsePayload, "answers"> & {
+    answers: BookingAnswer[];
+  };
+  /** For a built-in form: the published version the customer answered. */
+  formVersionId?: string;
 }) {
   const source = await prisma.bookingSource.findFirst({
     where: { archivedAt: null, id: sourceId, organizationId },
@@ -127,13 +132,18 @@ export async function receiveBookingResponse({
   }
 
   const answers: BookingAnswer[] = payload.answers;
+  // A built-in form's questions and field map are set when it's published;
+  // a Google Form's come from the responses it sends.
+  const fromGoogle = source.kind === "googleForm";
   const questions = answers.map(({ itemId, question }) => ({
     itemId,
     question,
   }));
   const storedMap = parseFieldMap(source.fieldMap);
   const guessedMap =
-    Object.keys(storedMap).length === 0 ? guessFieldMap(questions) : null;
+    fromGoogle && Object.keys(storedMap).length === 0
+      ? guessFieldMap(questions)
+      : null;
   const details = extractBookingDetails(answers, guessedMap ?? storedMap);
   const email = validEmail(details.email) ?? payload.respondentEmail;
 
@@ -155,6 +165,7 @@ export async function receiveBookingResponse({
           eventDate: details.eventDate,
           eventTime: details.eventTime,
           externalId: payload.responseId,
+          formVersionId: formVersionId ?? null,
           organizationId,
           packageAnswer: details.package,
           phone: details.phone,
@@ -167,7 +178,7 @@ export async function receiveBookingResponse({
       await tx.bookingSource.update({
         data: {
           lastReceivedAt: new Date(),
-          questions,
+          ...(fromGoogle ? { questions } : {}),
           ...(guessedMap ? { fieldMap: guessedMap } : {}),
         },
         where: { id: sourceId },

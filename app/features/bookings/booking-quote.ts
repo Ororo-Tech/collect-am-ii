@@ -12,13 +12,20 @@ export const MAX_COUNT_FROM_ANSWER = 1000;
 
 /**
  * How a connected form's answers become lines on the first document:
- * - `answer`: when the question's answer includes `text`, add the product;
+ * - `answer`: when the question's answer includes `text` (or, for a built-in
+ *   form, when the chosen options include `optionId`), add the product;
  * - `count`: add the product as many times as the number in the answer;
  * - `after`: add the product when the event starts at or after `time`.
  * Plus, optionally, a refundable caution of a fixed amount.
  */
 export type QuoteRule =
-  | { kind: "answer"; itemId: string; text: string; productId: string }
+  | {
+      kind: "answer";
+      itemId: string;
+      text: string;
+      productId: string;
+      optionId?: string;
+    }
   | { kind: "count"; itemId: string; productId: string }
   | { kind: "after"; time: string; productId: string };
 
@@ -37,6 +44,7 @@ export const quoteRuleSchema = z.discriminatedUnion("kind", [
   z.object({
     itemId,
     kind: z.literal("answer"),
+    optionId: z.string().trim().min(1).max(64).optional(),
     productId,
     text: z.string().trim().min(1).max(MAX_RULE_TEXT_LENGTH),
   }),
@@ -136,7 +144,14 @@ export function quoteBooking({
       case "answer": {
         answerRuleItems.add(rule.itemId);
         const answer = byItem.get(rule.itemId);
-        if (answer && normalize(answer.answer).includes(normalize(rule.text))) {
+        const chosen =
+          rule.optionId && answer?.values
+            ? answer.values.includes(rule.optionId)
+            : Boolean(
+                answer &&
+                  normalize(answer.answer).includes(normalize(rule.text)),
+              );
+        if (answer && chosen) {
           matchedItems.add(rule.itemId);
           add(
             rule.productId,

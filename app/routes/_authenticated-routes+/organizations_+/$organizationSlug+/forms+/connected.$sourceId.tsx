@@ -98,6 +98,7 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
       source: {
         fieldMap: parseFieldMap(source.fieldMap),
         id: source.id,
+        kind: source.kind,
         name: source.name,
         notifyEmails: source.notifyEmails,
         paused: source.pausedAt !== null,
@@ -164,6 +165,7 @@ export default function BookingFormRoute({
   const { t: tFields } = useTranslation("bookings", {
     keyPrefix: "detail.fields",
   });
+  const native = loaderData.source.kind === "native";
   const { source, members, workflows, script, apiKeyPrefix, quoteMap } =
     loaderData;
   const navigation = useNavigation();
@@ -201,6 +203,27 @@ export default function BookingFormRoute({
         </p>
         <h1 className="font-medium text-2xl tracking-tight">{source.name}</h1>
       </header>
+
+      {native ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
+          <p className="max-w-xl text-muted-foreground text-sm">
+            {t("nativeSettings")}
+          </p>
+          <Button asChild variant="outline">
+            <Link
+              to={href(
+                "/organizations/:organizationSlug/forms/build/:sourceId",
+                {
+                  organizationSlug: params.organizationSlug,
+                  sourceId: source.id,
+                },
+              )}
+            >
+              {t("openBuilder")}
+            </Link>
+          </Button>
+        </div>
+      ) : null}
 
       <Form className="flex flex-col gap-6" method="POST" {...form.props}>
         <input name="intent" type="hidden" value={SAVE_BOOKING_FORM_INTENT} />
@@ -301,49 +324,53 @@ export default function BookingFormRoute({
               <span>
                 <span className="block font-medium">{t("paused")}</span>
                 <span className="block text-muted-foreground">
-                  {t("pausedHint")}
+                  {native ? t("pausedHintNative") : t("pausedHint")}
                 </span>
               </span>
             </label>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("fieldMap")}</CardTitle>
-            <CardDescription>
-              {source.questions.length > 0
-                ? t("fieldMapHint")
-                : t("fieldMapWaiting")}
-            </CardDescription>
-          </CardHeader>
-          {source.questions.length > 0 ? (
-            <CardContent className="grid gap-4 sm:grid-cols-2">
-              {BOOKING_FIELDS.map((field) => (
-                <Field key={field}>
-                  <FieldLabel htmlFor={`field-map-${field}`}>
-                    {tFields(field)}
-                  </FieldLabel>
-                  <select
-                    className={cn(inputClassName, "read-only:opacity-100")}
-                    defaultValue={source.fieldMap[field] ?? ""}
-                    id={`field-map-${field}`}
-                    name={`fieldMap.${field}`}
-                  >
-                    <option value="">{t("notMapped")}</option>
-                    {source.questions.map((question) => (
-                      <option key={question.itemId} value={question.itemId}>
-                        {question.question}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-              ))}
-            </CardContent>
-          ) : null}
-        </Card>
+        {native ? null : (
+          <>
+            <Card>
+              <CardHeader>
+                <CardTitle>{t("fieldMap")}</CardTitle>
+                <CardDescription>
+                  {source.questions.length > 0
+                    ? t("fieldMapHint")
+                    : t("fieldMapWaiting")}
+                </CardDescription>
+              </CardHeader>
+              {source.questions.length > 0 ? (
+                <CardContent className="grid gap-4 sm:grid-cols-2">
+                  {BOOKING_FIELDS.map((field) => (
+                    <Field key={field}>
+                      <FieldLabel htmlFor={`field-map-${field}`}>
+                        {tFields(field)}
+                      </FieldLabel>
+                      <select
+                        className={cn(inputClassName, "read-only:opacity-100")}
+                        defaultValue={source.fieldMap[field] ?? ""}
+                        id={`field-map-${field}`}
+                        name={`fieldMap.${field}`}
+                      >
+                        <option value="">{t("notMapped")}</option>
+                        {source.questions.map((question) => (
+                          <option key={question.itemId} value={question.itemId}>
+                            {question.question}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                  ))}
+                </CardContent>
+              ) : null}
+            </Card>
 
-        <QuoteMapEditor {...quoteMap} questions={source.questions} />
+            <QuoteMapEditor {...quoteMap} questions={source.questions} />
+          </>
+        )}
 
         <StickyActionBar>
           <Button disabled={saving} type="submit">
@@ -358,62 +385,64 @@ export default function BookingFormRoute({
         </StickyActionBar>
       </Form>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("setup")}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4 text-sm">
-          <ol className="list-decimal space-y-1.5 pl-5">
-            {(["step1", "step2", "step3", "step4", "step5"] as const).map(
-              (step) => (
-                <li key={step}>{t(`setupSteps.${step}`)}</li>
-              ),
-            )}
-          </ol>
-          <div className="flex items-start gap-3 rounded-lg bg-muted/60 p-3">
-            <KeyRoundIcon
-              aria-hidden="true"
-              className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-            />
-            <div className="space-y-2">
-              <p>
-                {apiKeyPrefix
-                  ? t("apiKeyReady", { prefix: apiKeyPrefix })
-                  : t("apiKeyMissing")}
-              </p>
-              <Button asChild size="sm" variant="outline">
-                <Link
-                  to={href(
-                    "/organizations/:organizationSlug/settings/api-keys",
-                    {
-                      organizationSlug: params.organizationSlug,
-                    },
-                  )}
-                >
-                  {t("openApiKeys")}
-                </Link>
-              </Button>
+      {native ? null : (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("setup")}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4 text-sm">
+            <ol className="list-decimal space-y-1.5 pl-5">
+              {(["step1", "step2", "step3", "step4", "step5"] as const).map(
+                (step) => (
+                  <li key={step}>{t(`setupSteps.${step}`)}</li>
+                ),
+              )}
+            </ol>
+            <div className="flex items-start gap-3 rounded-lg bg-muted/60 p-3">
+              <KeyRoundIcon
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+              />
+              <div className="space-y-2">
+                <p>
+                  {apiKeyPrefix
+                    ? t("apiKeyReady", { prefix: apiKeyPrefix })
+                    : t("apiKeyMissing")}
+                </p>
+                <Button asChild size="sm" variant="outline">
+                  <Link
+                    to={href(
+                      "/organizations/:organizationSlug/settings/api-keys",
+                      {
+                        organizationSlug: params.organizationSlug,
+                      },
+                    )}
+                  >
+                    {t("openApiKeys")}
+                  </Link>
+                </Button>
+              </div>
             </div>
-          </div>
-          <p className="text-muted-foreground">{t("verifiedEmail")}</p>
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-medium">{t("script")}</span>
-              <CopyScriptButton script={script} />
+            <p className="text-muted-foreground">{t("verifiedEmail")}</p>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-medium">{t("script")}</span>
+                <CopyScriptButton script={script} />
+              </div>
+              <pre className="max-h-96 overflow-auto rounded-lg border bg-muted/40 p-3 text-xs leading-relaxed">
+                <code>{script}</code>
+              </pre>
             </div>
-            <pre className="max-h-96 overflow-auto rounded-lg border bg-muted/40 p-3 text-xs leading-relaxed">
-              <code>{script}</code>
-            </pre>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
 
       <Form
         className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed p-4"
         method="POST"
       >
         <p className="max-w-xl text-muted-foreground text-sm">
-          {t("archiveHint")}
+          {native ? t("archiveHintNative") : t("archiveHint")}
         </p>
         <Button
           name="intent"
@@ -421,7 +450,7 @@ export default function BookingFormRoute({
           value={ARCHIVE_BOOKING_FORM_INTENT}
           variant="outline"
         >
-          {t("archive")}
+          {native ? t("archiveNative") : t("archive")}
         </Button>
       </Form>
     </div>

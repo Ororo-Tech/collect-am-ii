@@ -269,9 +269,9 @@ model NotificationPanel {
 }
 
 model Template {
-  id                          String         @id @default(cuid(2))
-  createdAt                   DateTime       @default(now())
-  updatedAt                   DateTime       @updatedAt
+  id                          String                 @id @default(cuid(2))
+  createdAt                   DateTime               @default(now())
+  updatedAt                   DateTime               @updatedAt
   name                        String
   type                        TemplateType
   organizationId              String
@@ -281,17 +281,17 @@ model Template {
   sourceTemplateId            String?
   /// The template deals use for this type when a workflow step doesn't pick
   /// one. At most one per organization and type.
-  isDefault                   Boolean        @default(false)
+  isDefault                   Boolean                @default(false)
   /// Documents from this template carry its letterhead (`letterhead`).
-  usesLetterhead              Boolean        @default(false)
+  usesLetterhead              Boolean                @default(false)
   /// The letterhead copied in when the template was made, or refreshed from
   /// the editor (see `LetterheadSnapshot`). Its colours follow the
   /// template's own palette, so editing the template changes them too.
   letterhead                  Json?
   /// Overrides the copied letterhead's header style; null keeps it.
   headerStyle                 LetterheadHeaderStyle?
-  organization                Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  checkoutPagesUsingAsReceipt CheckoutPage[] @relation("CheckoutReceiptTemplate")
+  organization                Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  checkoutPagesUsingAsReceipt CheckoutPage[]         @relation("CheckoutReceiptTemplate")
   workflowSteps               WorkflowStep[]
   dealSteps                   DealStep[]
   generatedReceipts           Receipt[]
@@ -1083,6 +1083,8 @@ model BusinessDocument {
 enum BookingSourceKind {
   /// A Google Form whose Apps Script posts each response.
   googleForm
+  /// A booking form built in CollectAm, answered at /book/:slug.
+  native
 }
 
 enum BookingRequestStatus {
@@ -1124,8 +1126,44 @@ model BookingSource {
   createdBy      UserAccount?             @relation("BookingSourceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   recipients     BookingSourceRecipient[]
   requests       BookingRequest[]
+  /// The form itself, for a booking form built in CollectAm.
+  form           BookingForm?
 
   @@index([organizationId, archivedAt])
+}
+
+/// A booking form built in CollectAm. Edits go to the draft; customers see
+/// the published version.
+model BookingForm {
+  sourceId           String               @id
+  source             BookingSource        @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  /// The public address: /book/:slug.
+  slug               String               @unique
+  /// The form being edited: `{ intro, thanks, sections, settings }`.
+  draft              Json
+  /// The version customers see; null until the form is first published.
+  publishedVersionId String?              @unique
+  publishedVersion   BookingFormVersion?  @relation("PublishedBookingFormVersion", fields: [publishedVersionId], references: [id], onDelete: SetNull)
+  versions           BookingFormVersion[] @relation("BookingFormVersions")
+}
+
+/// A booking form as it was published. Never edited afterwards, so a
+/// response always shows the questions its customer answered.
+model BookingFormVersion {
+  id            String           @id @default(cuid(2))
+  formId        String
+  form          BookingForm      @relation("BookingFormVersions", fields: [formId], references: [sourceId], onDelete: Cascade)
+  version       Int
+  /// `{ title, intro, thanks, sections, settings }`, as published.
+  content       Json
+  publishedAt   DateTime         @default(now())
+  publishedById String?
+  publishedFor  BookingForm?     @relation("PublishedBookingFormVersion")
+  requests      BookingRequest[]
+
+  @@unique([formId, version])
 }
 
 /// A member told about new bookings from a form. A form with none tells
@@ -1167,6 +1205,9 @@ model BookingRequest {
   status          BookingRequestStatus @default(new)
   customerId      String?
   customer        Customer?            @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  /// The version of a built-in form this response answered.
+  formVersionId   String?
+  formVersion     BookingFormVersion?  @relation(fields: [formVersionId], references: [id], onDelete: SetNull)
 
   @@unique([sourceId, externalId])
   @@index([organizationId, status, submittedAt])

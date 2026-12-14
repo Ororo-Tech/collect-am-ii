@@ -18,7 +18,14 @@ export type BookingField = (typeof BOOKING_FIELDS)[number];
 export type BookingFieldMap = Partial<Record<BookingField, string>>;
 
 export type BookingQuestion = { itemId: string; question: string };
-export type BookingAnswer = BookingQuestion & { answer: string };
+/**
+ * One answer as stored. A built-in form's choice questions also keep the
+ * chosen options' ids in `values`, so pricing matches them exactly.
+ */
+export type BookingAnswer = BookingQuestion & {
+  answer: string;
+  values?: string[];
+};
 
 const fieldMapSchema = z.record(z.string(), z.unknown()).transform((value) =>
   Object.fromEntries(
@@ -36,7 +43,12 @@ export function parseFieldMap(value: unknown): BookingFieldMap {
 }
 
 const storedAnswersSchema = z.array(
-  z.object({ answer: z.string(), itemId: z.string(), question: z.string() }),
+  z.object({
+    answer: z.string(),
+    itemId: z.string(),
+    question: z.string(),
+    values: z.array(z.string()).optional(),
+  }),
 );
 
 /** Reads stored answers or questions, ignoring anything malformed. */
