@@ -39,8 +39,14 @@ export default {
   },
   detail: {
     received: "Eingegangen am {{date}} über {{form}}",
+    dayTaken:
+      "Der gewünschte Tag ist bereits ausgebucht oder geschlossen. Prüfe das, bevor du ein Angebot sendest.",
     details: "Details",
     fields: {
+      company: "Firma",
+      address: "Adresse",
+      endDate: "Enddatum",
+      endTime: "Endzeit",
       customerName: "Kunde",
       email: "E-Mail",
       eventDate: "Datum",
@@ -78,6 +84,8 @@ export default {
     priced: {
       title: "Aus deinen Preisregeln",
       line: "{{name}} × {{quantity}}",
+      discount: "Rabatt ({{percent}} %)",
+      surcharge: "Aufschlag ({{percent}} %)",
       caution: "Erstattbare Kaution",
       none: "Keine Regel passt zu diesen Antworten.",
       unmatched: "Keine Regel passt zu „{{answer}}“ bei „{{question}}“.",
@@ -122,6 +130,15 @@ export default {
       nightFee:
         "Ein Zeitpreis braucht eine Uhrzeit und ein Produkt, bei der Frage nach der Startzeit.",
       tooManyPrices: "Das Formular hat mehr als 30 Preise. Entferne einige.",
+      weekdayPrice: "Ein Wochentagspreis braucht Tage und ein Produkt.",
+      badAdjustment:
+        "Ein Rabatt oder Aufschlag muss zwischen 1 und 100 % liegen.",
+      badRange:
+        "Bei einer Datumsfrage liegt das früheste Datum nach dem spätesten, oder der kürzeste Aufenthalt ist länger als der längste.",
+      badCondition:
+        "Eine Bedingung verweist auf eine spätere oder entfernte Frage oder auf eine Antwort, die es nicht mehr gibt.",
+      conditionalName:
+        "Die Frage nach dem Namen kann nicht ausgeblendet werden.",
     },
     address: "Adresse des Formulars",
     addressHint:
@@ -163,6 +180,10 @@ export default {
     noRole: "Nur eine Antwort",
     roleHint: "CollectAm findet damit den Kunden sowie Datum, Uhrzeit und Ort.",
     roles: {
+      company: "Firma",
+      address: "Adresse des Kunden",
+      endDate: "Enddatum",
+      endTime: "Endzeit",
       customerName: "Name des Kunden",
       phone: "Telefon",
       email: "E-Mail",
@@ -194,6 +215,69 @@ export default {
     afterTimeAdds: "Fügt hinzu",
     afterTimeHint:
       "Für eine Gebühr ab einer Uhrzeit, etwa eine Nacht- oder Spätgebühr.",
+    maxDaysAhead: "Spätestes Datum (Tage ab heute)",
+    maxDaysAheadHint: "Leer lassen für keine Grenze.",
+    weekdays: "Tage mit Preis",
+    weekdayAdds: "An diesen Tagen kommt hinzu",
+    weekdaysHint:
+      "Für eine Gebühr an bestimmten Tagen, etwa einen Wochenendtarif.",
+    perDay: "Aufenthalt zählen in",
+    perDayDays: "Tagen (beide Enden zählen)",
+    perDayNights: "Nächten",
+    eachDayAdds: "Jeder Tag fügt hinzu",
+    eachNightAdds: "Jede Nacht fügt hinzu",
+    minLength: "Kürzester Aufenthalt",
+    maxLength: "Längster Aufenthalt",
+    rangeHint:
+      "Das Produkt kommt für jeden Tag oder jede Nacht einmal hinzu. Grenzen leer lassen für keine.",
+    fileHint:
+      "Kunden können bis zu {{count}} Fotos oder PDFs mit je {{size}} MB senden. Nur dein Team kann sie öffnen.",
+    adjustLabel: "Preisänderung für Option {{number}}",
+    adjustPercent: "Prozent für Option {{number}}",
+    adjustNone: "Keine Preisänderung",
+    adjustDiscount: "Rabatt",
+    adjustSurcharge: "Aufschlag",
+    showIf: "Diese Frage zeigen",
+    showSection: "Diesen Abschnitt zeigen",
+    always: "Immer",
+    whenAnswered: "Wenn „{{question}}“ beantwortet ist",
+    conditionMissing: "Eine Frage, die nicht mehr davor steht",
+    showIfOptions: "…mit einer dieser Antworten",
+    showIfHint: "Nichts ankreuzen, um sie bei jeder Antwort zu zeigen.",
+    conditional: "bedingt",
+    yes: "Ja",
+    no: "Nein",
+    priceDisplay: "Preise für Kunden",
+    priceDisplays: {
+      none: "Keine Preise",
+      options: "Preis jeder Option",
+      estimate: "Preise und laufende Summe",
+    },
+    closesOn: "Letzter Buchungstag",
+    closesOnHint:
+      "Das Formular schließt nach diesem Tag. Leer lassen, um es offen zu halten.",
+    availability: {
+      title: "Verfügbarkeit",
+      hint: "Formulare, die dieselben Leute oder Dinge buchen, können eine teilen. Ein Tag schließt, wenn du ihn sperrst oder genug Buchungen dafür zu Deals wurden.",
+      select: "Buchbare Tage",
+      none: "Jeder Tag",
+      newOne: "Neue Verfügbarkeit…",
+      defaultName: "Buchungen",
+      name: "Name",
+      perDay: "Buchungen pro Tag",
+      perDayHint:
+        "Leer lassen für keine Grenze. Ein stornierter Deal gibt seinen Tag frei.",
+      blocked: "Gesperrte Tage",
+      addBlocked: "Tag sperren",
+      removeBlocked: "{{date}} freigeben",
+      noBlocked: "Keine Tage gesperrt.",
+      save: "Verfügbarkeit speichern",
+      saving: "Speichern…",
+      saveFailed:
+        "Konnte nicht speichern. Prüfe die Zahlen und versuche es erneut.",
+      sharedWith_one: "Von {{count}} Formular genutzt",
+      sharedWith_other: "Von {{count}} Formularen genutzt",
+    },
     types: {
       shortText: "Kurzer Text",
       longText: "Langer Text",
@@ -206,6 +290,8 @@ export default {
       phone: "Telefon",
       email: "E-Mail",
       address: "Adresse",
+      dateRange: "Zeitraum",
+      file: "Datei-Upload",
     },
     noProducts:
       "Lege deine Leistungen als Produkte an, um Preise ins Formular zu setzen.",
@@ -216,6 +302,7 @@ export default {
       published: "Version {{version}} veröffentlicht. Kunden sehen sie jetzt.",
       discarded: "Änderungen verworfen.",
       addressChanged: "Adresse des Formulars geändert.",
+      availabilitySaved: "Verfügbarkeit gespeichert.",
     },
   },
   publicForm: {
@@ -243,6 +330,26 @@ export default {
     unpublishedTitle: "Dieses Formular ist noch nicht offen",
     unpublishedBody:
       "Schau bald wieder vorbei oder kontaktiere {{business}} direkt.",
+    closedTitle: "Buchungen sind geschlossen",
+    closedBody:
+      "{{business}} nimmt über dieses Formular keine Buchungen mehr an.",
+    closedNotice: "Dieses Formular nimmt keine Buchungen mehr an.",
+    rangeFrom: "Von",
+    rangeTo: "Bis",
+    perDayPrice: "{{price}} pro Tag.",
+    perNightPrice: "{{price}} pro Nacht.",
+    weekdayPrice: "Am {{days}} kommen {{price}} hinzu.",
+    stayDays_one: "{{count}} Tag",
+    stayDays_other: "{{count}} Tage",
+    stayNights_one: "{{count}} Nacht",
+    stayNights_other: "{{count}} Nächte",
+    stayMin: "Mindestens {{stay}}.",
+    stayMax: "Höchstens {{stay}}.",
+    fileHelp: "Bis zu {{count}} Fotos oder PDFs mit je {{size}} MB.",
+    optionDiscount: "{{percent}} % Rabatt",
+    optionSurcharge: "+{{percent}} %",
+    estimateTitle: "Geschätzte Summe",
+    estimateNote: "Dein Angebot bestätigt den endgültigen Preis.",
     contact: "Kontakt: {{contact}}",
     stale:
       "Dieses Formular wurde aktualisiert. Lade die Seite neu, um die neueste Version zu beantworten.",
@@ -256,6 +363,13 @@ export default {
       tooLong: "Diese Antwort ist zu lang.",
       tooSoon: "Wähle ein späteres Datum.",
       outOfRange: "Wähle eine Zahl im angegebenen Bereich.",
+      tooLate: "Wähle ein früheres Datum.",
+      unavailable: "Dieser Tag ist ausgebucht. Wähle einen anderen.",
+      tooManyFiles: "Sende höchstens 3 Dateien.",
+      fileTooLarge: "Jede Datei darf höchstens 5 MB groß sein.",
+      fileType: "Sende Fotos (JPEG, PNG, WebP oder GIF) oder PDFs.",
+      stayLength: "Wähle Daten innerhalb der angegebenen Grenzen.",
+      endBeforeStart: "Das Enddatum darf nicht vor dem Startdatum liegen.",
     },
   },
   forms: {
@@ -271,8 +385,14 @@ export default {
       description:
         "Starte mit einer Vorlage und passe sie an: deine Fragen, deine Preise, dein Briefkopf. Kunden beantworten es unter einem eigenen Link.",
       sample: "Starten mit",
+      samplesGroup: "Vorlagen",
+      copyGroup: "Verbundenes Formular kopieren",
+      copyOf: "Kopie von {{name}}",
       samples: {
         eventBooking: "Veranstaltungsbuchung",
+        appointment: "Termin",
+        rental: "Vermietung",
+        registration: "Anmeldung",
         quoteRequest: "Angebotsanfrage",
         order: "Bestellung",
         blank: "Leer",

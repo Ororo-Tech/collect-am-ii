@@ -26,7 +26,12 @@ type Product = {
   currency: string;
 };
 
-type Kind = QuoteRule["kind"];
+/** The rules a connected Google Form's pricing card edits. */
+type ConnectedRule = Extract<QuoteRule, { kind: "answer" | "count" | "after" }>;
+type Kind = ConnectedRule["kind"];
+
+const isConnectedRule = (rule: QuoteRule): rule is ConnectedRule =>
+  rule.kind === "answer" || rule.kind === "count" || rule.kind === "after";
 
 /** A rule as it's being edited: any field may still be empty. */
 type DraftRule = {
@@ -38,7 +43,7 @@ type DraftRule = {
   productId: string;
 };
 
-function toDraft(rule: QuoteRule, index: number): DraftRule {
+function toDraft(rule: ConnectedRule, index: number): DraftRule {
   return {
     itemId: rule.kind === "after" ? "" : rule.itemId,
     key: `saved-${index}`,
@@ -50,7 +55,7 @@ function toDraft(rule: QuoteRule, index: number): DraftRule {
 }
 
 /** The finished rule, or null while something is missing. */
-function toRule(draft: DraftRule): QuoteRule | null {
+function toRule(draft: DraftRule): ConnectedRule | null {
   if (!draft.productId) return null;
   switch (draft.kind) {
     case "answer":
@@ -99,7 +104,7 @@ export function QuoteMapEditor({
   });
   const id = useId();
   const [rules, setRules] = useState<DraftRule[]>(() =>
-    savedRules.map(toDraft),
+    savedRules.filter(isConnectedRule).map(toDraft),
   );
   const [caution, setCaution] = useState(savedCaution);
   const [nextKey, setNextKey] = useState(0);

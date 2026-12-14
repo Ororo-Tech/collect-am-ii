@@ -2,7 +2,10 @@ import { z } from "zod";
 
 import type { BOOKING_FIELDS } from "./booking-fields";
 import { answerText } from "./booking-fields";
-import { BOOKING_FORM_SAMPLE_KEYS } from "./booking-form-samples";
+import {
+  BOOKING_FORM_SAMPLE_KEYS,
+  COPY_FORM_PREFIX,
+} from "./booking-form-samples";
 import {
   BUILD_BOOKING_FORM_INTENT,
   CREATE_BOOKING_FORM_INTENT,
@@ -70,7 +73,13 @@ export const buildBookingFormSchema = z.object({
     .trim()
     .min(1, { message: "bookings:forms.nameRequired" })
     .max(100, { message: "bookings:forms.nameTooLong" }),
-  sample: z.enum(BOOKING_FORM_SAMPLE_KEYS).default("eventBooking"),
+  /** A sample's key, or "copy:<id>" to copy a connected form. */
+  sample: z
+    .union([
+      z.enum(BOOKING_FORM_SAMPLE_KEYS),
+      z.string().regex(new RegExp(`^${COPY_FORM_PREFIX}[A-Za-z0-9_-]{1,64}$`)),
+    ])
+    .default("eventBooking"),
   workflowId: z.string().trim().optional().default(""),
 });
 
@@ -86,6 +95,10 @@ const fieldMapInput = z
     package: mappedQuestion,
     phone: mappedQuestion,
     venue: mappedQuestion,
+    company: mappedQuestion,
+    address: mappedQuestion,
+    endDate: mappedQuestion,
+    endTime: mappedQuestion,
   } satisfies Record<(typeof BOOKING_FIELDS)[number], typeof mappedQuestion>)
   .optional()
   .default({
@@ -96,6 +109,10 @@ const fieldMapInput = z
     package: "",
     phone: "",
     venue: "",
+    company: "",
+    address: "",
+    endDate: "",
+    endTime: "",
   });
 
 export const saveBookingFormSchema = z.object({

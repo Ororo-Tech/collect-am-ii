@@ -15,8 +15,13 @@ export const MAX_COUNT_FROM_ANSWER = 1000;
  * - `answer`: when the question's answer includes `text` (or, for a built-in
  *   form, when the chosen options include `optionId`), add the product;
  * - `count`: add the product as many times as the number in the answer;
- * - `after`: add the product when the event starts at or after `time`.
- * Plus, optionally, a refundable caution of a fixed amount.
+ * - `after`: add the product when the event starts at or after `time`;
+ * - `perDay`: add the product once a day (or night) of a date range;
+ * - `weekday`: add the product when a date falls on one of `weekdays`;
+ * - `adjust`: when the option is chosen, take a percentage off the priced
+ *   lines, or add a percentage on top.
+ * Plus, optionally, a refundable caution of a fixed amount. The last three
+ * come from booking forms built in CollectAm.
  */
 export type QuoteRule =
   | {
@@ -27,7 +32,22 @@ export type QuoteRule =
       optionId?: string;
     }
   | { kind: "count"; itemId: string; productId: string }
-  | { kind: "after"; time: string; productId: string };
+  | { kind: "after"; time: string; productId: string }
+  | {
+      kind: "perDay";
+      itemId: string;
+      productId: string;
+      count: "days" | "nights";
+    }
+  | { kind: "weekday"; itemId: string; productId: string; weekdays: number[] }
+  | {
+      kind: "adjust";
+      itemId: string;
+      optionId: string;
+      text: string;
+      percent: number;
+      direction: "discount" | "surcharge";
+    };
 
 export type QuoteMap = {
   rules: QuoteRule[];
@@ -54,6 +74,26 @@ export const quoteRuleSchema = z.discriminatedUnion("kind", [
     productId,
     time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
   }),
+  z.object({
+    count: z.enum(["days", "nights"]),
+    itemId,
+    kind: z.literal("perDay"),
+    productId,
+  }),
+  z.object({
+    itemId,
+    kind: z.literal("weekday"),
+    productId,
+    weekdays: z.array(z.number().int().min(0).max(6)).min(1).max(7),
+  }),
+  z.object({
+    direction: z.enum(["discount", "surcharge"]),
+    itemId,
+    kind: z.literal("adjust"),
+    optionId: z.string().trim().min(1).max(64),
+    percent: z.number().positive().max(100),
+    text: z.string().trim().max(MAX_RULE_TEXT_LENGTH),
+  }),
 ]);
 
 export const quoteMapSchema = z.object({
@@ -78,6 +118,17 @@ export function parseQuoteMap(value: unknown): QuoteMap {
   };
 }
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const WEEKDAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+
 /** Lowercase, single spaces, and "₦350,000" and "₦350000" read the same. */
 function normalize(text: string) {
   return text
@@ -100,8 +151,16 @@ export type QuoteLine = {
   reason: string;
 };
 
+/** A percentage off, or on top of, the priced lines. */
+export type QuoteAdjustment = {
+  percent: number;
+  direction: "discount" | "surcharge";
+  reason: string;
+};
+
 export type BookingQuote = {
   lines: QuoteLine[];
+  adjustments: QuoteAdjustment[];
   cautionMinor: number | null;
   /** Answers to mapped questions that no rule matched. */
   unmatched: { question: string; answer: string }[];
@@ -137,6 +196,7 @@ export function quoteBooking({
     );
   };
 
+  const adjustments: QuoteAdjustment[] = [];
   const matchedItems = new Set<string>();
   const answerRuleItems = new Set<string>();
   for (const rule of map.rules) {
@@ -167,6 +227,47 @@ export function quoteBooking({
         add(rule.productId, count, `${count} from "${answer?.question ?? ""}"`);
         break;
       }
+      case "perDay": {
+        const answer = byItem.get(rule.itemId);
+        const [start, end] = answer?.values ?? [];
+        if (start && end && DAY.test(start) && DAY.test(end) && end >= start) {
+          const days =
+            Math.round((Date.parse(end) - Date.parse(start)) / 86_400_000) +
+            (rule.count === "days" ? 1 : 0);
+          add(
+            rule.productId,
+            Math.min(days, MAX_COUNT_FROM_ANSWER),
+            `${days} ${rule.count} from "${answer?.question ?? ""}"`,
+          );
+        }
+        break;
+      }
+      case "weekday": {
+        const answer = byItem.get(rule.itemId);
+        const date = answer?.values?.[0] ?? answer?.answer ?? "";
+        if (DAY.test(date)) {
+          const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
+          if (rule.weekdays.includes(weekday)) {
+            add(
+              rule.productId,
+              1,
+              `"${answer?.question ?? ""}" is on a ${WEEKDAY_NAMES[weekday]}`,
+            );
+          }
+        }
+        break;
+      }
+      case "adjust": {
+        const answer = byItem.get(rule.itemId);
+        if (answer?.values?.includes(rule.optionId)) {
+          adjustments.push({
+            direction: rule.direction,
+            percent: rule.percent,
+            reason: `"${answer.question}" is "${rule.text}"`,
+          });
+        }
+        break;
+      }
       case "after": {
         const clock = readClock(eventTime);
         const [hours, minutes] = rule.time.split(":").map(Number);
@@ -189,6 +290,7 @@ export function quoteBooking({
   });
 
   return {
+    adjustments,
     cautionMinor: map.cautionMinor,
     lines: [...lines.values()],
     unmatched,

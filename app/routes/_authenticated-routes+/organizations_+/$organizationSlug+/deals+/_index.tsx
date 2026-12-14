@@ -232,7 +232,7 @@ export default function DealsRoute({
           ) : null}
         </div>
       ) : (
-        <div className="rounded-xl border bg-card">
+        <div className="overflow-hidden rounded-xl border bg-card">
           <Table className="min-w-[760px]">
             <TableHeader>
               <TableRow>

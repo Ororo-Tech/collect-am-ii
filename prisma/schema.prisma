@@ -76,6 +76,7 @@ model Organization {
   businessDocuments           BusinessDocument[]
   bookingSources              BookingSource[]
   bookingRequests             BookingRequest[]
+  bookingAvailabilities       BookingAvailability[]
   terms                       Terms[]
   letterhead                  Letterhead?
 }
@@ -748,6 +749,10 @@ model Deal {
   /// When the event, performance or job happens, e.g. from a booking. Some
   /// invoices fall due a set time before it.
   eventAt                 DateTime?
+  /// The booking form response the deal was started from, if any. Counts
+  /// towards its form's capacity for the event's day.
+  bookingRequestId        String?
+  bookingRequest          BookingRequest? @relation(fields: [bookingRequestId], references: [id], onDelete: SetNull)
   /// Copied from the workflow when the deal started.
   paymentOptions          PaymentOption[] @default([bankTransfer, paystack, stripe])
   bankName                String          @default("")
@@ -763,6 +768,7 @@ model Deal {
 
   @@index([organizationId, status, updatedAt])
   @@index([customerId])
+  @@index([bookingRequestId])
 }
 
 /// A copy of a workflow step taken when the deal started, so later changes to
@@ -1147,6 +1153,38 @@ model BookingForm {
   publishedVersionId String?              @unique
   publishedVersion   BookingFormVersion?  @relation("PublishedBookingFormVersion", fields: [publishedVersionId], references: [id], onDelete: SetNull)
   versions           BookingFormVersion[] @relation("BookingFormVersions")
+  /// Which days the form can be booked for; shared between forms that book
+  /// the same people or things.
+  availabilityId     String?
+  availability       BookingAvailability? @relation(fields: [availabilityId], references: [id], onDelete: SetNull)
+  /// Addresses the form had before, which still lead to it.
+  oldSlugs           BookingFormSlug[]
+}
+
+/// An address a booking form used to have, so old links keep working.
+model BookingFormSlug {
+  slug      String      @id
+  formId    String
+  form      BookingForm @relation(fields: [formId], references: [sourceId], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+}
+
+/// The days an organization can be booked for, shared by any of its booking
+/// forms: dates it closes, and how many bookings a day can take.
+model BookingAvailability {
+  id             String        @id @default(cuid(2))
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  /// Bookings that became deals a day can take; null for no limit.
+  perDay         Int?
+  /// Days closed by hand: "2026-12-25".
+  blockedDates   String[]      @default([])
+  forms          BookingForm[]
+
+  @@index([organizationId])
 }
 
 /// A booking form as it was published. Never edited afterwards, so a
@@ -1208,6 +1246,14 @@ model BookingRequest {
   /// The version of a built-in form this response answered.
   formVersionId   String?
   formVersion     BookingFormVersion?  @relation(fields: [formVersionId], references: [id], onDelete: SetNull)
+  /// For bookings over several days or with a set end: "2026-12-22", "18:00".
+  endDate         String               @default("")
+  endTime         String               @default("")
+  /// The customer's company and address, when the form asks.
+  company         String               @default("")
+  address         String               @default("")
+  /// Deals started from this response.
+  deals           Deal[]
 
   @@unique([sourceId, externalId])
   @@index([organizationId, status, submittedAt])

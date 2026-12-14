@@ -38,12 +38,16 @@ async function findOrCreateCustomer(
     email,
     phone,
     formName,
+    company,
+    address,
   }: {
     organizationId: string;
     name: string;
     email: string | null;
     phone: string;
     formName: string;
+    company: string;
+    address: string;
   },
 ) {
   if (email) {
@@ -75,6 +79,8 @@ async function findOrCreateCustomer(
   return await tx.customer.create({
     data: {
       email,
+      billingAddress: address,
+      companyName: company,
       name: name || email || phone,
       notes: `Added from the booking form "${formName}".`,
       organizationId,
@@ -150,6 +156,8 @@ export async function receiveBookingResponse({
   const save = () =>
     prisma.$transaction(async (tx) => {
       const customer = await findOrCreateCustomer(tx, {
+        address: details.address,
+        company: details.company,
         email,
         formName: source.name,
         name: details.customerName,
@@ -159,8 +167,12 @@ export async function receiveBookingResponse({
       const booking = await tx.bookingRequest.create({
         data: {
           answers,
+          address: details.address,
+          company: details.company,
           customerId: customer?.id ?? null,
           customerName: details.customerName,
+          endDate: details.endDate,
+          endTime: details.endTime,
           email,
           eventDate: details.eventDate,
           eventTime: details.eventTime,

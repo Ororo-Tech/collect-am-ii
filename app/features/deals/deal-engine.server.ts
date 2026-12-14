@@ -599,6 +599,7 @@ export async function startDeal({
   items,
   cautionSettleAfter,
   eventAt,
+  bookingRequestId,
   firstDocument,
   actor,
 }: {
@@ -612,6 +613,8 @@ export async function startDeal({
   cautionSettleAfter?: Date | null;
   /** When the event happens; also when a caution can be settled by default. */
   eventAt?: Date | null;
+  /** The booking form response the deal is started from. */
+  bookingRequestId?: string | null;
   /** Choices for the first step's document, made before the deal exists. */
   firstDocument?: {
     /** Overrides the workflow step's template for this deal. */
@@ -662,8 +665,23 @@ export async function startDeal({
           ).map((version) => [version.termsId, version.id]),
     );
 
+    // Only one of the organization's own responses, and it now has a deal.
+    const booking = bookingRequestId
+      ? await tx.bookingRequest.findFirst({
+          select: { id: true, status: true },
+          where: { id: bookingRequestId, organizationId },
+        })
+      : null;
+    if (booking?.status === "new") {
+      await tx.bookingRequest.update({
+        data: { status: "drafted" },
+        where: { id: booking.id },
+      });
+    }
+
     const deal = await tx.deal.create({
       data: {
+        bookingRequestId: booking?.id ?? null,
         cautionSettleAfter: refundsCaution
           ? (cautionSettleAfter ?? eventAt ?? null)
           : null,

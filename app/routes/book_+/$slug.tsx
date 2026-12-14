@@ -1,16 +1,22 @@
 import { createId } from "@paralleldrive/cuid2";
+import {
+  MaxFileSizeExceededError,
+  parseFormData,
+} from "@remix-run/form-data-parser";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { data, useFetcher } from "react-router";
+import { data, redirect, useFetcher } from "react-router";
 import { HoneypotInputs } from "remix-utils/honeypot/react";
 
 import type { Route } from "./+types/$slug";
 import {
   answerFieldName,
+  MAX_FILE_BYTES,
   todayInLagos,
 } from "~/features/bookings/booking-form";
 import {
   brandOf,
+  currentBookingFormSlug,
   retrievePublicBookingForm,
   submitBookingForm,
 } from "~/features/bookings/booking-form.server";
@@ -29,6 +35,7 @@ import {
   tooManyRequests,
 } from "~/utils/http-responses.server";
 import { consumeRateLimit, getClientIp } from "~/utils/rate-limit.server";
+import { uploadPrivateFile } from "~/utils/storage.server";
 
 /** Submissions one visitor may send to one form in ten minutes. */
 const SUBMIT_LIMIT = 8;
@@ -37,6 +44,9 @@ export async function loader({ params, context }: Route.LoaderArgs) {
   const i18n = getInstance(context);
   const form = await retrievePublicBookingForm(params.slug);
   if (!form) {
+    // A form whose address changed still answers at its old one.
+    const current = await currentBookingFormSlug(params.slug);
+    if (current) throw redirect(`/book/${current}`, 301);
     throw notFound();
   }
   const brand = brandOf(form.letterhead);
@@ -65,6 +75,7 @@ export async function loader({ params, context }: Route.LoaderArgs) {
     status: form.status,
     title: form.title,
     today: todayInLagos(),
+    unavailableDays: form.unavailableDays,
     versionId: form.versionId,
   });
 }
@@ -80,14 +91,39 @@ export async function action({ request, params, context }: Route.ActionArgs) {
   ) {
     return tooManyRequests({ status: "rateLimited" as const });
   }
-  const formData = await request.formData();
-  await checkHoneypot(Object.fromEntries(formData));
+  let formData: FormData;
+  try {
+    formData = await parseFormData(request, { maxFileSize: MAX_FILE_BYTES });
+  } catch (error) {
+    if (error instanceof MaxFileSizeExceededError) {
+      return badRequest({ status: "fileTooLarge" as const });
+    }
+    throw error;
+  }
+  await checkHoneypot(
+    Object.fromEntries(
+      [...formData].filter(([, value]) => typeof value === "string"),
+    ),
+  );
 
   const result = await submitBookingForm({
+    files: (questionId) =>
+      formData
+        .getAll(answerFieldName(questionId))
+        .filter(
+          (value): value is File => typeof value !== "string" && value.size > 0,
+        ),
     read: (questionId) =>
       formData
         .getAll(answerFieldName(questionId))
         .filter((value): value is string => typeof value === "string"),
+    // Kept private: only the business's team can open them, by short links.
+    storeFile: (file, { organizationId, sourceId }) =>
+      uploadPrivateFile({
+        file,
+        folder: `CollectAm/booking-files/${organizationId}`,
+        publicId: `${sourceId}-${createId()}`,
+      }),
     slug: params.slug,
     submissionId:
       String(formData.get("submissionId") ?? "").slice(0, 64) || createId(),
@@ -167,7 +203,9 @@ export default function BookingFormPage({
           message={[
             loaderData.status === "paused"
               ? t("pausedBody", { business: brand.name })
-              : t("unpublishedBody", { business: brand.name }),
+              : loaderData.status === "closed"
+                ? t("closedBody", { business: brand.name })
+                : t("unpublishedBody", { business: brand.name }),
             loaderData.contact
               ? t("contact", { contact: loaderData.contact })
               : "",
@@ -177,7 +215,9 @@ export default function BookingFormPage({
           title={
             loaderData.status === "paused"
               ? t("pausedTitle")
-              : t("unpublishedTitle")
+              : loaderData.status === "closed"
+                ? t("closedTitle")
+                : t("unpublishedTitle")
           }
         />
       </Page>
@@ -200,11 +240,15 @@ export default function BookingFormPage({
   const notice =
     outcome === "rateLimited"
       ? t("rateLimited")
-      : outcome === "stale" || outcome === "closed"
+      : outcome === "stale"
         ? t("stale")
-        : outcome === "invalid"
-          ? t("fixAnswers")
-          : null;
+        : outcome === "closed"
+          ? t("closedNotice")
+          : outcome === "fileTooLarge"
+            ? t("problems.fileTooLarge")
+            : outcome === "invalid"
+              ? t("fixAnswers")
+              : null;
 
   return (
     <Page font={brand.bodyFont}>
@@ -232,7 +276,10 @@ export default function BookingFormPage({
         }
         onSubmit={(event) => {
           event.preventDefault();
-          fetcher.submit(event.currentTarget, { method: "POST" });
+          fetcher.submit(event.currentTarget, {
+            encType: "multipart/form-data",
+            method: "POST",
+          });
         }}
         prices={loaderData.prices}
         problems={
@@ -242,6 +289,7 @@ export default function BookingFormPage({
         submitting={fetcher.state !== "idle"}
         title={loaderData.title}
         today={loaderData.today}
+        unavailableDays={loaderData.unavailableDays}
       />
     </Page>
   );

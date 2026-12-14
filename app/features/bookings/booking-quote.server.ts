@@ -56,13 +56,29 @@ export async function readQuoteMapInput({
   }
   const { rules, caution } = parsed.data;
 
+  // A Google Form's pricing card edits these three kinds; the rest come
+  // from forms built in CollectAm.
+  if (
+    rules.some(
+      (rule) =>
+        rule.kind !== "answer" &&
+        rule.kind !== "count" &&
+        rule.kind !== "after",
+    )
+  ) {
+    return { issue: "invalid" };
+  }
   const itemIds = new Set(questions.map((question) => question.itemId));
   if (
     rules.some((rule) => rule.kind !== "after" && !itemIds.has(rule.itemId))
   ) {
     return { issue: "unknownQuestion" };
   }
-  const productIds = [...new Set(rules.map((rule) => rule.productId))];
+  const productIds = [
+    ...new Set(
+      rules.flatMap((rule) => ("productId" in rule ? [rule.productId] : [])),
+    ),
+  ];
   const products = await prisma.product.findMany({
     select: { currency: true, id: true },
     where: { archivedAt: null, id: { in: productIds }, organizationId },
@@ -131,7 +147,11 @@ export async function retrieveQuoteMapEditor({
   }
 
   const ruleProduct = map.rules
-    .map((rule) => products.find((product) => product.id === rule.productId))
+    .map((rule) =>
+      "productId" in rule
+        ? products.find((product) => product.id === rule.productId)
+        : undefined,
+    )
     .find(Boolean);
   const currency =
     ruleProduct?.currency ?? (await defaultCurrency(organizationId));
@@ -193,10 +213,21 @@ export async function quoteBookingRequest({
     const product = byId.get(line.productId);
     return product ? [{ ...line, product }] : [];
   });
+  // Percentages apply to the priced lines, not the caution.
+  const subtotalMinor = lines.reduce(
+    (sum, line) =>
+      sum + Math.round(line.quantity * line.product.unitPriceMinor),
+    0,
+  );
+  const adjustments = quote.adjustments.map((adjustment) => ({
+    ...adjustment,
+    amountMinor: Math.round((subtotalMinor * adjustment.percent) / 100),
+  }));
   const currency =
     lines[0]?.product.currency ?? (await defaultCurrency(organizationId));
   return {
     cautionMinor: quote.cautionMinor,
+    adjustments,
     configured: map.rules.length > 0 || map.cautionMinor !== null,
     currency,
     lines,

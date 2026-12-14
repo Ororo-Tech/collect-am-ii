@@ -1,22 +1,31 @@
 import { createId } from "@paralleldrive/cuid2";
 
+import { unavailableDays } from "./booking-availability.server";
+import { parseAnswers, parseFieldMap, parseQuestions } from "./booking-fields";
 import type { BookingFormContent, PublishedBookingForm } from "./booking-form";
 import {
   allQuestions,
   bookingFormContentSchema,
+  FILE_TYPES,
   fieldMapOf,
+  fileToken,
+  MAX_FILE_BYTES,
   parseBookingFormContent,
   publishProblems,
   questionsOf,
   quoteMapOf,
   readBookingFormSubmission,
+  shownQuestionIds,
+  todayInLagos,
 } from "./booking-form";
+import { formFromConnectedForm } from "./booking-form-import";
 import type { BookingFormSampleKey } from "./booking-form-samples";
 import { bookingFormSample } from "./booking-form-samples";
 import {
   BookingIntakeError,
   receiveBookingResponse,
 } from "./booking-intake.server";
+import { parseQuoteMap } from "./booking-quote";
 import type { BookingFormBrand } from "./components/booking-form-view";
 import type {
   LetterheadOrganization,
@@ -44,11 +53,21 @@ export function isValidFormSlug(slug: string) {
 }
 
 async function slugIsFree(slug: string, exceptSourceId?: string) {
-  const taken = await prisma.bookingForm.findUnique({
-    select: { sourceId: true },
-    where: { slug },
-  });
-  return !taken || taken.sourceId === exceptSourceId;
+  const [taken, old] = await Promise.all([
+    prisma.bookingForm.findUnique({
+      select: { sourceId: true },
+      where: { slug },
+    }),
+    prisma.bookingFormSlug.findUnique({
+      select: { formId: true },
+      where: { slug },
+    }),
+  ]);
+  // A form's own old address is free for it to take back.
+  return (
+    (!taken || taken.sourceId === exceptSourceId) &&
+    (!old || old.formId === exceptSourceId)
+  );
 }
 
 /** A free public address from the form's name: "event-booking", "event-booking-2"… */
@@ -72,12 +91,15 @@ export async function createBookingForm({
   name,
   workflowId,
   sample,
+  content,
 }: {
   organizationId: string;
   userId: string;
   name: string;
   workflowId: string | null;
   sample: BookingFormSampleKey;
+  /** Content to start from instead of the sample, like a copied form. */
+  content?: BookingFormContent;
 }) {
   const slug = await freeSlugFrom(name);
   return await prisma.bookingSource.create({
@@ -85,7 +107,8 @@ export async function createBookingForm({
       createdById: userId,
       form: {
         create: {
-          draft: bookingFormSample(sample) as unknown as Prisma.InputJsonValue,
+          draft: (content ??
+            bookingFormSample(sample)) as unknown as Prisma.InputJsonValue,
           slug,
         },
       },
@@ -95,6 +118,53 @@ export async function createBookingForm({
       recipients: { create: { userId } },
       workflowId,
     },
+  });
+}
+
+/** How many past responses a copied form reads to guess its questions. */
+const RESPONSES_TO_READ = 100;
+
+/**
+ * A draft built-in form copied from a connected Google Form of the
+ * organization's. Null when there's no such form.
+ */
+export async function bookingFormFromConnectedForm({
+  organizationId,
+  sourceId,
+}: {
+  organizationId: string;
+  sourceId: string;
+}) {
+  const source = await prisma.bookingSource.findFirst({
+    include: {
+      requests: {
+        orderBy: { submittedAt: "desc" },
+        select: { answers: true },
+        take: RESPONSES_TO_READ,
+      },
+    },
+    where: {
+      archivedAt: null,
+      id: sourceId,
+      kind: "googleForm",
+      organizationId,
+    },
+  });
+  if (!source) return null;
+  const answers = new Map<string, string[]>();
+  for (const request of source.requests) {
+    for (const answer of parseAnswers(request.answers)) {
+      answers.set(answer.itemId, [
+        ...(answers.get(answer.itemId) ?? []),
+        answer.answer,
+      ]);
+    }
+  }
+  return formFromConnectedForm({
+    answers,
+    fieldMap: parseFieldMap(source.fieldMap),
+    questions: parseQuestions(source.questions),
+    quoteMap: parseQuoteMap(source.quoteMap),
   });
 }
 
@@ -180,10 +250,22 @@ export async function changeBookingFormSlug({
 }) {
   if (!isValidFormSlug(slug)) return "invalid" as const;
   if (!(await slugIsFree(slug, sourceId))) return "taken" as const;
-  await prisma.bookingForm.updateMany({
-    data: { slug },
+  const form = await prisma.bookingForm.findFirst({
+    select: { slug: true },
     where: { source: { kind: "native", organizationId }, sourceId },
   });
+  if (!form) return "invalid" as const;
+  if (form.slug === slug) return "changed" as const;
+  // The old address keeps leading to the form.
+  await prisma.$transaction([
+    prisma.bookingFormSlug.deleteMany({ where: { slug } }),
+    prisma.bookingFormSlug.upsert({
+      create: { formId: sourceId, slug: form.slug },
+      update: { formId: sourceId },
+      where: { slug: form.slug },
+    }),
+    prisma.bookingForm.update({ data: { slug }, where: { sourceId } }),
+  ]);
   return "changed" as const;
 }
 
@@ -313,6 +395,22 @@ function organizationOf(organization: {
  * the products it links to, and the business's letterhead. Null when there
  * is no form at this address.
  */
+/** The form's current address when `slug` is one it used to have. */
+export async function currentBookingFormSlug(slug: string) {
+  const old = await prisma.bookingFormSlug.findUnique({
+    select: { form: { select: { slug: true } } },
+    where: { slug },
+  });
+  return old?.form.slug ?? null;
+}
+
+/** Whether a form's closing day has come. */
+function closedOn(content: BookingFormContent, today: string) {
+  return Boolean(
+    content.settings.closesOn && today >= content.settings.closesOn,
+  );
+}
+
 export async function retrievePublicBookingForm(slug: string) {
   const form = await prisma.bookingForm.findUnique({
     include: {
@@ -348,6 +446,9 @@ export async function retrievePublicBookingForm(slug: string) {
     };
   }
   const content = parseBookingFormContent(form.publishedVersion.content);
+  if (closedOn(content, todayInLagos())) {
+    return { letterhead, status: "closed" as const, title: form.source.name };
+  }
   const productIds = [
     ...new Set(
       allQuestions(content).flatMap((question) =>
@@ -369,6 +470,9 @@ export async function retrievePublicBookingForm(slug: string) {
   return {
     content,
     letterhead,
+    unavailableDays: await unavailableDays({
+      availabilityId: form.availabilityId,
+    }),
     prices: Object.fromEntries(
       products.map((product) => [
         product.id,
@@ -387,9 +491,19 @@ export type BookingFormSubmissionResult =
   | { status: "closed" }
   | { status: "stale" };
 
+/** Why a file a customer sent was refused, or null when it's fine. */
+export function fileProblem(file: File) {
+  if (file.size > MAX_FILE_BYTES) return "fileTooLarge" as const;
+  if (!(FILE_TYPES as readonly string[]).includes(file.type)) {
+    return "fileType" as const;
+  }
+  return null;
+}
+
 /**
  * Takes a customer's submission: checks it against the version they
- * answered, then saves it through the connected-form intake. The same
+ * answered (questions shown, dates free, files allowed), stores any files
+ * privately, then saves it through the connected-form intake. The same
  * `submissionId` twice (a double tap, a retry) returns the first booking.
  */
 export async function submitBookingForm({
@@ -397,12 +511,21 @@ export async function submitBookingForm({
   versionId,
   submissionId,
   read,
+  files = () => [],
+  storeFile,
   now = new Date(),
 }: {
   slug: string;
   versionId: string;
   submissionId: string;
   read: (questionId: string) => string[];
+  /** The files sent for a file question. */
+  files?: (questionId: string) => File[];
+  /** Stores a file privately and gives back its id. */
+  storeFile?: (
+    file: File,
+    context: { organizationId: string; sourceId: string },
+  ) => Promise<string>;
   now?: Date;
 }): Promise<BookingFormSubmissionResult> {
   const form = await prisma.bookingForm.findUnique({
@@ -438,10 +561,83 @@ export async function submitBookingForm({
   }
 
   const content: BookingFormContent = parseBookingFormContent(version.content);
-  const { answers, problems } = readBookingFormSubmission(content, read);
+  const today = todayInLagos(now);
+  if (closedOn(content, today)) return { status: "closed" };
+  const taken = new Set(
+    await unavailableDays({ availabilityId: form.availabilityId, from: today }),
+  );
+  const fileQuestions = new Set(
+    allQuestions(content)
+      .filter((question) => question.type === "file")
+      .map((question) => question.id),
+  );
+  const sentFiles = (questionId: string) =>
+    files(questionId).filter((file) => file.size > 0);
+  const context = { today, unavailable: (day: string) => taken.has(day) };
+
+  // Check everything with stand-ins for the files first, so nothing is
+  // stored for a submission that's sent back.
+  const readWith = (tokens: Map<string, string[]>) => (questionId: string) =>
+    fileQuestions.has(questionId)
+      ? (tokens.get(questionId) ?? [])
+      : read(questionId);
+  const standIns = new Map(
+    [...fileQuestions].map((questionId) => [
+      questionId,
+      sentFiles(questionId).map((file, index) =>
+        fileToken(`pending-${index}`, file.name),
+      ),
+    ]),
+  );
+  const checked = readBookingFormSubmission(
+    content,
+    readWith(standIns),
+    context,
+  );
+  const problems: Record<string, string> = { ...checked.problems };
+  const shown = shownQuestionIds(content, readWith(standIns));
+  for (const questionId of fileQuestions) {
+    if (!shown.has(questionId) || problems[questionId]) continue;
+    const problem = sentFiles(questionId).map(fileProblem).find(Boolean);
+    if (problem) problems[questionId] = problem;
+  }
   if (Object.keys(problems).length > 0) {
     return { problems, status: "invalid" };
   }
+
+  // The same submission again (a double tap) gets its booking back without
+  // storing its files twice.
+  const existing = await prisma.bookingRequest.findUnique({
+    select: { id: true },
+    where: {
+      sourceId_externalId: {
+        externalId: `form:${submissionId}`,
+        sourceId: form.sourceId,
+      },
+    },
+  });
+  if (existing) {
+    return { bookingId: existing.id, created: false, status: "submitted" };
+  }
+
+  const tokens = new Map<string, string[]>();
+  for (const questionId of fileQuestions) {
+    if (!shown.has(questionId) || !storeFile) continue;
+    const stored: string[] = [];
+    for (const file of sentFiles(questionId)) {
+      const fileId = await storeFile(file, {
+        organizationId: form.source.organizationId,
+        sourceId: form.sourceId,
+      });
+      stored.push(fileToken(fileId, file.name));
+    }
+    tokens.set(questionId, stored);
+  }
+  const { answers } = readBookingFormSubmission(
+    content,
+    readWith(tokens),
+    context,
+  );
   try {
     const { booking, created } = await receiveBookingResponse({
       formVersionId: version.id,

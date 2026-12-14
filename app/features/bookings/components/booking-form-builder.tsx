@@ -20,6 +20,7 @@ import type { BookingField } from "../booking-fields";
 import { BOOKING_FIELDS } from "../booking-fields";
 import type {
   BookingFormContent,
+  FormCondition,
   FormOption,
   FormQuestion,
   FormSection,
@@ -29,14 +30,22 @@ import type {
 import {
   allQuestions,
   CHOICE_TYPES,
+  CONDITION_TYPES,
+  conditionOptions,
+  MAX_FILE_BYTES,
+  MAX_FILES_PER_QUESTION,
   MAX_OPTIONS,
-  newFormItemId,
+  newOption,
   newQuestion,
   newSection,
+  PRICE_DISPLAYS,
   publishProblems,
   QUESTION_TYPES,
+  questionsBefore,
   ROLE_TYPES,
 } from "../booking-form";
+import type { BuilderAvailability } from "./booking-form-availability";
+import { BookingFormAvailability } from "./booking-form-availability";
 import type { BookingFormBrand } from "./booking-form-view";
 import { BookingFormView, formatFormPrice } from "./booking-form-view";
 import { Badge } from "~/components/ui/badge";
@@ -161,7 +170,51 @@ function OptionsEditor({
               value={option.productId}
             />
           </div>
-          <div className="flex items-center gap-0.5">
+          <div className="col-span-2 row-start-3 flex items-center gap-2 sm:col-span-2 sm:row-start-2">
+            <select
+              aria-label={t("adjustLabel", { number: index + 1 })}
+              className={cn(selectClass, "w-auto")}
+              onChange={(event) => {
+                const direction = event.target.value;
+                update(index, {
+                  adjust:
+                    direction === "discount" || direction === "surcharge"
+                      ? { direction, percent: option.adjust?.percent ?? 10 }
+                      : null,
+                });
+              }}
+              value={option.adjust?.direction ?? ""}
+            >
+              <option value="">{t("adjustNone")}</option>
+              <option value="discount">{t("adjustDiscount")}</option>
+              <option value="surcharge">{t("adjustSurcharge")}</option>
+            </select>
+            {option.adjust ? (
+              <span className="flex items-center gap-1 text-sm">
+                <Input
+                  aria-label={t("adjustPercent", { number: index + 1 })}
+                  className="w-20"
+                  inputMode="decimal"
+                  max={100}
+                  min={1}
+                  onChange={(event) =>
+                    update(index, {
+                      adjust: option.adjust
+                        ? {
+                            ...option.adjust,
+                            percent: Number(event.target.value) || 0,
+                          }
+                        : null,
+                    })
+                  }
+                  type="number"
+                  value={option.adjust.percent || ""}
+                />
+                %
+              </span>
+            ) : null}
+          </div>
+          <div className="col-start-2 row-start-1 flex items-center gap-0.5 sm:col-start-3">
             <Button
               aria-label={t("moveOptionUp")}
               disabled={index === 0}
@@ -199,12 +252,7 @@ function OptionsEditor({
       <Button
         className="self-start"
         disabled={question.options.length >= MAX_OPTIONS}
-        onClick={() =>
-          onChange([
-            ...question.options,
-            { id: newFormItemId(), label: "", productId: null },
-          ])
-        }
+        onClick={() => onChange([...question.options, newOption()])}
         size="sm"
         type="button"
         variant="outline"
@@ -217,15 +265,198 @@ function OptionsEditor({
   );
 }
 
+/**
+ * "Show this only when…": a question earlier in the form, and which of its
+ * answers show this one. No answers ticked means any answer.
+ */
+function ConditionEditor({
+  id,
+  label,
+  condition,
+  earlier,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  condition: FormCondition | null;
+  earlier: readonly FormQuestion[];
+  onChange: (condition: FormCondition | null) => void;
+}) {
+  const { t } = useTranslation("bookings", { keyPrefix: "builder" });
+  const target = earlier.find(
+    (question) => question.id === condition?.questionId,
+  );
+  const missing = condition !== null && !target;
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <select
+        className={cn(selectClass, missing && "border-destructive")}
+        id={id}
+        onChange={(event) =>
+          onChange(
+            event.target.value
+              ? { optionIds: [], questionId: event.target.value }
+              : null,
+          )
+        }
+        value={condition?.questionId ?? ""}
+      >
+        <option value="">{t("always")}</option>
+        {missing ? (
+          <option value={condition.questionId}>
+            ⚠ {t("conditionMissing")}
+          </option>
+        ) : null}
+        {earlier.map((question) => (
+          <option key={question.id} value={question.id}>
+            {t("whenAnswered", {
+              question: question.label.trim() || t("untitledQuestion"),
+            })}
+          </option>
+        ))}
+      </select>
+      {condition && target && CONDITION_TYPES.has(target.type) ? (
+        <fieldset className="flex flex-col gap-1.5">
+          <legend className="pb-1 text-muted-foreground text-xs">
+            {t("showIfOptions")}
+          </legend>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {conditionOptions(target).map((option, index) => (
+              <label
+                className="flex items-center gap-2 text-sm"
+                key={option.id}
+              >
+                <input
+                  checked={condition.optionIds.includes(option.id)}
+                  className="size-4 accent-primary"
+                  onChange={(event) =>
+                    onChange({
+                      ...condition,
+                      optionIds: event.target.checked
+                        ? [...condition.optionIds, option.id]
+                        : condition.optionIds.filter(
+                            (optionId) => optionId !== option.id,
+                          ),
+                    })
+                  }
+                  type="checkbox"
+                />
+                {target.type === "yesNo"
+                  ? t(option.id === "yes" ? "yes" : "no")
+                  : option.label.trim() ||
+                    t("optionPlaceholder", { number: index + 1 })}
+              </label>
+            ))}
+          </div>
+          <p className="text-muted-foreground text-xs">{t("showIfHint")}</p>
+        </fieldset>
+      ) : null}
+    </div>
+  );
+}
+
+function WeekdayPicker({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: readonly number[];
+  onChange: (weekdays: number[]) => void;
+}) {
+  const { t, i18n } = useTranslation("bookings", { keyPrefix: "builder" });
+  const names = useMemo(() => {
+    const format = new Intl.DateTimeFormat(i18n.language, {
+      timeZone: "UTC",
+      weekday: "short",
+    });
+    // 4 January 1970 was a Sunday: day 0, the way dates count weekdays.
+    return Array.from({ length: 7 }, (_, day) =>
+      format.format(new Date(Date.UTC(1970, 0, 4 + day))),
+    );
+  }, [i18n.language]);
+  return (
+    <fieldset className="flex flex-col gap-1.5" id={id}>
+      <legend className="pb-1.5 font-medium text-sm">{t("weekdays")}</legend>
+      <div className="flex flex-wrap gap-1">
+        {names.map((name, day) => {
+          const on = value.includes(day);
+          return (
+            <button
+              aria-pressed={on}
+              className={cn(
+                "h-8 min-w-11 rounded-md border px-2 text-sm",
+                on
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "bg-background hover:bg-muted",
+              )}
+              key={name}
+              onClick={() =>
+                onChange(
+                  on
+                    ? value.filter((entry) => entry !== day)
+                    : [...value, day].sort(),
+                )
+              }
+              type="button"
+            >
+              {name}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+const countValue = (value: string) => (value === "" ? null : Number(value));
+
+function CountField({
+  id,
+  label,
+  hint,
+  value,
+  min = 0,
+  max,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  value: number | null;
+  min?: number;
+  max?: number;
+  onChange: (value: number | null) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
+        id={id}
+        inputMode="numeric"
+        max={max}
+        min={min}
+        onChange={(event) => onChange(countValue(event.target.value))}
+        type="number"
+        value={value ?? ""}
+      />
+      {hint ? <p className="text-muted-foreground text-xs">{hint}</p> : null}
+    </div>
+  );
+}
+
 function QuestionEditor({
   question,
   products,
   takenRoles,
+  earlier,
   onChange,
 }: {
   question: FormQuestion;
   products: BuilderProduct[];
   takenRoles: ReadonlySet<BookingField>;
+  earlier: readonly FormQuestion[];
   onChange: (patch: Partial<FormQuestion>) => void;
 }) {
   const { t } = useTranslation("bookings", { keyPrefix: "builder" });
@@ -363,27 +594,111 @@ function QuestionEditor({
         </div>
       ) : null}
 
-      {question.type === "date" ? (
-        <div className="flex flex-col gap-1.5 sm:max-w-xs">
-          <Label htmlFor={id("ahead")}>{t("minDaysAhead")}</Label>
-          <Input
+      {question.type === "date" || question.type === "dateRange" ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <CountField
+            hint={t("minDaysAheadHint")}
             id={id("ahead")}
-            inputMode="numeric"
+            label={t("minDaysAhead")}
             max={365}
-            min={0}
-            onChange={(event) =>
-              onChange({
-                minDaysAhead:
-                  event.target.value === "" ? null : Number(event.target.value),
-              })
-            }
-            type="number"
-            value={question.minDaysAhead ?? ""}
+            onChange={(minDaysAhead) => onChange({ minDaysAhead })}
+            value={question.minDaysAhead}
           />
-          <p className="text-muted-foreground text-xs">
-            {t("minDaysAheadHint")}
-          </p>
+          <CountField
+            hint={t("maxDaysAheadHint")}
+            id={id("latest")}
+            label={t("maxDaysAhead")}
+            max={730}
+            onChange={(maxDaysAhead) => onChange({ maxDaysAhead })}
+            value={question.maxDaysAhead}
+          />
         </div>
+      ) : null}
+
+      {question.type === "date" ? (
+        <div className="flex flex-col gap-3">
+          <WeekdayPicker
+            id={id("weekdays")}
+            onChange={(weekdays) => onChange({ weekdays })}
+            value={question.weekdays}
+          />
+          <div className="flex flex-col gap-1.5 sm:max-w-sm">
+            <Label htmlFor={id("product")}>{t("weekdayAdds")}</Label>
+            <ProductSelect
+              emptyLabel={t("noPrice")}
+              id={id("product")}
+              onChange={(productId) => onChange({ productId })}
+              products={products}
+              value={question.productId}
+            />
+            <p className="text-muted-foreground text-xs">{t("weekdaysHint")}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {question.type === "dateRange" ? (
+        <div className="flex flex-col gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={id("per")}>{t("perDay")}</Label>
+              <select
+                className={selectClass}
+                id={id("per")}
+                onChange={(event) =>
+                  onChange({
+                    perDay: event.target.value === "nights" ? "nights" : "days",
+                  })
+                }
+                value={question.perDay}
+              >
+                <option value="days">{t("perDayDays")}</option>
+                <option value="nights">{t("perDayNights")}</option>
+              </select>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={id("product")}>
+                {t(
+                  question.perDay === "nights"
+                    ? "eachNightAdds"
+                    : "eachDayAdds",
+                )}
+              </Label>
+              <ProductSelect
+                emptyLabel={t("noPrice")}
+                id={id("product")}
+                onChange={(productId) => onChange({ productId })}
+                products={products}
+                value={question.productId}
+              />
+            </div>
+            <CountField
+              id={id("shortest")}
+              label={t("minLength")}
+              max={365}
+              min={1}
+              onChange={(minLength) => onChange({ minLength })}
+              value={question.minLength}
+            />
+            <CountField
+              id={id("longest")}
+              label={t("maxLength")}
+              max={365}
+              min={1}
+              onChange={(maxLength) => onChange({ maxLength })}
+              value={question.maxLength}
+            />
+          </div>
+          <p className="text-muted-foreground text-xs">{t("rangeHint")}</p>
+        </div>
+      ) : null}
+
+      {question.type === "file" ? (
+        <p className="text-muted-foreground text-xs">
+          {t("fileHint", {
+            count: MAX_FILES_PER_QUESTION,
+            size: MAX_FILE_BYTES / 1024 / 1024,
+          })}
+        </p>
       ) : null}
 
       {question.type === "time" && question.role === "eventTime" ? (
@@ -414,6 +729,18 @@ function QuestionEditor({
           </p>
         </div>
       ) : null}
+
+      {earlier.length > 0 || question.showIf ? (
+        <div className="border-t pt-4">
+          <ConditionEditor
+            condition={question.showIf}
+            earlier={earlier}
+            id={id("show-if")}
+            label={t("showIf")}
+            onChange={(showIf) => onChange({ showIf })}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -421,10 +748,11 @@ function QuestionEditor({
 function questionChips(question: FormQuestion, t: (key: string) => string) {
   const priced =
     Boolean(question.productId) ||
-    question.options.some((option) => option.productId);
+    question.options.some((option) => option.productId || option.adjust);
   return [
     question.role ? { kind: "role", label: t(`roles.${question.role}`) } : null,
     priced ? { kind: "price", label: t("priced") } : null,
+    question.showIf ? { kind: "plain", label: t("conditional") } : null,
     question.required ? { kind: "plain", label: t("requiredChip") } : null,
   ].filter((chip): chip is { kind: string; label: string } => Boolean(chip));
 }
@@ -451,6 +779,8 @@ export function BookingFormBuilder({
   brand,
   today,
   settingsUrl,
+  availabilities,
+  availabilityId,
 }: {
   initialContent: BookingFormContent;
   products: BuilderProduct[];
@@ -465,6 +795,8 @@ export function BookingFormBuilder({
   brand: BookingFormBrand;
   today: string;
   settingsUrl: string;
+  availabilities: BuilderAvailability[];
+  availabilityId: string | null;
 }) {
   const { t } = useTranslation("bookings", { keyPrefix: "builder" });
   const [content, setContent] = useState(initialContent);
@@ -474,6 +806,14 @@ export function BookingFormBuilder({
   const [slugValue, setSlugValue] = useState(slug);
   const [copied, setCopied] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [cautionInput, setCautionInput] = useState(
+    initialContent.settings.cautionMinor === null
+      ? ""
+      : minorUnitsToMajorString(
+          initialContent.settings.cautionMinor,
+          products[0]?.currency ?? DEFAULT_CURRENCY,
+        ),
+  );
   const save = useFetcher<ActionData>();
   const publish = useFetcher<ActionData>();
   const discard = useFetcher<ActionData>();
@@ -482,12 +822,25 @@ export function BookingFormBuilder({
   const latest = useRef(content);
   latest.current = content;
 
-  // A discard reloads the page's data: start again from it.
+  // A discard reloads the page's data: start again from it. Other reloads
+  // (publishing, availability) leave the edits on screen alone.
+  const handledDiscard = useRef<ActionData | undefined>(undefined);
   useEffect(() => {
+    if (!discard.data?.ok || handledDiscard.current === discard.data) return;
+    handledDiscard.current = discard.data;
     setContent(initialContent);
     setChanged(hasUnpublishedChanges);
     setDirty(false);
-  }, [initialContent, hasUnpublishedChanges]);
+    setConfirmDiscard(false);
+    setCautionInput(
+      initialContent.settings.cautionMinor === null
+        ? ""
+        : minorUnitsToMajorString(
+            initialContent.settings.cautionMinor,
+            products[0]?.currency ?? DEFAULT_CURRENCY,
+          ),
+    );
+  }, [discard.data, initialContent, hasUnpublishedChanges, products]);
 
   const productIds = useMemo(
     () => new Set(products.map((product) => product.id)),
@@ -541,6 +894,7 @@ export function BookingFormBuilder({
     if (publish.data?.ok) setChanged(false);
   }, [publish.data]);
 
+  const earlier = useMemo(() => questionsBefore(content), [content]);
   const takenRoles = new Set(
     allQuestions(content).flatMap((question) =>
       question.role ? [question.role] : [],
@@ -605,11 +959,6 @@ export function BookingFormBuilder({
         { amountMinor: product.unitPriceMinor, currency: product.currency },
       ]),
   );
-  const cautionMajor =
-    content.settings.cautionMinor === null
-      ? ""
-      : minorUnitsToMajorString(content.settings.cautionMinor, currency);
-  const [cautionInput, setCautionInput] = useState(cautionMajor);
 
   const status =
     save.state !== "idle" || dirty
@@ -858,7 +1207,10 @@ export function BookingFormBuilder({
                       minor === null || (Number.isInteger(minor) && minor > 0);
                     update({
                       ...content,
-                      settings: { cautionMinor: valid ? minor : null },
+                      settings: {
+                        ...content.settings,
+                        cautionMinor: valid ? minor : null,
+                      },
                     });
                     if (!valid) setCautionInput("");
                   }}
@@ -870,8 +1222,59 @@ export function BookingFormBuilder({
                   {t("cautionHint")}
                 </p>
               </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="form-price-display">{t("priceDisplay")}</Label>
+                <select
+                  className={selectClass}
+                  id="form-price-display"
+                  onChange={(event) => {
+                    const priceDisplay = PRICE_DISPLAYS.find(
+                      (value) => value === event.target.value,
+                    );
+                    if (!priceDisplay) return;
+                    update({
+                      ...content,
+                      settings: { ...content.settings, priceDisplay },
+                    });
+                  }}
+                  value={content.settings.priceDisplay}
+                >
+                  {PRICE_DISPLAYS.map((value) => (
+                    <option key={value} value={value}>
+                      {t(`priceDisplays.${value}`)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="form-closes-on">{t("closesOn")}</Label>
+                <Input
+                  id="form-closes-on"
+                  min={today}
+                  onChange={(event) =>
+                    update({
+                      ...content,
+                      settings: {
+                        ...content.settings,
+                        closesOn: event.target.value || null,
+                      },
+                    })
+                  }
+                  type="date"
+                  value={content.settings.closesOn ?? ""}
+                />
+                <p className="text-muted-foreground text-xs">
+                  {t("closesOnHint")}
+                </p>
+              </div>
             </div>
           </section>
+
+          <BookingFormAvailability
+            availabilities={availabilities}
+            availabilityId={availabilityId}
+            today={today}
+          />
 
           {content.sections.map((section, sectionIndex) => (
             <section
@@ -905,6 +1308,18 @@ export function BookingFormBuilder({
                     placeholder={t("sectionDescriptionPlaceholder")}
                     value={section.description}
                   />
+                  {(earlier.get(section.id)?.length ?? 0) > 0 ||
+                  section.showIf ? (
+                    <ConditionEditor
+                      condition={section.showIf}
+                      earlier={earlier.get(section.id) ?? []}
+                      id={`section-${section.id}-show-if`}
+                      label={t("showSection")}
+                      onChange={(showIf) =>
+                        updateSection(section.id, { showIf })
+                      }
+                    />
+                  ) : null}
                 </div>
                 <div className="flex items-center">
                   <Button
@@ -1042,6 +1457,7 @@ export function BookingFormBuilder({
                       {open ? (
                         <div className="px-3 pb-3">
                           <QuestionEditor
+                            earlier={earlier.get(question.id) ?? []}
                             onChange={(patch) =>
                               updateQuestion(question.id, patch)
                             }

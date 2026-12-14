@@ -8,6 +8,7 @@ import {
 } from "./assistant-drafts.server";
 import type { AssistantToolContext } from "./assistant-tool";
 import { AssistantToolError } from "./assistant-tool";
+import { bookingDayIsTaken } from "~/features/bookings/booking-availability.server";
 import { parseAnswers } from "~/features/bookings/booking-fields";
 import { quoteBookingRequest } from "~/features/bookings/booking-quote.server";
 import { minorUnitsToMajorString } from "~/features/products/products-format";
@@ -137,7 +138,10 @@ export async function getBookingRequest(
   { organizationId }: AssistantToolContext,
 ) {
   const booking = await loadBooking(organizationId, bookingId);
-  const pricing = await pricingFor(organizationId, booking.id);
+  const [pricing, dayTaken] = await Promise.all([
+    pricingFor(organizationId, booking.id),
+    bookingDayIsTaken({ bookingId: booking.id, organizationId }),
+  ]);
   const workflow =
     booking.source.workflow && !booking.source.workflow.archivedAt
       ? { id: booking.source.workflow.id, name: booking.source.workflow.name }
@@ -146,6 +150,8 @@ export async function getBookingRequest(
     answers: parseAnswers(booking.answers).filter((answer) => answer.answer),
     bookingId: booking.id,
     customer: booking.customer,
+    // True when the day asked for is already full or blocked: say so before drafting.
+    dayTaken,
     details: {
       customerName: booking.customerName,
       email: booking.email,
@@ -214,9 +220,36 @@ export async function draftFromBooking(
   }
 
   const pricing = await pricingFor(organizationId, booking.id);
-  const priced: DraftInput["items"] = (pricing?.quote.lines ?? []).map(
-    (line) => ({ productId: line.productId, quantity: line.quantity }),
+  const adjustments = pricing?.quote.adjustments ?? [];
+  // A discount the form gives comes off every priced line; a surcharge is
+  // a line of its own.
+  const discountPercent = Math.min(
+    100,
+    adjustments
+      .filter((adjustment) => adjustment.direction === "discount")
+      .reduce((sum, adjustment) => sum + adjustment.percent, 0),
   );
+  const priced: DraftInput["items"] = (pricing?.quote.lines ?? []).map(
+    (line) => ({
+      productId: line.productId,
+      quantity: line.quantity,
+      ...(discountPercent > 0 ? { discountPercent } : {}),
+    }),
+  );
+  const surcharges: DraftInput["items"] = adjustments
+    .filter((adjustment) => adjustment.direction === "surcharge")
+    .map((adjustment) => ({
+      description: adjustment.reason,
+      name: `Surcharge (${adjustment.percent}%)`,
+      quantity: 1,
+      unit: "item",
+      unitPrice: Number(
+        minorUnitsToMajorString(
+          adjustment.amountMinor,
+          pricing?.currency ?? "NGN",
+        ),
+      ),
+    }));
   const caution: DraftInput["items"] =
     pricing?.quote.cautionMinor != null &&
     !input.extraItems.some((item) => item.caution)
@@ -231,7 +264,7 @@ export async function draftFromBooking(
           },
         ]
       : [];
-  const items = [...priced, ...caution, ...input.extraItems];
+  const items = [...priced, ...surcharges, ...caution, ...input.extraItems];
   if (priced.length === 0 && input.extraItems.length === 0) {
     throw new AssistantToolError(
       "bookingNotPriced",

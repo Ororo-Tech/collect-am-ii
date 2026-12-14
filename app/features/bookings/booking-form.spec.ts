@@ -1,9 +1,18 @@
 import { describe, expect, test } from "vitest";
 
-import type { BookingFormContent } from "./booking-form";
-import { newQuestion } from "./booking-form";
 import {
+  bookingDayIsTaken,
+  saveAvailability,
+  setFormAvailability,
+  unavailableDays,
+} from "./booking-availability.server";
+import type { BookingFormContent } from "./booking-form";
+import { addDays, newQuestion, todayInLagos } from "./booking-form";
+import {
+  bookingFormFromConnectedForm,
+  changeBookingFormSlug,
   createBookingForm,
+  currentBookingFormSlug,
   publishBookingForm,
   retrievePublicBookingForm,
   saveBookingFormDraft,
@@ -48,6 +57,7 @@ function pricedForm(products: {
     sections: [
       {
         description: "",
+        showIf: null,
         id: "you",
         questions: [
           {
@@ -75,6 +85,7 @@ function pricedForm(products: {
       },
       {
         description: "",
+        showIf: null,
         id: "event",
         questions: [
           {
@@ -82,8 +93,13 @@ function pricedForm(products: {
             id: "package",
             label: "Package",
             options: [
-              { id: "basic", label: "Basic", productId: null },
-              { id: "premium", label: "Premium", productId: products.premium },
+              { adjust: null, id: "basic", label: "Basic", productId: null },
+              {
+                adjust: null,
+                id: "premium",
+                label: "Premium",
+                productId: products.premium,
+              },
             ],
             required: true,
             role: "package",
@@ -114,7 +130,11 @@ function pricedForm(products: {
         title: "The event",
       },
     ],
-    settings: { cautionMinor: 5_000_000 },
+    settings: {
+      cautionMinor: 5_000_000,
+      closesOn: null,
+      priceDisplay: "options",
+    },
     thanks: "Thanks, we'll confirm your date.",
   };
 }
@@ -155,6 +175,7 @@ describe("booking forms built in CollectAm", () => {
         sections: [
           {
             description: "",
+            showIf: null,
             id: "s",
             questions: [
               { ...newQuestion("longText"), id: "q", label: "Tell us" },
@@ -162,7 +183,11 @@ describe("booking forms built in CollectAm", () => {
             title: "",
           },
         ],
-        settings: { cautionMinor: null },
+        settings: {
+          cautionMinor: null,
+          closesOn: null,
+          priceDisplay: "options",
+        },
         thanks: "",
       },
     });
@@ -317,5 +342,265 @@ describe("booking forms built in CollectAm", () => {
     expect(after?.status === "open" && after.content.intro).toEqual(
       "New intro",
     );
+  });
+});
+
+/** A published form: the priced one, changed by `change`. */
+async function publishedForm(
+  change: (content: BookingFormContent) => BookingFormContent = (content) =>
+    content,
+) {
+  const base = await setup();
+  const content = change(
+    pricedForm({
+      extra: base.extra.id,
+      night: base.night.id,
+      premium: base.premium.id,
+    }),
+  );
+  await saveBookingFormDraft({ ...base.owner, content });
+  const published = await publishBookingForm({
+    ...base.owner,
+    userId: "member",
+  });
+  if (published?.status !== "published") {
+    throw new Error(JSON.stringify(published));
+  }
+  const form = await prisma.bookingForm.findUniqueOrThrow({
+    where: { sourceId: base.source.id },
+  });
+  return { ...base, form, versionId: form.publishedVersionId ?? "" };
+}
+
+describe("booking forms: phase 2", () => {
+  test("given: a day with as many deals as it takes, should: close it until a deal is cancelled", async () => {
+    const { owner, form, versionId, organization } = await publishedForm();
+    const day = addDays(todayInLagos(), 30);
+    const blocked = addDays(todayInLagos(), 40);
+    const availabilityId = await saveAvailability({
+      availabilityId: null,
+      blockedDates: [blocked, "2001-01-01"],
+      name: "Mascots",
+      organizationId: organization.id,
+      perDay: 1,
+    });
+    if (!availabilityId) throw new Error("no availability");
+    expect(await setFormAvailability({ ...owner, availabilityId })).toEqual(
+      true,
+    );
+    expect(await unavailableDays({ availabilityId })).toEqual([blocked]);
+
+    const send = (submissionId: string, date: string) =>
+      submitBookingForm({
+        read: read({ ...answers, date: [date] }),
+        slug: form.slug,
+        submissionId,
+        versionId,
+      });
+
+    expect(await send("blocked", blocked)).toEqual({
+      problems: { date: "unavailable" },
+      status: "invalid",
+    });
+    const first = await send("first", day);
+    const second = await send("second", day);
+    if (first.status !== "submitted" || second.status !== "submitted") {
+      throw new Error("not submitted");
+    }
+    // Requests don't hold the day; both arrive.
+    expect(
+      await bookingDayIsTaken({
+        bookingId: second.bookingId,
+        organizationId: organization.id,
+      }),
+    ).toEqual(false);
+
+    const booking = await prisma.bookingRequest.findUniqueOrThrow({
+      where: { id: first.bookingId },
+    });
+    const deal = await prisma.deal.create({
+      data: {
+        bookingRequestId: booking.id,
+        currency: "NGN",
+        customerId: booking.customerId ?? "",
+        eventAt: new Date(`${day}T18:30:00Z`),
+        organizationId: organization.id,
+        title: "Party",
+        workflowName: "Events",
+      },
+    });
+
+    expect(await unavailableDays({ availabilityId })).toEqual([day, blocked]);
+    expect(
+      await bookingDayIsTaken({
+        bookingId: second.bookingId,
+        organizationId: organization.id,
+      }),
+    ).toEqual(true);
+    expect(await send("third", day)).toEqual({
+      problems: { date: "unavailable" },
+      status: "invalid",
+    });
+
+    await prisma.deal.update({
+      data: { status: "cancelled" },
+      where: { id: deal.id },
+    });
+    expect((await send("fourth", day)).status).toEqual("submitted");
+  });
+
+  test("given: files sent with a booking, should: store them privately and keep their ids", async () => {
+    const { form, versionId } = await publishedForm((content) => ({
+      ...content,
+      sections: content.sections.map((section, index) =>
+        index === 0
+          ? {
+              ...section,
+              questions: [
+                ...section.questions,
+                {
+                  ...newQuestion("file"),
+                  id: "photo",
+                  label: "Photo of your ID",
+                  required: true,
+                },
+              ],
+            }
+          : section,
+      ),
+    }));
+    const stored: string[] = [];
+    const storeFile = async (file: File) => {
+      stored.push(file.name);
+      return `stored-${stored.length}`;
+    };
+    const base = {
+      read: read(answers),
+      slug: form.slug,
+      storeFile,
+      versionId,
+    };
+
+    const wrongType = await submitBookingForm({
+      ...base,
+      files: () => [new File(["x"], "notes.txt", { type: "text/plain" })],
+      submissionId: "wrong",
+    });
+    expect(wrongType).toEqual({
+      problems: { photo: "fileType" },
+      status: "invalid",
+    });
+    expect(stored).toEqual([]);
+
+    const files = () => [
+      new File(["front"], "front.jpg", { type: "image/jpeg" }),
+      new File(["back"], "back.pdf", { type: "application/pdf" }),
+    ];
+    const sent = await submitBookingForm({
+      ...base,
+      files,
+      submissionId: "files",
+    });
+    if (sent.status !== "submitted") throw new Error(sent.status);
+    const again = await submitBookingForm({
+      ...base,
+      files,
+      submissionId: "files",
+    });
+    expect(again).toMatchObject({ bookingId: sent.bookingId, created: false });
+    expect(stored).toEqual(["front.jpg", "back.pdf"]);
+
+    const booking = await prisma.bookingRequest.findUniqueOrThrow({
+      where: { id: sent.bookingId },
+    });
+    expect(booking.answers).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          answer: "front.jpg, back.pdf",
+          itemId: "photo",
+          values: ["stored-1", "stored-2"],
+        }),
+      ]),
+    );
+  });
+
+  test("given: a form whose closing day has come, should: show it as closed and refuse bookings", async () => {
+    const { form, versionId } = await publishedForm((content) => ({
+      ...content,
+      settings: { ...content.settings, closesOn: todayInLagos() },
+    }));
+
+    expect((await retrievePublicBookingForm(form.slug))?.status).toEqual(
+      "closed",
+    );
+    expect(
+      await submitBookingForm({
+        read: read(answers),
+        slug: form.slug,
+        submissionId: "late",
+        versionId,
+      }),
+    ).toEqual({ status: "closed" });
+  });
+
+  test("given: a new address, should: send the old one on to it", async () => {
+    const { owner, source } = await setup();
+    const before = await prisma.bookingForm.findUniqueOrThrow({
+      where: { sourceId: source.id },
+    });
+    const next = `moved-${source.id.slice(0, 8)}`;
+
+    expect(await changeBookingFormSlug({ ...owner, slug: next })).toEqual(
+      "changed",
+    );
+    expect(await currentBookingFormSlug(before.slug)).toEqual(next);
+    expect(await currentBookingFormSlug("never-used-address")).toBeNull();
+
+    // Another form can't take the old address while it still redirects.
+    const other = await setup();
+    expect(
+      await changeBookingFormSlug({ ...other.owner, slug: before.slug }),
+    ).toEqual("taken");
+  });
+
+  test("given: a connected Google Form, should: copy its questions into a draft, for its own organization only", async () => {
+    const { organization } = await setup();
+    const google = await prisma.bookingSource.create({
+      data: {
+        fieldMap: { customerName: "who", phone: "tel" },
+        kind: "googleForm",
+        name: "Old Google Form",
+        organizationId: organization.id,
+        questions: [
+          { itemId: "who", question: "Name" },
+          { itemId: "tel", question: "Phone" },
+          { itemId: "notes", question: "Anything else?" },
+        ],
+      },
+    });
+
+    const copied = await bookingFormFromConnectedForm({
+      organizationId: organization.id,
+      sourceId: google.id,
+    });
+    expect(
+      copied?.sections[0]?.questions.map((question) => [
+        question.label,
+        question.type,
+        question.role,
+      ]),
+    ).toEqual([
+      ["Name", "shortText", "customerName"],
+      ["Phone", "phone", "phone"],
+      ["Anything else?", "shortText", null],
+    ]);
+
+    const stranger = await setup();
+    expect(
+      await bookingFormFromConnectedForm({
+        organizationId: stranger.organization.id,
+        sourceId: google.id,
+      }),
+    ).toBeNull();
   });
 });
