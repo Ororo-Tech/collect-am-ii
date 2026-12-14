@@ -235,9 +235,10 @@ async function executeSendDocument(
   email: Email,
   delivery: DocumentDelivery,
 ) {
-  const { deal } = payloadOf(action);
+  const { deal, input } = payloadOf(action);
   const { result: started, effects } = await startDeal({
     actor: { party: "business", userId, via: "assistant" },
+    bookingRequestId: input.bookingId ?? null,
     currency: deal.currency,
     customerId: deal.customerId,
     firstDocument: {

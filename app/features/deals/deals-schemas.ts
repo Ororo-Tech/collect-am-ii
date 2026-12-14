@@ -90,6 +90,8 @@ const itemsField = z
   );
 
 export const startDealFormSchema = z.object({
+  /** The booking form response the deal is started from, if any. */
+  bookingRequestId: z.string().trim().max(64).optional().default(""),
   currency: z.enum(currencyCodes, { message: "deals:new.currencyRequired" }),
   customerId: z
     .string({ message: "deals:new.customerRequired" })

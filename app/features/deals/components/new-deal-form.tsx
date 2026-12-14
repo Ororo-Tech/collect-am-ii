@@ -36,6 +36,7 @@ export function NewDealForm({
   defaultCurrency,
   defaultCustomerId = "",
   defaultWorkflowId = "",
+  bookingRequestId = "",
   lastResult,
   isSaving,
   organizationSlug,
@@ -56,6 +57,8 @@ export function NewDealForm({
   /** Picked in advance, e.g. when coming from a booking. */
   defaultCustomerId?: string;
   defaultWorkflowId?: string;
+  /** Started from a booking form response. */
+  bookingRequestId?: string;
   lastResult?: SubmissionResult;
   isSaving: boolean;
   organizationSlug: string;
@@ -78,6 +81,13 @@ export function NewDealForm({
       <CardContent>
         <Form method="POST" {...form.props}>
           <input name="intent" type="hidden" value={START_DEAL_INTENT} />
+          {bookingRequestId ? (
+            <input
+              name="bookingRequestId"
+              type="hidden"
+              value={bookingRequestId}
+            />
+          ) : null}
           <FieldSet className="flex flex-col gap-6" disabled={isSaving}>
             <Field data-invalid={fields.title.ariaInvalid}>
               <FieldLabel htmlFor={fields.title.id}>

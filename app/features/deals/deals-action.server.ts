@@ -144,6 +144,7 @@ export async function startDealAction({
   try {
     const { result: deal } = await startDeal({
       actor: { party: "business", userId: user.id },
+      bookingRequestId: result.data.bookingRequestId || null,
       currency: result.data.currency,
       customerId: result.data.customerId,
       cautionSettleAfter: result.data.cautionSettleAfter

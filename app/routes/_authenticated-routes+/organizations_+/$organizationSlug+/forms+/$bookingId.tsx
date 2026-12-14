@@ -236,6 +236,7 @@ function NextStepCard({
     { organizationSlug, sourceId: booking.sourceId },
   );
   const dealQuery = new URLSearchParams({
+    bookingId: booking.id,
     ...(booking.customer ? { customerId: booking.customer.id } : {}),
     ...(booking.workflow ? { workflowId: booking.workflow.id } : {}),
   }).toString();

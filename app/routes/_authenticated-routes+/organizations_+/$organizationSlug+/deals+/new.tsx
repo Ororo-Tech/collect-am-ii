@@ -52,6 +52,7 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
         }),
       },
       defaultCurrency,
+      bookingRequestId: (searchParams.get("bookingId") ?? "").slice(0, 64),
       defaultCustomerId,
       defaultWorkflowId,
       pageTitle: getPageTitle(i18n.t.bind(i18n), "deals:newPageTitle"),
@@ -132,6 +133,7 @@ export default function NewDealRoute({
         />
       ) : (
         <NewDealForm
+          bookingRequestId={loaderData.bookingRequestId}
           customers={customers}
           defaultCurrency={defaultCurrency}
           defaultCustomerId={loaderData.defaultCustomerId}
