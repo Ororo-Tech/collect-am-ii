@@ -246,7 +246,7 @@ export default function CustomersRoute({
           ) : null}
         </div>
       ) : (
-        <div className="rounded-xl border bg-card">
+        <div className="overflow-hidden rounded-xl border bg-card">
           <Table className="min-w-[640px]">
             <TableHeader>
               <TableRow>
