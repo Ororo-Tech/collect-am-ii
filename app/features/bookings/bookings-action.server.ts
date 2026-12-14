@@ -4,6 +4,7 @@ import type { RouterContextProvider } from "react-router";
 import { data, href } from "react-router";
 
 import { BOOKING_FIELDS, parseQuestions } from "./booking-fields";
+import { createBookingForm } from "./booking-form.server";
 import { readQuoteMapInput } from "./booking-quote.server";
 import {
   retrieveActiveMembers,
@@ -11,6 +12,7 @@ import {
   updateBookingStatus,
 } from "./bookings-model.server";
 import {
+  buildBookingFormSchema,
   createBookingFormSchema,
   saveBookingFormSchema,
   setBookingStatusSchema,
@@ -78,6 +80,47 @@ export async function createBookingFormAction({
       sourceId: source.id,
     }),
     { title: i18n.t("bookings:toasts.formCreated", { name }), type: "success" },
+    { headers },
+  );
+}
+
+/**
+ * Creates a booking form built in CollectAm from a sample, and opens it in
+ * the builder. The member who makes it hears about its bookings.
+ */
+export async function buildBookingFormAction({
+  request,
+  context,
+  params,
+}: ActionArgs) {
+  const { organization, headers, user } = context.get(
+    organizationMembershipContext,
+  );
+  const i18n = getInstance(context);
+  const result = await validateFormData(
+    request,
+    coerceFormValue(buildBookingFormSchema),
+  );
+  if (!result.success) {
+    return result.response;
+  }
+  const { name, workflowId, sample } = result.data;
+  if (!(await workflowBelongsTo(workflowId, organization.id))) {
+    throw notFound();
+  }
+  const source = await createBookingForm({
+    name,
+    organizationId: organization.id,
+    sample,
+    userId: user.id,
+    workflowId: workflowId || null,
+  });
+  return redirectWithToast(
+    href("/organizations/:organizationSlug/forms/build/:sourceId", {
+      organizationSlug: params.organizationSlug,
+      sourceId: source.id,
+    }),
+    { title: i18n.t("bookings:toasts.formBuilt", { name }), type: "success" },
     { headers },
   );
 }
@@ -150,14 +193,17 @@ export async function saveBookingFormAction(
     }),
   );
 
+  // A built-in form's field map and pricing come from its questions when
+  // it's published, never from this page.
+  const fromGoogle = source.kind === "googleForm";
   await prisma.$transaction([
     prisma.bookingSource.update({
       data: {
         // Only replace the map once the form has sent questions to map.
-        ...(itemIds.size > 0 ? { fieldMap } : {}),
+        ...(fromGoogle && itemIds.size > 0 ? { fieldMap } : {}),
         name,
         notifyEmails,
-        ...(quote ? { quoteMap: quote.map } : {}),
+        ...(fromGoogle && quote ? { quoteMap: quote.map } : {}),
         pausedAt: paused ? (source.pausedAt ?? new Date()) : null,
         workflowId: workflowId || null,
       },

@@ -2,7 +2,9 @@ import { z } from "zod";
 
 import type { BOOKING_FIELDS } from "./booking-fields";
 import { answerText } from "./booking-fields";
+import { BOOKING_FORM_SAMPLE_KEYS } from "./booking-form-samples";
 import {
+  BUILD_BOOKING_FORM_INTENT,
   CREATE_BOOKING_FORM_INTENT,
   MAX_ANSWER_LENGTH,
   MAX_ANSWERS,
@@ -58,6 +60,17 @@ export const createBookingFormSchema = z.object({
     .trim()
     .min(1, { message: "bookings:forms.nameRequired" })
     .max(100, { message: "bookings:forms.nameTooLong" }),
+  workflowId: z.string().trim().optional().default(""),
+});
+
+export const buildBookingFormSchema = z.object({
+  intent: z.literal(BUILD_BOOKING_FORM_INTENT),
+  name: z
+    .string({ message: "bookings:forms.nameRequired" })
+    .trim()
+    .min(1, { message: "bookings:forms.nameRequired" })
+    .max(100, { message: "bookings:forms.nameTooLong" }),
+  sample: z.enum(BOOKING_FORM_SAMPLE_KEYS).default("eventBooking"),
   workflowId: z.string().trim().optional().default(""),
 });
 
