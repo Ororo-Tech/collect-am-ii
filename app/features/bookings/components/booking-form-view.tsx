@@ -747,6 +747,7 @@ export function BookingFormView({
   onSubmit,
   hiddenFields,
   unavailableDays,
+  onStart,
 }: {
   title: string;
   content: BookingFormContent;
@@ -764,6 +765,8 @@ export function BookingFormView({
   hiddenFields?: ReactNode;
   /** Days that are full or closed, which date questions refuse. */
   unavailableDays?: readonly string[];
+  /** Called once, when the customer first answers something. */
+  onStart?: () => void;
 }) {
   const { t, i18n } = useTranslation("bookings", { keyPrefix: "publicForm" });
   const sections: FormSection[] = content.sections.filter(
@@ -777,6 +780,12 @@ export function BookingFormView({
     () => setValues(readAnswers(formRef.current)),
     [],
   );
+  const started = useRef(false);
+  const markStarted = () => {
+    if (started.current || preview) return;
+    started.current = true;
+    onStart?.();
+  };
 
   const shown = shownItems(content, (questionId) => values[questionId] ?? []);
   const visible = sections.flatMap((section, index) =>
@@ -906,7 +915,7 @@ export function BookingFormView({
         {brand.logo ? (
           <img
             alt=""
-            className="size-11 shrink-0 rounded-md bg-white object-contain p-1"
+            className="size-11 shrink-0 object-contain"
             src={brand.logo}
           />
         ) : null}
@@ -925,10 +934,12 @@ export function BookingFormView({
         method="post"
         noValidate
         onChange={() => {
+          markStarted();
           remember();
           refresh();
         }}
         onInput={() => {
+          markStarted();
           remember();
           refresh();
         }}
@@ -1109,10 +1120,13 @@ export function BookingFormThanks({
   brand,
   title,
   message,
+  dealUrl,
 }: {
   brand: BookingFormBrand;
   title: string;
   message: string;
+  /** Where the customer sees what was sent to them and pays. */
+  dealUrl?: string | null;
 }) {
   const { t } = useTranslation("bookings", { keyPrefix: "publicForm" });
   const style = {
@@ -1129,7 +1143,7 @@ export function BookingFormThanks({
         {brand.logo ? (
           <img
             alt=""
-            className="size-11 shrink-0 rounded-md bg-white object-contain p-1"
+            className="size-11 shrink-0 object-contain"
             src={brand.logo}
           />
         ) : null}
@@ -1141,6 +1155,18 @@ export function BookingFormThanks({
         <p className="whitespace-pre-line text-[15px] text-neutral-700">
           {message || t("thanksDefault")}
         </p>
+        {dealUrl ? (
+          <div className="flex flex-col items-center gap-2 pt-4">
+            <a
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--form-brand)] px-5 py-3 font-semibold text-[15px] text-[var(--form-on-brand)]"
+              href={dealUrl}
+            >
+              {t("openDeal")}
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </a>
+            <p className="text-[13px] text-neutral-500">{t("openDealHint")}</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );

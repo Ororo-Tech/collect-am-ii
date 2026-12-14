@@ -21,6 +21,7 @@ import {
   bookingFormQrCode,
   whatsAppShareUrl,
 } from "~/features/bookings/booking-form-share.server";
+import { bookingFormStats } from "~/features/bookings/booking-form-stats.server";
 import {
   SAVE_AVAILABILITY_INTENT,
   USE_AVAILABILITY_INTENT,
@@ -35,6 +36,7 @@ import {
 import { getInstance } from "~/features/localization/i18next-middleware.server";
 import { organizationMembershipContext } from "~/features/organizations/organizations-middleware.server";
 import { combineHeaders } from "~/utils/combine-headers.server";
+import { prisma } from "~/utils/database.server";
 import { getPageTitle } from "~/utils/get-page-title.server";
 import { badRequest, notFound } from "~/utils/http-responses.server";
 import { createToastHeaders } from "~/utils/toast.server";
@@ -57,12 +59,24 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
     throw notFound();
   }
   const publicUrl = `${appOrigin(request)}/book/${found.form.slug}`;
-  const [products, { brand }, qrCode, availabilities] = await Promise.all([
-    retrieveFormProducts(organization.id),
-    bookingFormBrand(organization.id),
-    found.published ? bookingFormQrCode(publicUrl) : null,
-    retrieveAvailabilities(organization.id),
-  ]);
+  const [products, { brand }, qrCode, availabilities, workflow, stats] =
+    await Promise.all([
+      retrieveFormProducts(organization.id),
+      bookingFormBrand(organization.id),
+      found.published ? bookingFormQrCode(publicUrl) : null,
+      retrieveAvailabilities(organization.id),
+      found.source.workflowId
+        ? prisma.workflow.findFirst({
+            select: { id: true },
+            where: {
+              archivedAt: null,
+              id: found.source.workflowId,
+              organizationId: organization.id,
+            },
+          })
+        : null,
+      found.published ? bookingFormStats({ formId: found.source.id }) : null,
+    ]);
   return data(
     {
       availabilities: availabilities.map((availability) => ({
@@ -82,6 +96,8 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
         }),
       },
       draft: found.draft,
+      hasWorkflow: Boolean(workflow),
+      stats,
       hasUnpublishedChanges: found.hasUnpublishedChanges,
       pageTitle: getPageTitle(i18n.t.bind(i18n), "bookings:builder.pageTitle"),
       products,
@@ -276,6 +292,7 @@ export default function BookingFormBuilderRoute({
         availabilityId={loaderData.availabilityId}
         brand={loaderData.brand}
         hasUnpublishedChanges={loaderData.hasUnpublishedChanges}
+        hasWorkflow={loaderData.hasWorkflow}
         initialContent={loaderData.draft}
         key={params.sourceId}
         products={loaderData.products}
@@ -290,6 +307,7 @@ export default function BookingFormBuilderRoute({
           },
         )}
         slug={loaderData.slug}
+        stats={loaderData.stats}
         title={loaderData.title}
         today={loaderData.today}
         whatsAppUrl={loaderData.whatsAppUrl}

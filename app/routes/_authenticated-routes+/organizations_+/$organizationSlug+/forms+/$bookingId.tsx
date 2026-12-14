@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { data, href, Link, useFetcher } from "react-router";
 
 import type { Route } from "./+types/$bookingId";
+import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import {
   Card,
@@ -27,6 +28,7 @@ import {
   allQuestions,
   parseBookingFormContent,
 } from "~/features/bookings/booking-form";
+import { OUTCOME_PROBLEMS } from "~/features/bookings/booking-form-outcome.server";
 import { quoteBookingRequest } from "~/features/bookings/booking-quote.server";
 import { setBookingStatusAction } from "~/features/bookings/bookings-action.server";
 import { SET_BOOKING_STATUS_INTENT } from "~/features/bookings/bookings-constants";
@@ -88,6 +90,10 @@ export async function loader({ params, context }: Route.LoaderArgs) {
               : null,
         })),
         dayTaken: dayTaken === true,
+        deals: booking.deals,
+        outcomeProblem: OUTCOME_PROBLEMS.find(
+          (problem) => problem === booking.outcomeProblem,
+        ),
         customer: booking.customer
           ? { id: booking.customer.id, name: booking.customer.name }
           : null,
@@ -410,7 +416,45 @@ export default function BookingRoute({
         </p>
       ) : null}
 
-      <NextStepCard booking={booking} organizationSlug={organizationSlug} />
+      {booking.outcomeProblem && booking.deals.length === 0 ? (
+        <p className="rounded-lg border bg-muted/50 px-4 py-3 text-sm">
+          {t(`outcomeProblem.${booking.outcomeProblem}`)}
+        </p>
+      ) : null}
+
+      {booking.deals.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("deals.title")}</CardTitle>
+            <CardDescription>{t("deals.description")}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col divide-y">
+              {booking.deals.map((deal) => (
+                <li
+                  className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0"
+                  key={deal.id}
+                >
+                  <Link
+                    className="font-medium hover:underline"
+                    to={href("/organizations/:organizationSlug/deals/:dealId", {
+                      dealId: deal.id,
+                      organizationSlug,
+                    })}
+                  >
+                    {deal.title}
+                  </Link>
+                  <Badge variant="outline">
+                    {t(`deals.status.${deal.status}`)}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      ) : (
+        <NextStepCard booking={booking} organizationSlug={organizationSlug} />
+      )}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
         <Card>

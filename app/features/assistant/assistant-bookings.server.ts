@@ -128,6 +128,63 @@ async function pricingFor(organizationId: string, bookingId: string) {
   };
 }
 
+/**
+ * The lines a booking's draft starts with, from its form's pricing: the
+ * priced products (less any discount the form gives), a line for each
+ * surcharge, and the refundable caution. Used by the assistant and by forms
+ * that start deals on their own.
+ */
+export async function bookingDraftLines(
+  organizationId: string,
+  bookingId: string,
+) {
+  const pricing = await pricingFor(organizationId, bookingId);
+  const adjustments = pricing?.quote.adjustments ?? [];
+  // A discount the form gives comes off every priced line; a surcharge is
+  // a line of its own.
+  const discountPercent = Math.min(
+    100,
+    adjustments
+      .filter((adjustment) => adjustment.direction === "discount")
+      .reduce((sum, adjustment) => sum + adjustment.percent, 0),
+  );
+  const priced: DraftInput["items"] = (pricing?.quote.lines ?? []).map(
+    (line) => ({
+      productId: line.productId,
+      quantity: line.quantity,
+      ...(discountPercent > 0 ? { discountPercent } : {}),
+    }),
+  );
+  const surcharges: DraftInput["items"] = adjustments
+    .filter((adjustment) => adjustment.direction === "surcharge")
+    .map((adjustment) => ({
+      description: adjustment.reason,
+      name: `Surcharge (${adjustment.percent}%)`,
+      quantity: 1,
+      unit: "item",
+      unitPrice: Number(
+        minorUnitsToMajorString(
+          adjustment.amountMinor,
+          pricing?.currency ?? "NGN",
+        ),
+      ),
+    }));
+  const caution: DraftInput["items"] =
+    pricing?.caution != null
+      ? [
+          {
+            caution: true,
+            description: BOOKING_CAUTION_DESCRIPTION,
+            name: BOOKING_CAUTION_NAME,
+            quantity: 1,
+            unit: "item",
+            unitPrice: Number(pricing.caution),
+          },
+        ]
+      : [];
+  return { caution, priced, pricing, surcharges };
+}
+
 export const getBookingRequestInputSchema = z.object({
   bookingId: z.string().min(1),
 });
@@ -219,52 +276,16 @@ export async function draftFromBooking(
     );
   }
 
-  const pricing = await pricingFor(organizationId, booking.id);
-  const adjustments = pricing?.quote.adjustments ?? [];
-  // A discount the form gives comes off every priced line; a surcharge is
-  // a line of its own.
-  const discountPercent = Math.min(
-    100,
-    adjustments
-      .filter((adjustment) => adjustment.direction === "discount")
-      .reduce((sum, adjustment) => sum + adjustment.percent, 0),
+  const { pricing, priced, surcharges, caution } = await bookingDraftLines(
+    organizationId,
+    booking.id,
   );
-  const priced: DraftInput["items"] = (pricing?.quote.lines ?? []).map(
-    (line) => ({
-      productId: line.productId,
-      quantity: line.quantity,
-      ...(discountPercent > 0 ? { discountPercent } : {}),
-    }),
-  );
-  const surcharges: DraftInput["items"] = adjustments
-    .filter((adjustment) => adjustment.direction === "surcharge")
-    .map((adjustment) => ({
-      description: adjustment.reason,
-      name: `Surcharge (${adjustment.percent}%)`,
-      quantity: 1,
-      unit: "item",
-      unitPrice: Number(
-        minorUnitsToMajorString(
-          adjustment.amountMinor,
-          pricing?.currency ?? "NGN",
-        ),
-      ),
-    }));
-  const caution: DraftInput["items"] =
-    pricing?.quote.cautionMinor != null &&
-    !input.extraItems.some((item) => item.caution)
-      ? [
-          {
-            caution: true,
-            description: BOOKING_CAUTION_DESCRIPTION,
-            name: BOOKING_CAUTION_NAME,
-            quantity: 1,
-            unit: "item",
-            unitPrice: Number(pricing.caution),
-          },
-        ]
-      : [];
-  const items = [...priced, ...surcharges, ...caution, ...input.extraItems];
+  const items = [
+    ...priced,
+    ...surcharges,
+    ...(input.extraItems.some((item) => item.caution) ? [] : caution),
+    ...input.extraItems,
+  ];
   if (priced.length === 0 && input.extraItems.length === 0) {
     throw new AssistantToolError(
       "bookingNotPriced",

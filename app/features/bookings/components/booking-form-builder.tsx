@@ -6,6 +6,7 @@ import {
   CopyIcon,
   ExternalLinkIcon,
   MessageCircleIcon,
+  PackageIcon,
   PlusIcon,
   QrCodeIcon,
   SettingsIcon,
@@ -32,6 +33,7 @@ import {
   CHOICE_TYPES,
   CONDITION_TYPES,
   conditionOptions,
+  FORM_OUTCOMES,
   MAX_FILE_BYTES,
   MAX_FILES_PER_QUESTION,
   MAX_OPTIONS,
@@ -133,13 +135,31 @@ function OptionsEditor({
   products: BuilderProduct[];
   onChange: (options: FormOption[]) => void;
 }) {
-  const { t } = useTranslation("bookings", { keyPrefix: "builder" });
+  const { t, i18n } = useTranslation("bookings", { keyPrefix: "builder" });
   const update = (index: number, patch: Partial<FormOption>) =>
     onChange(
       question.options.map((option, at) =>
         at === index ? { ...option, ...patch } : option,
       ),
     );
+  const nameOf = (productId: string | null) =>
+    products.find((product) => product.id === productId)?.name ?? null;
+  // Linking a product names the option after it, unless it already has a
+  // name of its own.
+  const linkProduct = (
+    option: FormOption,
+    productId: string | null,
+  ): Partial<FormOption> => {
+    const label = option.label.trim();
+    const named = productId ? nameOf(productId) : null;
+    return named && (!label || label === nameOf(option.productId))
+      ? { label: named, productId }
+      : { productId };
+  };
+  const unused = products.filter(
+    (product) =>
+      !question.options.some((option) => option.productId === product.id),
+  );
   const move = (index: number, by: number) => {
     const next = [...question.options];
     const [moved] = next.splice(index, 1);
@@ -165,7 +185,9 @@ function OptionsEditor({
             <ProductSelect
               emptyLabel={t("noPrice")}
               id={`option-product-${option.id}`}
-              onChange={(productId) => update(index, { productId })}
+              onChange={(productId) =>
+                update(index, linkProduct(option, productId))
+              }
               products={products}
               value={option.productId}
             />
@@ -249,17 +271,65 @@ function OptionsEditor({
           </div>
         </div>
       ))}
-      <Button
-        className="self-start"
-        disabled={question.options.length >= MAX_OPTIONS}
-        onClick={() => onChange([...question.options, newOption()])}
-        size="sm"
-        type="button"
-        variant="outline"
-      >
-        <PlusIcon aria-hidden="true" />
-        {t("addOption")}
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          disabled={question.options.length >= MAX_OPTIONS}
+          onClick={() => onChange([...question.options, newOption()])}
+          size="sm"
+          type="button"
+          variant="outline"
+        >
+          <PlusIcon aria-hidden="true" />
+          {t("addOption")}
+        </Button>
+        {unused.length > 0 ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                disabled={question.options.length >= MAX_OPTIONS}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                <PackageIcon aria-hidden="true" />
+                {t("addFromProducts")}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="start"
+              className="max-h-72 overflow-y-auto"
+            >
+              {unused.map((product) => (
+                <DropdownMenuItem
+                  key={product.id}
+                  onSelect={() =>
+                    onChange([
+                      // An empty option left over is replaced by the product.
+                      ...question.options.filter(
+                        (option) => option.label.trim() || option.productId,
+                      ),
+                      { ...newOption(product.name), productId: product.id },
+                    ])
+                  }
+                >
+                  <span className="min-w-0 flex-1 truncate">
+                    {product.name}
+                  </span>
+                  <span className="text-muted-foreground text-xs tabular-nums">
+                    {formatFormPrice(
+                      {
+                        amountMinor: product.unitPriceMinor,
+                        currency: product.currency,
+                      },
+                      i18n.language,
+                    )}
+                  </span>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null}
+      </div>
       <p className="text-muted-foreground text-xs">{t("optionsHint")}</p>
     </div>
   );
@@ -781,6 +851,8 @@ export function BookingFormBuilder({
   settingsUrl,
   availabilities,
   availabilityId,
+  hasWorkflow,
+  stats,
 }: {
   initialContent: BookingFormContent;
   products: BuilderProduct[];
@@ -797,6 +869,15 @@ export function BookingFormBuilder({
   settingsUrl: string;
   availabilities: BuilderAvailability[];
   availabilityId: string | null;
+  /** Whether responses follow a workflow, which automatic outcomes need. */
+  hasWorkflow: boolean;
+  /** The last few weeks' views, starts and responses, once published. */
+  stats: {
+    days: number;
+    views: number;
+    starts: number;
+    submissions: number;
+  } | null;
 }) {
   const { t } = useTranslation("bookings", { keyPrefix: "builder" });
   const [content, setContent] = useState(initialContent);
@@ -847,8 +928,8 @@ export function BookingFormBuilder({
     [products],
   );
   const problems = useMemo(
-    () => publishProblems(content, productIds),
-    [content, productIds],
+    () => publishProblems(content, productIds, { hasWorkflow }),
+    [content, productIds, hasWorkflow],
   );
   const serverProblems =
     publish.data && !publish.data.ok ? (publish.data.problems ?? []) : [];
@@ -986,6 +1067,16 @@ export function BookingFormBuilder({
             ) : null}
             <span aria-live="polite">{status}</span>
           </div>
+          {stats ? (
+            <p className="pt-1 text-muted-foreground text-xs tabular-nums">
+              {t("stats.summary", {
+                days: stats.days,
+                starts: stats.starts,
+                submissions: stats.submissions,
+                views: stats.views,
+              })}
+            </p>
+          ) : null}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild size="sm" variant="ghost">
@@ -1245,6 +1336,33 @@ export function BookingFormBuilder({
                     </option>
                   ))}
                 </select>
+              </div>
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <Label htmlFor="form-outcome">{t("outcome")}</Label>
+                <select
+                  className={cn(selectClass, "sm:max-w-sm")}
+                  id="form-outcome"
+                  onChange={(event) => {
+                    const outcome = FORM_OUTCOMES.find(
+                      (value) => value === event.target.value,
+                    );
+                    if (!outcome) return;
+                    update({
+                      ...content,
+                      settings: { ...content.settings, outcome },
+                    });
+                  }}
+                  value={content.settings.outcome}
+                >
+                  {FORM_OUTCOMES.map((value) => (
+                    <option key={value} value={value}>
+                      {t(`outcomes.${value}`)}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-muted-foreground text-xs">
+                  {t(`outcomeHints.${content.settings.outcome}`)}
+                </p>
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="form-closes-on">{t("closesOn")}</Label>

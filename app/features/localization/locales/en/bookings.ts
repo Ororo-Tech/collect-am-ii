@@ -41,6 +41,28 @@ export default {
     received: "Received {{date}} from {{form}}",
     dayTaken:
       "The day this response asks for is already full or closed. Check before you send a quotation.",
+    outcomeProblem: {
+      noWorkflow:
+        "This form starts deals on its own, but it has no workflow, so this response is waiting for you.",
+      noCustomer:
+        "This form starts deals on its own, but this response has no customer yet, so it's waiting for you.",
+      notPriced:
+        "This form starts deals on its own, but nothing in this response was priced, so it's waiting for you.",
+      notFullyPriced:
+        "This form sends the first document on its own, but an answer here has no price, so it's waiting for you to check it.",
+      failed:
+        "This form starts deals on its own, but that didn't work for this response, so it's waiting for you.",
+    },
+    deals: {
+      title: "This response is a deal",
+      description: "Follow it from the deal: documents, payments and messages.",
+      status: {
+        open: "Open",
+        won: "Won",
+        lost: "Lost",
+        cancelled: "Cancelled",
+      },
+    },
     details: "Details",
     fields: {
       company: "Company",
@@ -134,6 +156,10 @@ export default {
       badCondition:
         "A condition looks at a question that comes after it, was removed, or lost the answer it checks.",
       conditionalName: "The customer's name question can't be hidden.",
+      outcomeNeedsWorkflow:
+        "To start deals on its own, the form needs a workflow. Choose one in Settings.",
+      outcomeNeedsPrices:
+        "To start deals on its own, link at least one answer to a product.",
     },
     address: "Form address",
     addressHint:
@@ -198,8 +224,9 @@ export default {
     moveOptionUp: "Move option up",
     moveOptionDown: "Move option down",
     addOption: "Add option",
+    addFromProducts: "Add from products",
     optionsHint:
-      "Link an option to a product and choosing it adds the product, at its price.",
+      "Link an option to a product and choosing it adds the product, at its price. An option without a name takes the product's.",
     noPrice: "No price",
     min: "Lowest",
     max: "Highest",
@@ -249,6 +276,23 @@ export default {
       estimate: "Prices and a running total",
     },
     closesOn: "Last day to book",
+    outcome: "After a customer sends the form",
+    outcomes: {
+      request: "Wait for me to look",
+      draft: "Draft the first document for me",
+      startDeal: "Start the deal and send it",
+    },
+    outcomeHints: {
+      request: "Responses wait in Forms until you draft and send.",
+      draft:
+        "The deal starts with its first document drafted from your prices. You check it and press Send.",
+      startDeal:
+        "The first document goes to the customer straight away, and the thank-you page takes them to it, where they can pay if your workflow allows. Only for fixed prices: a response the form can't fully price waits for you.",
+    },
+    stats: {
+      summary:
+        "Last {{days}} days: {{views}} views · {{starts}} started · {{submissions}} sent",
+    },
     closesOnHint:
       "The form closes after this day. Leave empty to keep it open.",
     availability: {
@@ -314,6 +358,9 @@ export default {
       "Prices are for what you choose here. Anything else is added to your quotation.",
     thanksTitle: "Thank you",
     thanksDefault: "We've received your request and will be in touch shortly.",
+    openDeal: "See your booking",
+    openDealHint:
+      "Your quote or invoice is ready there. We've emailed you the link too, if you gave your email.",
     pausedTitle: "Bookings are paused",
     pausedBody:
       "{{business}} isn't taking bookings through this form right now.",
@@ -495,18 +542,29 @@ export default {
     copied: "Copied",
     copyFailed: "Select the script and copy it.",
     script: "Script",
-    archive: "Disconnect form",
-    archiveNative: "Archive form",
-    archiveHintNative:
-      "Takes the form offline; its link stops working. Responses already received stay.",
-    archiveHint:
-      "Stops accepting this form's responses. Responses already received stay.",
+    delete: {
+      hint: "Deleting a form stops its link working. Responses it already received stay in Responses.",
+      button: "Delete form",
+      buttonFor: "Delete {{name}}",
+      title: "Delete “{{name}}”?",
+      bodyEmpty:
+        "Nobody has answered this form yet, so it's deleted for good and its address is freed. This can't be undone.",
+      bodyKept_one:
+        "Its link stops working. The response it received, and any deal made from it, stays in Responses.",
+      bodyKept_other:
+        "Its link stops working. The {{count}} responses it received, and any deals made from them, stay in Responses.",
+      cancel: "Cancel",
+      confirm: "Delete form",
+      deleting: "Deleting…",
+    },
     lastReceived: "Last response {{date}}",
     bookingsCount_one: "{{count}} response",
     bookingsCount_other: "{{count}} responses",
   },
   toasts: {
-    formArchived: "Form disconnected.",
+    formDeleted: "Form deleted.",
+    formDeletedKeptResponses:
+      "Form deleted. Its responses are still in Responses.",
     formCreated: "Connected {{name}}. Next, add the script to the form.",
     formBuilt: "Created {{name}}. Make it yours, then publish it.",
     formSaved: "Saved {{name}}.",

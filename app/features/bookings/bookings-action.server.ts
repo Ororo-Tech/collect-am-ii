@@ -12,6 +12,7 @@ import {
 import { COPY_FORM_PREFIX, isSampleKey } from "./booking-form-samples";
 import { readQuoteMapInput } from "./booking-quote.server";
 import {
+  deleteBookingSource,
   retrieveActiveMembers,
   retrieveBookingSource,
   updateBookingStatus,
@@ -246,25 +247,35 @@ export async function saveBookingFormAction(
   );
 }
 
-/** Disconnects a form. Its bookings stay. */
-export async function archiveBookingFormAction(
+/**
+ * Deletes a form: for good when nobody has answered it, otherwise taken
+ * offline with its responses kept. Back to the list of forms either way.
+ */
+export async function deleteBookingFormAction(
   { context, params }: ActionArgs,
   sourceId: string,
 ) {
   const { organization, headers } = context.get(organizationMembershipContext);
   const i18n = getInstance(context);
-  const { count } = await prisma.bookingSource.updateMany({
-    data: { archivedAt: new Date() },
-    where: { archivedAt: null, id: sourceId, organizationId: organization.id },
+  const outcome = await deleteBookingSource({
+    organizationId: organization.id,
+    sourceId,
   });
-  if (count === 0) {
+  if (!outcome) {
     throw notFound();
   }
   return redirectWithToast(
     href("/organizations/:organizationSlug/forms/connected", {
       organizationSlug: params.organizationSlug,
     }),
-    { title: i18n.t("bookings:toasts.formArchived"), type: "success" },
+    {
+      title: i18n.t(
+        outcome === "deleted"
+          ? "bookings:toasts.formDeleted"
+          : "bookings:toasts.formDeletedKeptResponses",
+      ),
+      type: "success",
+    },
     { headers },
   );
 }

@@ -935,6 +935,8 @@ enum DealEventVia {
   web
   assistant
   api
+  /// A booking form started the deal on its own, from a customer's answers.
+  form
 }
 
 /// What an assistant draft does once the member confirms it.
@@ -1159,6 +1161,21 @@ model BookingForm {
   availability       BookingAvailability? @relation(fields: [availabilityId], references: [id], onDelete: SetNull)
   /// Addresses the form had before, which still lead to it.
   oldSlugs           BookingFormSlug[]
+  /// How often it's opened and started, by day.
+  days               BookingFormDay[]
+}
+
+/// A built-in form's visits on one day in Lagos: opened, and started (the
+/// customer answered something). Submissions are its booking requests.
+model BookingFormDay {
+  formId String
+  form   BookingForm @relation(fields: [formId], references: [sourceId], onDelete: Cascade)
+  /// "2026-12-19"
+  day    String
+  views  Int         @default(0)
+  starts Int         @default(0)
+
+  @@id([formId, day])
 }
 
 /// An address a booking form used to have, so old links keep working.
@@ -1254,6 +1271,9 @@ model BookingRequest {
   address         String               @default("")
   /// Deals started from this response.
   deals           Deal[]
+  /// Why the form's outcome (draft or start the deal) couldn't run, so the
+  /// booking waits as a request instead: "notPriced", "noWorkflow", …
+  outcomeProblem  String?
 
   @@unique([sourceId, externalId])
   @@index([organizationId, status, submittedAt])
