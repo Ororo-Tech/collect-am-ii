@@ -40,7 +40,7 @@ describe("guessFieldMap()", () => {
     });
   });
 
-  test("given: the corporate form's questions, should: skip the company name and address", () => {
+  test("given: the corporate form's questions, should: find the company and its address, not mistake them for the customer or venue", () => {
     const form = questions([
       "Company / Organisation name",
       "Company address",
@@ -58,6 +58,8 @@ describe("guessFieldMap()", () => {
     ]);
 
     expect(guessFieldMap(form)).toEqual({
+      address: "item-1",
+      company: "item-0",
       customerName: "item-2",
       email: "item-5",
       eventDate: "item-7",
@@ -98,8 +100,12 @@ describe("extractBookingDetails()", () => {
         venue: "gone",
       }),
     ).toEqual({
+      address: "",
+      company: "",
       customerName: "Tolu Adeyemi",
       email: "",
+      endDate: "",
+      endTime: "",
       eventDate: "",
       eventTime: "",
       package: "",

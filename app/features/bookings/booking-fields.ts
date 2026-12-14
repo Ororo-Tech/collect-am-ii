@@ -11,6 +11,10 @@ export const BOOKING_FIELDS = [
   "eventTime",
   "venue",
   "package",
+  "company",
+  "address",
+  "endDate",
+  "endTime",
 ] as const;
 export type BookingField = (typeof BOOKING_FIELDS)[number];
 
@@ -119,6 +123,21 @@ const GUESSES: Record<BookingField, { match: RegExp; avoid?: RegExp }> = {
     avoid: /company address|e-?mail/i,
     match: /\b(venue|location|event address|full address)\b/i,
   },
+  company: {
+    avoid: /address|logo|category|branding|employees|industry/i,
+    match: /\b(company|organisation|organization|business name)\b/i,
+  },
+  address: {
+    avoid: /venue|e-?mail|event/i,
+    match:
+      /\b(company address|home address|billing address|your address|address)\b/i,
+  },
+  endDate: {
+    match: /\b(end date|check-?out|return date|last day)\b/i,
+  },
+  endTime: {
+    match: /\b(end time|finish time|finishing time)\b/i,
+  },
 };
 
 /**
@@ -145,20 +164,31 @@ export function guessFieldMap(questions: BookingQuestion[]): BookingFieldMap {
 
 export type BookingDetails = Record<BookingField, string>;
 
-/** The details the field map points at, or "" where it points at nothing. */
+/**
+ * The details the field map points at, or "" where it points at nothing. A
+ * built-in form's date range answers the event date with its first day and,
+ * unless another question does, the end date with its last.
+ */
 export function extractBookingDetails(
   answers: BookingAnswer[],
   map: BookingFieldMap,
 ): BookingDetails {
-  const byItem = new Map(
-    answers.map((answer) => [answer.itemId, answer.answer]),
-  );
-  return Object.fromEntries(
+  const byItem = new Map(answers.map((answer) => [answer.itemId, answer]));
+  const details = Object.fromEntries(
     BOOKING_FIELDS.map((field) => {
       const itemId = map[field];
-      return [field, itemId ? (byItem.get(itemId) ?? "") : ""];
+      return [field, itemId ? (byItem.get(itemId)?.answer ?? "") : ""];
     }),
   ) as BookingDetails;
+  const range = map.eventDate ? byItem.get(map.eventDate)?.values : undefined;
+  if (
+    range?.length === 2 &&
+    range.every((day) => /^\d{4}-\d{2}-\d{2}$/.test(day))
+  ) {
+    details.eventDate = range[0] ?? "";
+    if (!details.endDate) details.endDate = range[1] ?? "";
+  }
+  return details;
 }
 
 /**

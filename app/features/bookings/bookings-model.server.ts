@@ -58,6 +58,7 @@ export async function retrieveBooking({
   return await prisma.bookingRequest.findFirst({
     include: {
       customer: true,
+      formVersion: { select: { content: true } },
       source: {
         select: {
           id: true,

@@ -4,7 +4,12 @@ import type { RouterContextProvider } from "react-router";
 import { data, href } from "react-router";
 
 import { BOOKING_FIELDS, parseQuestions } from "./booking-fields";
-import { createBookingForm } from "./booking-form.server";
+import type { BookingFormContent } from "./booking-form";
+import {
+  bookingFormFromConnectedForm,
+  createBookingForm,
+} from "./booking-form.server";
+import { COPY_FORM_PREFIX, isSampleKey } from "./booking-form-samples";
 import { readQuoteMapInput } from "./booking-quote.server";
 import {
   retrieveActiveMembers,
@@ -108,10 +113,20 @@ export async function buildBookingFormAction({
   if (!(await workflowBelongsTo(workflowId, organization.id))) {
     throw notFound();
   }
+  let content: BookingFormContent | undefined;
+  if (sample.startsWith(COPY_FORM_PREFIX)) {
+    const copied = await bookingFormFromConnectedForm({
+      organizationId: organization.id,
+      sourceId: sample.slice(COPY_FORM_PREFIX.length),
+    });
+    if (!copied) throw notFound();
+    content = copied;
+  }
   const source = await createBookingForm({
+    content,
     name,
     organizationId: organization.id,
-    sample,
+    sample: isSampleKey(sample) ? sample : "blank",
     userId: user.id,
     workflowId: workflowId || null,
   });

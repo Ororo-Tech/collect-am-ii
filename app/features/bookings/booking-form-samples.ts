@@ -5,7 +5,12 @@ import type {
   FormSection,
   QuestionType,
 } from "./booking-form";
-import { newFormItemId, newQuestion } from "./booking-form";
+import {
+  DEFAULT_FORM_SETTINGS,
+  newFormItemId,
+  newOption,
+  newQuestion,
+} from "./booking-form";
 
 /**
  * Starting points for a new booking form. They describe common kinds of
@@ -14,11 +19,20 @@ import { newFormItemId, newQuestion } from "./booking-form";
  */
 export const BOOKING_FORM_SAMPLE_KEYS = [
   "eventBooking",
+  "appointment",
+  "rental",
+  "registration",
   "quoteRequest",
   "order",
   "blank",
 ] as const;
 export type BookingFormSampleKey = (typeof BOOKING_FORM_SAMPLE_KEYS)[number];
+
+export const isSampleKey = (value: string): value is BookingFormSampleKey =>
+  (BOOKING_FORM_SAMPLE_KEYS as readonly string[]).includes(value);
+
+/** "copy:<sourceId>" starts a form from a connected form's questions. */
+export const COPY_FORM_PREFIX = "copy:";
 
 function question(
   type: QuestionType,
@@ -32,11 +46,7 @@ function question(
     ...rest,
     ...(options
       ? {
-          options: options.map((option) => ({
-            id: newFormItemId(),
-            label: option,
-            productId: null,
-          })),
+          options: options.map((option) => newOption(option)),
         }
       : {}),
   };
@@ -45,7 +55,13 @@ function question(
 const role = (value: BookingField) => ({ required: true, role: value });
 
 function section(title: string, questions: FormQuestion[]): FormSection {
-  return { description: "", id: newFormItemId(), questions, title };
+  return {
+    description: "",
+    id: newFormItemId(),
+    questions,
+    showIf: null,
+    title,
+  };
 }
 
 const yourDetails = () =>
@@ -62,7 +78,7 @@ const THANKS =
 export function bookingFormSample(
   key: BookingFormSampleKey,
 ): BookingFormContent {
-  const settings = { cautionMinor: null };
+  const settings = DEFAULT_FORM_SETTINGS;
   switch (key) {
     case "eventBooking":
       return {
@@ -87,6 +103,109 @@ export function bookingFormSample(
         settings,
         thanks: THANKS,
       };
+    case "appointment": {
+      const firstVisit = question("yesNo", "Is this your first visit?", {
+        required: true,
+      });
+      return {
+        intro: "Pick a service and a time that suits you.",
+        sections: [
+          yourDetails(),
+          section("Your appointment", [
+            question("choice", "Which service would you like?", {
+              ...role("package"),
+              options: ["Service one", "Service two", "Service three"],
+            }),
+            question("date", "Day", {
+              ...role("eventDate"),
+              maxDaysAhead: 60,
+              minDaysAhead: 1,
+            }),
+            question("time", "Preferred time", role("eventTime")),
+            firstVisit,
+            question("shortText", "How did you hear about us?", {
+              showIf: { optionIds: ["yes"], questionId: firstVisit.id },
+            }),
+            question("longText", "Anything we should know beforehand?"),
+          ]),
+        ],
+        settings,
+        thanks: "Thanks! We'll confirm your appointment shortly.",
+      };
+    }
+    case "rental": {
+      const handover = question("choice", "Delivery or pick-up?", {
+        options: ["Delivery", "Pick-up"],
+        required: true,
+      });
+      const delivery = handover.options[0]?.id ?? "";
+      return {
+        intro: "Tell us what you'd like to rent and for which days.",
+        sections: [
+          yourDetails(),
+          section("Your rental", [
+            question("choice", "What would you like to rent?", {
+              ...role("package"),
+              options: ["Item one", "Item two", "Item three"],
+            }),
+            question("dateRange", "Rental dates", {
+              ...role("eventDate"),
+              minDaysAhead: 1,
+              minLength: 1,
+            }),
+            question("number", "How many?", {
+              max: 50,
+              min: 1,
+              required: true,
+            }),
+            handover,
+            question("address", "Delivery address", {
+              required: true,
+              role: "venue",
+              showIf: { optionIds: [delivery], questionId: handover.id },
+            }),
+            question("file", "A photo of your ID", {
+              help: "We check it when you collect or receive the items.",
+            }),
+          ]),
+        ],
+        settings,
+        thanks: THANKS,
+      };
+    }
+    case "registration": {
+      const dietary = question("yesNo", "Any dietary needs?");
+      return {
+        intro: "Register for a place. We'll send your confirmation by email.",
+        sections: [
+          section("Your details", [
+            question("shortText", "Full name", role("customerName")),
+            question("email", "Email", role("email")),
+            question("phone", "Phone / WhatsApp", { role: "phone" }),
+            question("shortText", "Company or organisation", {
+              role: "company",
+            }),
+          ]),
+          section("Your registration", [
+            question("choice", "Which ticket?", {
+              ...role("package"),
+              options: ["Standard", "VIP", "Student"],
+            }),
+            question("number", "Number of places", {
+              max: 20,
+              min: 1,
+              required: true,
+            }),
+            dietary,
+            question("longText", "Tell us about your dietary needs", {
+              showIf: { optionIds: ["yes"], questionId: dietary.id },
+            }),
+          ]),
+        ],
+        settings,
+        thanks: "Thanks for registering! Look out for your confirmation.",
+      };
+    }
     case "quoteRequest":
       return {
         intro: "Tell us what you need and we'll send you a quote.",

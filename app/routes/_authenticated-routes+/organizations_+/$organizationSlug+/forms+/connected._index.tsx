@@ -23,7 +23,10 @@ import {
 } from "~/components/ui/field";
 import { Input, inputClassName } from "~/components/ui/input";
 import { Spinner } from "~/components/ui/spinner";
-import { BOOKING_FORM_SAMPLE_KEYS } from "~/features/bookings/booking-form-samples";
+import {
+  BOOKING_FORM_SAMPLE_KEYS,
+  COPY_FORM_PREFIX,
+} from "~/features/bookings/booking-form-samples";
 import {
   buildBookingFormAction,
   createBookingFormAction,
@@ -91,9 +94,12 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 
 function BuildFormCard({
   workflows,
+  connectedForms,
   lastResult,
 }: {
   workflows: { id: string; name: string }[];
+  /** Google Forms already connected, which a new form can copy. */
+  connectedForms: { id: string; name: string }[];
   lastResult?: SubmissionResult;
 }) {
   const { t } = useTranslation("bookings", { keyPrefix: "forms" });
@@ -137,11 +143,25 @@ function BuildFormCard({
                 className={cn(inputClassName, "read-only:opacity-100")}
                 defaultValue="eventBooking"
               >
-                {BOOKING_FORM_SAMPLE_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {t(`build.samples.${key}`)}
-                  </option>
-                ))}
+                <optgroup label={t("build.samplesGroup")}>
+                  {BOOKING_FORM_SAMPLE_KEYS.map((key) => (
+                    <option key={key} value={key}>
+                      {t(`build.samples.${key}`)}
+                    </option>
+                  ))}
+                </optgroup>
+                {connectedForms.length > 0 ? (
+                  <optgroup label={t("build.copyGroup")}>
+                    {connectedForms.map((source) => (
+                      <option
+                        key={source.id}
+                        value={`${COPY_FORM_PREFIX}${source.id}`}
+                      >
+                        {t("build.copyOf", { name: source.name })}
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : null}
               </select>
             </Field>
             <Field>
@@ -344,6 +364,9 @@ export default function BookingFormsRoute({
       )}
 
       <BuildFormCard
+        connectedForms={sources.filter(
+          (source) => source.kind === "googleForm",
+        )}
         lastResult={
           actionData &&
           "result" in actionData &&

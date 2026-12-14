@@ -4,22 +4,39 @@ import {
   MinusIcon,
   PlusIcon,
 } from "lucide-react";
-import type { CSSProperties, FormEvent, MouseEvent, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import type {
+  ChangeEvent,
+  CSSProperties,
+  FormEvent,
+  MouseEvent,
+  ReactNode,
+} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type {
   BookingFormContent,
+  FormOption,
   FormQuestion,
   FormSection,
 } from "../booking-form";
 import {
+  allQuestions,
   answerFieldName,
+  daysInRange,
   earliestDate,
+  FILE_TYPES,
+  latestDate,
+  MAX_FILE_BYTES,
+  MAX_FILES_PER_QUESTION,
   MAX_LONG_ANSWER,
   MAX_NUMBER_ANSWER,
   MAX_SHORT_ANSWER,
+  quoteMapOf,
+  readBookingFormSubmission,
+  shownItems,
 } from "../booking-form";
+import { quoteBooking } from "../booking-quote";
 import { Spinner } from "~/components/ui/spinner";
 import { getCurrencyExponent } from "~/features/products/products-format";
 import { cn } from "~/lib/utils";
@@ -135,18 +152,238 @@ function NumberField({
   );
 }
 
+type DayCheck = (day: string) => boolean;
+
+/** A date, checked against the days that are full or closed as it's picked. */
+function DateField({
+  question,
+  name,
+  id,
+  today,
+  unavailable,
+  describedBy,
+}: {
+  question: FormQuestion;
+  name: string;
+  id: string;
+  today: string;
+  unavailable: DayCheck;
+  describedBy?: string;
+}) {
+  const { t } = useTranslation("bookings", { keyPrefix: "publicForm" });
+  return (
+    <input
+      aria-describedby={describedBy}
+      className={fieldClass}
+      id={id}
+      max={latestDate(question, today) ?? undefined}
+      min={earliestDate(question, today)}
+      name={name}
+      onInput={(event) => {
+        const input = event.currentTarget;
+        input.setCustomValidity(
+          input.value && unavailable(input.value)
+            ? t("problems.unavailable")
+            : "",
+        );
+      }}
+      required={question.required}
+      type="date"
+    />
+  );
+}
+
+/** Start and end dates, sent in that order under the question's name. */
+function DateRangeField({
+  question,
+  name,
+  id,
+  today,
+  unavailable,
+  describedBy,
+}: {
+  question: FormQuestion;
+  name: string;
+  id: string;
+  today: string;
+  unavailable: DayCheck;
+  describedBy?: string;
+}) {
+  const { t } = useTranslation("bookings", { keyPrefix: "publicForm" });
+  const startRef = useRef<HTMLInputElement>(null);
+  const endRef = useRef<HTMLInputElement>(null);
+  const [start, setStart] = useState("");
+  const min = earliestDate(question, today);
+  const max = latestDate(question, today) ?? undefined;
+
+  const check = () => {
+    const from = startRef.current;
+    const to = endRef.current;
+    if (!from || !to) return;
+    setStart(from.value);
+    from.setCustomValidity(
+      from.value && unavailable(from.value) ? t("problems.unavailable") : "",
+    );
+    let problem = "";
+    if (from.value && to.value) {
+      if (to.value < from.value) {
+        problem = t("problems.endBeforeStart");
+      } else {
+        const days = daysInRange(from.value, to.value);
+        const length =
+          question.perDay === "nights" ? days.length - 1 : days.length;
+        if (
+          (question.minLength !== null && length < question.minLength) ||
+          (question.maxLength !== null && length > question.maxLength)
+        ) {
+          problem = t("problems.stayLength");
+        } else if (days.some(unavailable)) {
+          problem = t("problems.unavailable");
+        }
+      }
+    }
+    to.setCustomValidity(problem);
+  };
+
+  return (
+    <div className="grid grid-cols-2 gap-2" onInput={check}>
+      <label className="flex flex-col gap-1 text-[13px] text-neutral-500">
+        {t("rangeFrom")}
+        <input
+          aria-describedby={describedBy}
+          className={fieldClass}
+          id={id}
+          max={max}
+          min={min}
+          name={name}
+          ref={startRef}
+          required={question.required}
+          type="date"
+        />
+      </label>
+      <label className="flex flex-col gap-1 text-[13px] text-neutral-500">
+        {t("rangeTo")}
+        <input
+          aria-describedby={describedBy}
+          className={fieldClass}
+          max={max}
+          min={start || min}
+          name={name}
+          ref={endRef}
+          required={question.required}
+          type="date"
+        />
+      </label>
+    </div>
+  );
+}
+
+const FILE_ACCEPT = FILE_TYPES.join(",");
+
+/** Photos or PDFs, checked for count, size and type before sending. */
+function FileField({
+  question,
+  name,
+  id,
+  describedBy,
+}: {
+  question: FormQuestion;
+  name: string;
+  id: string;
+  describedBy?: string;
+}) {
+  const { t } = useTranslation("bookings", { keyPrefix: "publicForm" });
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const files = Array.from(input.files ?? []);
+    const types: readonly string[] = FILE_TYPES;
+    input.setCustomValidity(
+      files.length > MAX_FILES_PER_QUESTION
+        ? t("problems.tooManyFiles")
+        : files.some((file) => file.size > MAX_FILE_BYTES)
+          ? t("problems.fileTooLarge")
+          : files.some((file) => !types.includes(file.type))
+            ? t("problems.fileType")
+            : "",
+    );
+  };
+  return (
+    <input
+      accept={FILE_ACCEPT}
+      aria-describedby={describedBy}
+      className={cn(
+        fieldClass,
+        "file:mr-3 file:rounded-md file:border-0 file:bg-[var(--form-brand-soft)] file:px-3 file:py-1.5 file:font-medium file:text-[14px] file:text-[var(--form-ink)]",
+      )}
+      id={id}
+      multiple={MAX_FILES_PER_QUESTION > 1}
+      name={name}
+      onChange={onChange}
+      required={question.required}
+      type="file"
+    />
+  );
+}
+
+function RangeNotes({
+  question,
+  prices,
+}: {
+  question: FormQuestion;
+  prices: BookingFormPrices;
+}) {
+  const { t, i18n } = useTranslation("bookings", { keyPrefix: "publicForm" });
+  const nights = question.perDay === "nights";
+  const stay = (count: number) =>
+    t(nights ? "stayNights" : "stayDays", { count });
+  const price = question.productId ? prices[question.productId] : undefined;
+  const notes = [
+    price
+      ? t(nights ? "perNightPrice" : "perDayPrice", {
+          price: formatFormPrice(price, i18n.language),
+        })
+      : null,
+    question.minLength !== null
+      ? t("stayMin", { stay: stay(question.minLength) })
+      : null,
+    question.maxLength !== null
+      ? t("stayMax", { stay: stay(question.maxLength) })
+      : null,
+  ].filter(Boolean);
+  if (notes.length === 0) return null;
+  return <p className="text-[13px] text-neutral-500">{notes.join(" ")}</p>;
+}
+
+function AdjustNote({ option }: { option: FormOption }) {
+  const { t } = useTranslation("bookings", { keyPrefix: "publicForm" });
+  if (!option.adjust) return null;
+  return (
+    <span className="whitespace-nowrap text-[13px] text-neutral-500 tabular-nums">
+      {t(
+        option.adjust.direction === "discount"
+          ? "optionDiscount"
+          : "optionSurcharge",
+        { percent: option.adjust.percent },
+      )}
+    </span>
+  );
+}
+
 function QuestionField({
   question,
   prices,
   today,
   problem,
+  unavailable,
 }: {
   question: FormQuestion;
   prices: BookingFormPrices;
   today: string;
   problem?: string;
+  unavailable: DayCheck;
 }) {
   const { t, i18n } = useTranslation("bookings", { keyPrefix: "publicForm" });
+  const showPrices = Object.keys(prices).length > 0;
   const id = `field-${question.id}`;
   const name = answerFieldName(question.id);
   const describedBy = [
@@ -220,14 +457,33 @@ function QuestionField({
         );
       case "date":
         return (
-          <input
-            aria-describedby={describedBy || undefined}
-            className={fieldClass}
+          <DateField
+            describedBy={describedBy || undefined}
             id={id}
-            min={earliestDate(question, today)}
             name={name}
-            required={question.required}
-            type="date"
+            question={question}
+            today={today}
+            unavailable={unavailable}
+          />
+        );
+      case "dateRange":
+        return (
+          <DateRangeField
+            describedBy={describedBy || undefined}
+            id={id}
+            name={name}
+            question={question}
+            today={today}
+            unavailable={unavailable}
+          />
+        );
+      case "file":
+        return (
+          <FileField
+            describedBy={describedBy || undefined}
+            id={id}
+            name={name}
+            question={question}
           />
         );
       case "time":
@@ -263,6 +519,7 @@ function QuestionField({
                   {option.label.trim() || t("untitled")}
                 </span>
                 <Price prices={prices} productId={option.productId} />
+                {showPrices ? <AdjustNote option={option} /> : null}
               </label>
             ))}
           </div>
@@ -308,6 +565,34 @@ function QuestionField({
       {question.type === "number" && unitPrice ? (
         <p className="text-[13px] text-neutral-500">
           {t("each", { price: formatFormPrice(unitPrice, i18n.language) })}
+        </p>
+      ) : null}
+      {question.type === "date" && question.weekdays.length > 0 && unitPrice ? (
+        <p className="text-[13px] text-neutral-500">
+          {t("weekdayPrice", {
+            days: new Intl.ListFormat(i18n.language, {
+              type: "conjunction",
+            }).format(
+              question.weekdays.map((day) =>
+                new Intl.DateTimeFormat(i18n.language, {
+                  timeZone: "UTC",
+                  weekday: "long",
+                }).format(new Date(Date.UTC(1970, 0, 4 + day))),
+              ),
+            ),
+            price: formatFormPrice(unitPrice, i18n.language),
+          })}
+        </p>
+      ) : null}
+      {question.type === "dateRange" ? (
+        <RangeNotes prices={showPrices ? prices : {}} question={question} />
+      ) : null}
+      {question.type === "file" ? (
+        <p className="text-[13px] text-neutral-500">
+          {t("fileHelp", {
+            count: MAX_FILES_PER_QUESTION,
+            size: MAX_FILE_BYTES / 1024 / 1024,
+          })}
         </p>
       ) : null}
       {question.type === "time" && question.afterTime && unitPrice ? (
@@ -358,7 +643,11 @@ function QuestionField({
           id={`${id}-problem`}
           role="alert"
         >
-          {t(`problems.${problem}` as "problems.invalid")}
+          {t(
+            (question.type === "dateRange" && problem === "outOfRange"
+              ? "problems.stayLength"
+              : `problems.${problem}`) as "problems.invalid",
+          )}
         </p>
       ) : null}
     </div>
@@ -379,6 +668,66 @@ function sectionIsValid(element: HTMLElement | null) {
   return true;
 }
 
+/** Reads the answers in a form, by question id, the way the server will. */
+function readAnswers(form: HTMLFormElement | null) {
+  const values: Record<string, string[]> = {};
+  if (!form) return values;
+  for (const [key, value] of new FormData(form)) {
+    if (!key.startsWith("q.")) continue;
+    const questionId = key.slice(2);
+    const text =
+      typeof value === "string"
+        ? value
+        : value.name
+          ? `file:${value.name}`
+          : "";
+    values[questionId] = [...(values[questionId] ?? []), text];
+  }
+  return values;
+}
+
+/**
+ * What the answers so far add up to, at the prices shown: the priced lines,
+ * then any discount or surcharge. Null until something is priced.
+ */
+function estimateTotal(
+  content: BookingFormContent,
+  values: Record<string, string[]>,
+  prices: BookingFormPrices,
+  today: string,
+) {
+  const { answers } = readBookingFormSubmission(
+    content,
+    (questionId) => values[questionId] ?? [],
+    today,
+  );
+  const timeQuestion = allQuestions(content).find(
+    (question) => question.role === "eventTime",
+  );
+  const quote = quoteBooking({
+    answers,
+    eventTime:
+      answers.find((answer) => answer.itemId === timeQuestion?.id)?.answer ??
+      "",
+    map: { ...quoteMapOf(content), cautionMinor: null },
+  });
+  let subtotal = 0;
+  let currency: string | null = null;
+  for (const line of quote.lines) {
+    const price = prices[line.productId];
+    if (!price) continue;
+    subtotal += price.amountMinor * line.quantity;
+    currency = price.currency;
+  }
+  if (!currency) return null;
+  let total = subtotal;
+  for (const adjustment of quote.adjustments) {
+    const amount = Math.round((subtotal * adjustment.percent) / 100);
+    total += adjustment.direction === "discount" ? -amount : amount;
+  }
+  return { amountMinor: Math.max(0, total), currency };
+}
+
 /**
  * A booking form as customers see it, one section at a time, in the
  * business's colours. The public page wraps it in a real form; the builder
@@ -397,6 +746,7 @@ export function BookingFormView({
   storageKey,
   onSubmit,
   hiddenFields,
+  unavailableDays,
 }: {
   title: string;
   content: BookingFormContent;
@@ -412,6 +762,8 @@ export function BookingFormView({
   storageKey?: string;
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
   hiddenFields?: ReactNode;
+  /** Days that are full or closed, which date questions refuse. */
+  unavailableDays?: readonly string[];
 }) {
   const { t, i18n } = useTranslation("bookings", { keyPrefix: "publicForm" });
   const sections: FormSection[] = content.sections.filter(
@@ -419,9 +771,33 @@ export function BookingFormView({
       section.questions.length > 0 || section.title || section.description,
   );
   const [step, setStep] = useState(0);
+  const [values, setValues] = useState<Record<string, string[]>>({});
   const formRef = useRef<HTMLFormElement>(null);
-  const last = Math.max(0, sections.length - 1);
-  const current = Math.min(step, last);
+  const refresh = useCallback(
+    () => setValues(readAnswers(formRef.current)),
+    [],
+  );
+
+  const shown = shownItems(content, (questionId) => values[questionId] ?? []);
+  const visible = sections.flatMap((section, index) =>
+    shown.sections.has(section.id) ? [index] : [],
+  );
+  const current = visible.includes(step)
+    ? step
+    : (visible.find((index) => index > step) ?? visible.at(-1) ?? 0);
+  const position = Math.max(0, visible.indexOf(current));
+  const last = visible.at(-1) ?? 0;
+
+  const unavailableSet = useMemo(
+    () => new Set(unavailableDays ?? []),
+    [unavailableDays],
+  );
+  const unavailable = useCallback(
+    (day: string) => unavailableSet.has(day),
+    [unavailableSet],
+  );
+  const display = content.settings.priceDisplay;
+  const shownPrices = display === "none" ? {} : prices;
 
   // In the builder, follow the question being edited.
   useEffect(() => {
@@ -452,24 +828,38 @@ export function BookingFormView({
       saved = null;
     }
     if (!saved) return;
+    // Fields that share a name (a date range's two ends) take turns.
+    const used: Record<string, number> = {};
     for (const element of Array.from(formRef.current.elements)) {
       const field = element as HTMLInputElement;
-      const values = field.name ? saved[field.name] : undefined;
-      if (!values) continue;
+      const stored = field.name ? saved[field.name] : undefined;
+      if (!stored || field.type === "file" || field.type === "hidden") {
+        continue;
+      }
       if (field.type === "radio" || field.type === "checkbox") {
-        field.checked = values.includes(field.value);
-      } else if (field.type !== "hidden") {
-        field.value = values[0] ?? "";
+        field.checked = stored.includes(field.value);
+      } else {
+        const at = used[field.name] ?? 0;
+        field.value = stored[at] ?? "";
+        used[field.name] = at + 1;
       }
     }
-  }, [storageKey]);
+    refresh();
+  }, [storageKey, refresh]);
 
   const remember = () => {
     if (!storageKey || !formRef.current) return;
     const values: Record<string, string[]> = {};
-    for (const [key, value] of new FormData(formRef.current)) {
-      if (!key.startsWith("q.") || typeof value !== "string") continue;
-      values[key] = [...(values[key] ?? []), value];
+    for (const element of Array.from(formRef.current.elements)) {
+      const field = element as HTMLInputElement;
+      if (!field.name.startsWith("q.") || field.type === "file") continue;
+      if (
+        (field.type === "radio" || field.type === "checkbox") &&
+        !field.checked
+      ) {
+        continue;
+      }
+      values[field.name] = [...(values[field.name] ?? []), field.value];
     }
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(values));
@@ -487,12 +877,16 @@ export function BookingFormView({
     // The Send button takes this one's place: don't let this tap submit.
     event.preventDefault();
     if (preview || sectionIsValid(sectionElement(current))) {
-      setStep(Math.min(last, current + 1));
+      setStep(visible[position + 1] ?? last);
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
-  const hasPrices = Object.keys(prices).length > 0;
+  const hasPrices = Object.keys(shownPrices).length > 0;
+  const estimate =
+    display === "estimate"
+      ? estimateTotal(content, values, prices, today)
+      : null;
   const caution = content.settings.cautionMinor;
   const style = {
     "--form-brand": brand.mainColor,
@@ -527,16 +921,23 @@ export function BookingFormView({
       </header>
       <form
         className="flex flex-col gap-6 px-5 pt-5 pb-6"
+        encType="multipart/form-data"
         method="post"
         noValidate
-        onChange={remember}
-        onInput={remember}
+        onChange={() => {
+          remember();
+          refresh();
+        }}
+        onInput={() => {
+          remember();
+          refresh();
+        }}
         onSubmit={(event) => {
           if (preview) {
             event.preventDefault();
             return;
           }
-          for (let index = 0; index <= last; index += 1) {
+          for (const index of visible) {
             const fields =
               sectionElement(index)?.querySelectorAll<HTMLInputElement>(
                 "input, textarea, select",
@@ -562,7 +963,7 @@ export function BookingFormView({
             </p>
           ) : null}
         </div>
-        {sections.length > 1 ? (
+        {visible.length > 1 ? (
           <div className="flex flex-col gap-1.5">
             <div
               aria-hidden="true"
@@ -570,11 +971,13 @@ export function BookingFormView({
             >
               <div
                 className="h-full rounded-full bg-[var(--form-brand)] transition-[width]"
-                style={{ width: `${((current + 1) / sections.length) * 100}%` }}
+                style={{
+                  width: `${((position + 1) / visible.length) * 100}%`,
+                }}
               />
             </div>
             <p className="text-[12px] text-neutral-500">
-              {t("step", { count: sections.length, current: current + 1 })}
+              {t("step", { count: visible.length, current: position + 1 })}
             </p>
           </div>
         ) : null}
@@ -587,29 +990,64 @@ export function BookingFormView({
             hidden={index !== current}
             key={section.id}
           >
-            {section.title || section.description ? (
-              <div className="flex flex-col gap-1">
-                {section.title ? (
-                  <h2 className="font-semibold text-[16px]">{section.title}</h2>
-                ) : null}
-                {section.description ? (
-                  <p className="whitespace-pre-line text-[14px] text-neutral-600">
-                    {section.description}
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
-            {section.questions.map((question) => (
-              <QuestionField
-                key={question.id}
-                prices={prices}
-                problem={problems[question.id]}
-                question={question}
-                today={today}
-              />
-            ))}
+            <fieldset
+              className="contents"
+              disabled={!shown.sections.has(section.id)}
+            >
+              {section.title || section.description ? (
+                <div className="flex flex-col gap-1">
+                  {section.title ? (
+                    <h2 className="font-semibold text-[16px]">
+                      {section.title}
+                    </h2>
+                  ) : null}
+                  {section.description ? (
+                    <p className="whitespace-pre-line text-[14px] text-neutral-600">
+                      {section.description}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+              {section.questions.map((question) => {
+                const on = shown.questions.has(question.id);
+                // Hidden questions are disabled: not checked and not sent.
+                return (
+                  <fieldset
+                    className={on ? "contents" : "hidden"}
+                    disabled={!on}
+                    key={question.id}
+                  >
+                    <QuestionField
+                      prices={shownPrices}
+                      problem={problems[question.id]}
+                      question={question}
+                      today={today}
+                      unavailable={unavailable}
+                    />
+                  </fieldset>
+                );
+              })}
+            </fieldset>
           </section>
         ))}
+        {estimate ? (
+          <div
+            aria-live="polite"
+            className="flex items-baseline justify-between gap-3 rounded-lg border border-[var(--form-line)] px-3 py-2.5"
+          >
+            <span className="flex flex-col">
+              <span className="font-medium text-[14px]">
+                {t("estimateTitle")}
+              </span>
+              <span className="text-[12px] text-neutral-500">
+                {t("estimateNote")}
+              </span>
+            </span>
+            <span className="font-semibold text-[17px] tabular-nums">
+              {formatFormPrice(estimate, i18n.language)}
+            </span>
+          </div>
+        ) : null}
         {current === last && (hasPrices || caution) ? (
           <div className="flex flex-col gap-1 rounded-lg bg-neutral-50 px-3 py-2.5 text-[13px] text-neutral-600">
             {caution ? (
@@ -629,10 +1067,10 @@ export function BookingFormView({
           </div>
         ) : null}
         <div className="flex items-center gap-3">
-          {current > 0 ? (
+          {position > 0 ? (
             <button
               className="inline-flex items-center gap-1.5 rounded-lg px-3 py-3 font-medium text-[15px] text-neutral-600 hover:bg-neutral-100"
-              onClick={() => setStep(current - 1)}
+              onClick={() => setStep(visible[position - 1] ?? 0)}
               type="button"
             >
               <ArrowLeftIcon aria-hidden="true" className="size-4" />

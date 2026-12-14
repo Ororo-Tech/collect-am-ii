@@ -1,6 +1,12 @@
+import type { ShouldRevalidateFunctionArgs } from "react-router";
 import { data, href } from "react-router";
 
 import type { Route } from "./+types/build.$sourceId";
+import {
+  retrieveAvailabilities,
+  saveAvailability,
+  setFormAvailability,
+} from "~/features/bookings/booking-availability.server";
 import { todayInLagos } from "~/features/bookings/booking-form";
 import {
   bookingFormBrand,
@@ -15,6 +21,10 @@ import {
   bookingFormQrCode,
   whatsAppShareUrl,
 } from "~/features/bookings/booking-form-share.server";
+import {
+  SAVE_AVAILABILITY_INTENT,
+  USE_AVAILABILITY_INTENT,
+} from "~/features/bookings/components/booking-form-availability";
 import {
   BookingFormBuilder,
   CHANGE_FORM_SLUG_INTENT,
@@ -47,13 +57,22 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
     throw notFound();
   }
   const publicUrl = `${appOrigin(request)}/book/${found.form.slug}`;
-  const [products, { brand }, qrCode] = await Promise.all([
+  const [products, { brand }, qrCode, availabilities] = await Promise.all([
     retrieveFormProducts(organization.id),
     bookingFormBrand(organization.id),
     found.published ? bookingFormQrCode(publicUrl) : null,
+    retrieveAvailabilities(organization.id),
   ]);
   return data(
     {
+      availabilities: availabilities.map((availability) => ({
+        blockedDates: availability.blockedDates,
+        formCount: availability._count.forms,
+        id: availability.id,
+        name: availability.name,
+        perDay: availability.perDay,
+      })),
+      availabilityId: found.form.availabilityId,
       brand,
       breadcrumb: {
         title: found.source.name,
@@ -185,12 +204,61 @@ export async function action({ request, params, context }: Route.ActionArgs) {
         },
       );
     }
+    case SAVE_AVAILABILITY_INTENT: {
+      const perDay = String(formData.get("perDay") ?? "").trim();
+      const perDayNumber = perDay === "" ? null : Number(perDay);
+      if (perDayNumber !== null && !Number.isFinite(perDayNumber)) {
+        return badRequest(
+          { error: "invalid", intent, ok: false as const },
+          { headers },
+        );
+      }
+      const availabilityId = await saveAvailability({
+        availabilityId: String(formData.get("availabilityId") ?? "") || null,
+        blockedDates: formData.getAll("blockedDates").map(String),
+        name: String(formData.get("name") ?? ""),
+        organizationId: organization.id,
+        perDay: perDayNumber,
+      });
+      if (!availabilityId) throw notFound();
+      const used = await setFormAvailability({ ...owner, availabilityId });
+      if (!used) throw notFound();
+      return data(
+        { intent, ok: true as const },
+        {
+          headers: combineHeaders(
+            headers,
+            await createToastHeaders({
+              title: i18n.t("bookings:builder.toasts.availabilitySaved"),
+              type: "success",
+            }),
+          ),
+        },
+      );
+    }
+    case USE_AVAILABILITY_INTENT: {
+      const used = await setFormAvailability({
+        ...owner,
+        availabilityId: String(formData.get("availabilityId") ?? "") || null,
+      });
+      if (!used) throw notFound();
+      return data({ intent, ok: true as const }, { headers });
+    }
     default:
       return badRequest(
         { error: "unknownIntent", intent, ok: false as const },
         { headers },
       );
   }
+}
+
+/** Autosaves don't change anything the page shows: skip reloading for them. */
+export function shouldRevalidate({
+  formData,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) {
+  if (formData?.get("intent") === SAVE_FORM_DRAFT_INTENT) return false;
+  return defaultShouldRevalidate;
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
@@ -204,6 +272,8 @@ export default function BookingFormBuilderRoute({
   return (
     <div className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
       <BookingFormBuilder
+        availabilities={loaderData.availabilities}
+        availabilityId={loaderData.availabilityId}
         brand={loaderData.brand}
         hasUnpublishedChanges={loaderData.hasUnpublishedChanges}
         initialContent={loaderData.draft}

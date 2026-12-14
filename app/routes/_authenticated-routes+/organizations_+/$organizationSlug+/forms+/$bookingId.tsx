@@ -16,12 +16,17 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import { askAssistant } from "~/features/assistant/components/ask-assistant";
+import { bookingDayIsTaken } from "~/features/bookings/booking-availability.server";
 import {
   BOOKING_FIELDS,
   formatBookingDate,
   formatBookingWhen,
   parseAnswers,
 } from "~/features/bookings/booking-fields";
+import {
+  allQuestions,
+  parseBookingFormContent,
+} from "~/features/bookings/booking-form";
 import { quoteBookingRequest } from "~/features/bookings/booking-quote.server";
 import { setBookingStatusAction } from "~/features/bookings/bookings-action.server";
 import { SET_BOOKING_STATUS_INTENT } from "~/features/bookings/bookings-constants";
@@ -33,6 +38,7 @@ import { organizationMembershipContext } from "~/features/organizations/organiza
 import { minorUnitsToMajorString } from "~/features/products/products-format";
 import { getPageTitle } from "~/utils/get-page-title.server";
 import { notFound } from "~/utils/http-responses.server";
+import { getPrivateFileUrl } from "~/utils/storage.server";
 
 export async function loader({ params, context }: Route.LoaderArgs) {
   const { organization, headers } = context.get(organizationMembershipContext);
@@ -44,10 +50,24 @@ export async function loader({ params, context }: Route.LoaderArgs) {
   if (!booking) {
     throw notFound();
   }
-  const quote = await quoteBookingRequest({
-    bookingId: booking.id,
-    organizationId: organization.id,
-  });
+  const [quote, dayTaken] = await Promise.all([
+    quoteBookingRequest({
+      bookingId: booking.id,
+      organizationId: organization.id,
+    }),
+    bookingDayIsTaken({
+      bookingId: booking.id,
+      organizationId: organization.id,
+    }),
+  ]);
+  // Files a built-in form's customer sent: short-lived download links.
+  const fileQuestions = new Set(
+    booking.formVersion
+      ? allQuestions(parseBookingFormContent(booking.formVersion.content))
+          .filter((question) => question.type === "file")
+          .map((question) => question.id)
+      : [],
+  );
   const title =
     booking.customerName ||
     booking.phone ||
@@ -57,11 +77,25 @@ export async function loader({ params, context }: Route.LoaderArgs) {
   return data(
     {
       booking: {
-        answers: parseAnswers(booking.answers),
+        answers: parseAnswers(booking.answers).map((answer) => ({
+          ...answer,
+          files:
+            fileQuestions.has(answer.itemId) && answer.values
+              ? answer.values.map((fileId, index) => ({
+                  name: answer.answer.split(", ")[index] ?? fileId,
+                  url: getPrivateFileUrl(fileId),
+                }))
+              : null,
+        })),
+        dayTaken: dayTaken === true,
         customer: booking.customer
           ? { id: booking.customer.id, name: booking.customer.name }
           : null,
         details: {
+          address: booking.address,
+          company: booking.company,
+          endDate: booking.endDate,
+          endTime: booking.endTime,
           customerName: booking.customerName,
           email: booking.email ?? "",
           eventDate: booking.eventDate,
@@ -73,6 +107,7 @@ export async function loader({ params, context }: Route.LoaderArgs) {
         formName: booking.source.name,
         quote: quote
           ? {
+              adjustments: quote.adjustments,
               cautionMinor: quote.cautionMinor,
               configured: quote.configured,
               currency: quote.currency,
@@ -193,6 +228,22 @@ function PricedLines({
               </span>
               <span className="shrink-0 tabular-nums">
                 {money(Math.round(line.quantity * line.unitPriceMinor))}
+              </span>
+            </li>
+          ))}
+          {quote.adjustments.map((adjustment) => (
+            <li className="flex justify-between gap-3" key={adjustment.reason}>
+              <span className="min-w-0">
+                {t(
+                  adjustment.direction === "discount"
+                    ? "discount"
+                    : "surcharge",
+                  { percent: adjustment.percent },
+                )}
+              </span>
+              <span className="shrink-0 tabular-nums">
+                {adjustment.direction === "discount" ? "−" : ""}
+                {money(adjustment.amountMinor)}
               </span>
             </li>
           ))}
@@ -322,7 +373,9 @@ export default function BookingRoute({
     timeStyle: "short",
   }).format(new Date(booking.submittedAt));
   const shown = (field: (typeof BOOKING_FIELDS)[number], value: string) =>
-    field === "eventDate" ? formatBookingDate(value, i18n.language) : value;
+    field === "eventDate" || field === "endDate"
+      ? formatBookingDate(value, i18n.language)
+      : value;
 
   return (
     <div className="mx-auto flex w-full max-w-[900px] flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
@@ -347,6 +400,15 @@ export default function BookingRoute({
           )}
         </div>
       </header>
+
+      {booking.dayTaken ? (
+        <p
+          className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-900 text-sm dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+          role="alert"
+        >
+          {t("dayTaken")}
+        </p>
+      ) : null}
 
       <NextStepCard booking={booking} organizationSlug={organizationSlug} />
 
@@ -427,7 +489,23 @@ export default function BookingRoute({
                   {answer.question}
                 </dt>
                 <dd className="whitespace-pre-wrap break-words text-sm">
-                  {answer.answer || "—"}
+                  {answer.files ? (
+                    <span className="flex flex-col gap-1">
+                      {answer.files.map((file) => (
+                        <a
+                          className="font-medium underline underline-offset-2"
+                          href={file.url}
+                          key={file.url}
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          {file.name}
+                        </a>
+                      ))}
+                    </span>
+                  ) : (
+                    answer.answer || "—"
+                  )}
                 </dd>
               </div>
             ))}
