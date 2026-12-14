@@ -41,6 +41,29 @@ export default {
     received: "Eingegangen am {{date}} über {{form}}",
     dayTaken:
       "Der gewünschte Tag ist bereits ausgebucht oder geschlossen. Prüfe das, bevor du ein Angebot sendest.",
+    outcomeProblem: {
+      noWorkflow:
+        "Dieses Formular startet Deals selbst, hat aber keinen Workflow. Diese Antwort wartet deshalb auf dich.",
+      noCustomer:
+        "Dieses Formular startet Deals selbst, aber diese Antwort hat noch keinen Kunden. Sie wartet deshalb auf dich.",
+      notPriced:
+        "Dieses Formular startet Deals selbst, aber in dieser Antwort hatte nichts einen Preis. Sie wartet deshalb auf dich.",
+      notFullyPriced:
+        "Dieses Formular sendet das erste Dokument selbst, aber eine Antwort hier hat keinen Preis. Sie wartet deshalb auf deine Prüfung.",
+      failed:
+        "Dieses Formular startet Deals selbst, aber das hat bei dieser Antwort nicht geklappt. Sie wartet deshalb auf dich.",
+    },
+    deals: {
+      title: "Aus dieser Antwort wurde ein Deal",
+      description:
+        "Verfolge ihn im Deal: Dokumente, Zahlungen und Nachrichten.",
+      status: {
+        open: "Offen",
+        won: "Gewonnen",
+        lost: "Verloren",
+        cancelled: "Storniert",
+      },
+    },
     details: "Details",
     fields: {
       company: "Firma",
@@ -139,6 +162,10 @@ export default {
         "Eine Bedingung verweist auf eine spätere oder entfernte Frage oder auf eine Antwort, die es nicht mehr gibt.",
       conditionalName:
         "Die Frage nach dem Namen kann nicht ausgeblendet werden.",
+      outcomeNeedsWorkflow:
+        "Um Deals selbst zu starten, braucht das Formular einen Workflow. Wähle ihn in den Einstellungen.",
+      outcomeNeedsPrices:
+        "Um Deals selbst zu starten, verknüpfe mindestens eine Antwort mit einem Produkt.",
     },
     address: "Adresse des Formulars",
     addressHint:
@@ -202,6 +229,7 @@ export default {
     moveOptionUp: "Option nach oben",
     moveOptionDown: "Option nach unten",
     addOption: "Option hinzufügen",
+    addFromProducts: "Aus Produkten hinzufügen",
     optionsHint:
       "Verknüpfe eine Option mit einem Produkt, dann fügt die Auswahl das Produkt zu seinem Preis hinzu.",
     noPrice: "Kein Preis",
@@ -254,6 +282,24 @@ export default {
       estimate: "Preise und laufende Summe",
     },
     closesOn: "Letzter Buchungstag",
+    outcome: "Wenn ein Kunde das Formular sendet",
+    outcomes: {
+      request: "Auf mich warten",
+      draft: "Das erste Dokument für mich entwerfen",
+      startDeal: "Den Deal starten und senden",
+    },
+    outcomeHints: {
+      request:
+        "Antworten warten unter Formulare, bis du entwirfst und sendest.",
+      draft:
+        "Der Deal startet mit dem ersten Dokument als Entwurf aus deinen Preisen. Du prüfst es und tippst auf Senden.",
+      startDeal:
+        "Das erste Dokument geht sofort an den Kunden, und die Dankeseite führt ihn dorthin, wo er bezahlen kann, wenn dein Workflow es erlaubt. Nur für feste Preise: Eine Antwort, die das Formular nicht ganz bepreisen kann, wartet auf dich.",
+    },
+    stats: {
+      summary:
+        "Letzte {{days}} Tage: {{views}} Aufrufe · {{starts}} begonnen · {{submissions}} gesendet",
+    },
     closesOnHint:
       "Das Formular schließt nach diesem Tag. Leer lassen, um es offen zu halten.",
     availability: {
@@ -324,6 +370,9 @@ export default {
       "Die Preise gelten für deine Auswahl hier. Alles Weitere kommt in dein Angebot.",
     thanksTitle: "Vielen Dank",
     thanksDefault: "Wir haben deine Anfrage erhalten und melden uns in Kürze.",
+    openDeal: "Zu deiner Buchung",
+    openDealHint:
+      "Dort liegt dein Angebot oder deine Rechnung. Den Link haben wir dir auch gemailt, falls du deine E-Mail angegeben hast.",
     pausedTitle: "Buchungen sind pausiert",
     pausedBody:
       "{{business}} nimmt über dieses Formular gerade keine Buchungen an.",
@@ -511,18 +560,29 @@ export default {
     copied: "Kopiert",
     copyFailed: "Markiere das Skript und kopiere es.",
     script: "Skript",
-    archive: "Formular trennen",
-    archiveNative: "Formular archivieren",
-    archiveHintNative:
-      "Nimmt das Formular offline; sein Link funktioniert nicht mehr. Bereits erhaltene Antworten bleiben.",
-    archiveHint:
-      "Nimmt keine Antworten dieses Formulars mehr an. Bereits eingegangene Antworten bleiben.",
+    delete: {
+      hint: "Wenn du ein Formular löschst, funktioniert sein Link nicht mehr. Bereits erhaltene Antworten bleiben unter Antworten.",
+      button: "Formular löschen",
+      buttonFor: "{{name}} löschen",
+      title: "„{{name}}“ löschen?",
+      bodyEmpty:
+        "Noch niemand hat dieses Formular beantwortet. Es wird endgültig gelöscht und seine Adresse wird frei. Das kann nicht rückgängig gemacht werden.",
+      bodyKept_one:
+        "Sein Link funktioniert nicht mehr. Die erhaltene Antwort und ein daraus entstandener Deal bleiben unter Antworten.",
+      bodyKept_other:
+        "Sein Link funktioniert nicht mehr. Die {{count}} erhaltenen Antworten und daraus entstandene Deals bleiben unter Antworten.",
+      cancel: "Abbrechen",
+      confirm: "Formular löschen",
+      deleting: "Wird gelöscht…",
+    },
     lastReceived: "Letzte Antwort {{date}}",
     bookingsCount_one: "{{count}} Antwort",
     bookingsCount_other: "{{count}} Antworten",
   },
   toasts: {
-    formArchived: "Formular getrennt.",
+    formDeleted: "Formular gelöscht.",
+    formDeletedKeptResponses:
+      "Formular gelöscht. Seine Antworten sind weiter unter Antworten.",
     formBuilt: "{{name}} erstellt. Passe es an und veröffentliche es.",
     formCreated:
       "{{name}} verbunden. Füge als Nächstes das Skript zum Formular hinzu.",

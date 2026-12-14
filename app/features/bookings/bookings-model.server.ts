@@ -58,6 +58,10 @@ export async function retrieveBooking({
   return await prisma.bookingRequest.findFirst({
     include: {
       customer: true,
+      deals: {
+        orderBy: { createdAt: "asc" },
+        select: { id: true, status: true, title: true },
+      },
       formVersion: { select: { content: true } },
       source: {
         select: {
@@ -137,5 +141,35 @@ export async function retrieveActiveWorkflows(organizationId: string) {
     orderBy: { name: "asc" },
     select: { id: true, name: true },
     where: { archivedAt: null, organizationId },
+  });
+}
+
+/**
+ * Deletes a form. One no customer has answered goes for good, freeing its
+ * address. One with responses is taken offline instead, so its responses,
+ * and the deals made from them, stay. Null when there's no such form.
+ */
+export async function deleteBookingSource({
+  organizationId,
+  sourceId,
+}: {
+  organizationId: string;
+  sourceId: string;
+}) {
+  return await prisma.$transaction(async (tx) => {
+    const source = await tx.bookingSource.findFirst({
+      select: { _count: { select: { requests: true } }, id: true },
+      where: { archivedAt: null, id: sourceId, organizationId },
+    });
+    if (!source) return null;
+    if (source._count.requests === 0) {
+      await tx.bookingSource.delete({ where: { id: source.id } });
+      return "deleted" as const;
+    }
+    await tx.bookingSource.update({
+      data: { archivedAt: new Date(), pausedAt: new Date() },
+      where: { id: source.id },
+    });
+    return "archived" as const;
   });
 }

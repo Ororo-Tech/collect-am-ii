@@ -30,10 +30,12 @@ import {
 import {
   buildBookingFormAction,
   createBookingFormAction,
+  deleteBookingFormAction,
 } from "~/features/bookings/bookings-action.server";
 import {
   BUILD_BOOKING_FORM_INTENT,
   CREATE_BOOKING_FORM_INTENT,
+  DELETE_BOOKING_FORM_INTENT,
 } from "~/features/bookings/bookings-constants";
 import {
   retrieveActiveWorkflows,
@@ -43,6 +45,7 @@ import {
   buildBookingFormSchema,
   createBookingFormSchema,
 } from "~/features/bookings/bookings-schemas";
+import { DeleteFormButton } from "~/features/bookings/components/delete-form-button";
 import { getInstance } from "~/features/localization/i18next-middleware.server";
 import { organizationMembershipContext } from "~/features/organizations/organizations-middleware.server";
 import { cn } from "~/lib/utils";
@@ -82,7 +85,14 @@ export async function loader({ params, context }: Route.LoaderArgs) {
 }
 
 export async function action(args: Route.ActionArgs) {
-  const intent = (await args.request.clone().formData()).get("intent");
+  const formData = await args.request.clone().formData();
+  const intent = formData.get("intent");
+  if (intent === DELETE_BOOKING_FORM_INTENT) {
+    return await deleteBookingFormAction(
+      args,
+      String(formData.get("sourceId") ?? ""),
+    );
+  }
   return intent === BUILD_BOOKING_FORM_INTENT
     ? await buildBookingFormAction(args)
     : await createBookingFormAction(args);
@@ -293,9 +303,9 @@ export default function BookingFormsRoute({
       ) : (
         <ul className="divide-y rounded-xl border bg-card">
           {sources.map((source) => (
-            <li key={source.id}>
+            <li className="flex items-center gap-1 pr-2" key={source.id}>
               <Link
-                className="flex items-center gap-3 px-4 py-3 hover:bg-accent/50"
+                className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 hover:bg-accent/50"
                 to={
                   source.kind === "native"
                     ? href(
@@ -358,6 +368,12 @@ export default function BookingFormsRoute({
                   className="size-4 shrink-0 text-muted-foreground"
                 />
               </Link>
+              <DeleteFormButton
+                compact
+                name={source.name}
+                responses={source.bookings}
+                sourceId={source.id}
+              />
             </li>
           ))}
         </ul>

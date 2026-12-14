@@ -20,12 +20,18 @@ import {
   retrievePublicBookingForm,
   submitBookingForm,
 } from "~/features/bookings/booking-form.server";
+import {
+  runBookingOutcome,
+  sentDealShareUrl,
+} from "~/features/bookings/booking-form-outcome.server";
+import { recordFormVisit } from "~/features/bookings/booking-form-stats.server";
 import { notifyNewBooking } from "~/features/bookings/booking-notifications.server";
 import { sendBookingReceivedEmail } from "~/features/bookings/booking-received-email.server";
 import {
   BookingFormThanks,
   BookingFormView,
 } from "~/features/bookings/components/booking-form-view";
+import { deliverDealEffects } from "~/features/deals/deal-emails.server";
 import { googleFontsUrl } from "~/features/documents/letterhead";
 import { getInstance } from "~/features/localization/i18next-middleware.server";
 import { checkHoneypot } from "~/utils/honeypot.server";
@@ -39,6 +45,10 @@ import { uploadPrivateFile } from "~/utils/storage.server";
 
 /** Submissions one visitor may send to one form in ten minutes. */
 const SUBMIT_LIMIT = 8;
+/** Starts one visitor may count for one form in ten minutes. */
+const START_LIMIT = 3;
+/** The query that marks a request as "the customer started answering". */
+export const STARTED_QUERY = "started";
 
 export async function loader({ params, context }: Route.LoaderArgs) {
   const i18n = getInstance(context);
@@ -66,6 +76,10 @@ export async function loader({ params, context }: Route.LoaderArgs) {
       title: form.title,
     });
   }
+  // Counted, never in the way of the page.
+  recordFormVisit({ formId: form.formId, kind: "views" }).catch((error) =>
+    console.error("Failed to count a form view", form.formId, error),
+  );
   return data({
     brand,
     contact,
@@ -82,6 +96,21 @@ export async function loader({ params, context }: Route.LoaderArgs) {
 
 export async function action({ request, params, context }: Route.ActionArgs) {
   const i18n = getInstance(context);
+  // The customer answered their first question: count a start, quietly.
+  if (new URL(request.url).searchParams.has(STARTED_QUERY)) {
+    const form = await retrievePublicBookingForm(params.slug);
+    if (
+      form?.status === "open" &&
+      consumeRateLimit({
+        key: `booking-form-start:${params.slug}:${getClientIp(request)}`,
+        limit: START_LIMIT,
+        windowMs: 10 * 60 * 1000,
+      })
+    ) {
+      await recordFormVisit({ formId: form.formId, kind: "starts" });
+    }
+    return data({ status: "started" as const });
+  }
   if (
     !consumeRateLimit({
       key: `booking-form:${params.slug}:${getClientIp(request)}`,
@@ -139,13 +168,38 @@ export async function action({ request, params, context }: Route.ActionArgs) {
   if (result.status !== "submitted") {
     return data({ status: result.status });
   }
-  if (result.created) {
-    const appName = i18n.t("translation:appName");
+  const appName = i18n.t("translation:appName");
+  if (!result.created) {
+    // A double tap or a retry: the same thank-you, and the same deal room.
+    return data({
+      dealUrl:
+        result.outcome === "startDeal"
+          ? await sentDealShareUrl(result.bookingId)
+          : null,
+      status: "submitted" as const,
+    });
+  }
+
+  // As far as the form says: a request, a drafted deal, or a sent one.
+  const outcome = await runBookingOutcome({
+    bookingId: result.bookingId,
+    organizationId: result.organizationId,
+    outcome: result.outcome,
+  });
+  if (outcome.outcome !== "request") {
     try {
-      await notifyNewBooking({ appName, bookingId: result.bookingId });
+      await deliverDealEffects(outcome.effects, { appName });
     } catch (error) {
-      console.error("Failed to notify about booking", result.bookingId, error);
+      console.error("Failed to send the deal's email", outcome.dealId, error);
     }
+  }
+  try {
+    await notifyNewBooking({ appName, bookingId: result.bookingId });
+  } catch (error) {
+    console.error("Failed to notify about booking", result.bookingId, error);
+  }
+  // A sent document is its own email; otherwise say it arrived.
+  if (outcome.outcome !== "startDeal") {
     try {
       await sendBookingReceivedEmail({
         appName,
@@ -155,7 +209,10 @@ export async function action({ request, params, context }: Route.ActionArgs) {
       console.error("Failed to email the customer", result.bookingId, error);
     }
   }
-  return data({ status: "submitted" as const });
+  return data({
+    dealUrl: outcome.outcome === "startDeal" ? outcome.shareUrl : null,
+    status: "submitted" as const,
+  });
 }
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
@@ -177,6 +234,7 @@ export default function BookingFormPage({
 }: Route.ComponentProps) {
   const { t } = useTranslation("bookings", { keyPrefix: "publicForm" });
   const fetcher = useFetcher<typeof action>();
+  const startFetcher = useFetcher<typeof action>();
   const [submissionId] = useState(() => createId());
   const storageKey =
     "versionId" in loaderData
@@ -229,6 +287,11 @@ export default function BookingFormPage({
       <Page font={brand.bodyFont}>
         <BookingFormThanks
           brand={brand}
+          dealUrl={
+            fetcher.data && "dealUrl" in fetcher.data
+              ? fetcher.data.dealUrl
+              : null
+          }
           message={loaderData.content.thanks}
           title={loaderData.title}
         />
@@ -273,6 +336,12 @@ export default function BookingFormPage({
             <input name="submissionId" type="hidden" value={submissionId} />
             <HoneypotInputs />
           </>
+        }
+        onStart={() =>
+          startFetcher.submit(null, {
+            action: `/book/${params.slug}?${STARTED_QUERY}`,
+            method: "POST",
+          })
         }
         onSubmit={(event) => {
           event.preventDefault();

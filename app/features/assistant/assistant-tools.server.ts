@@ -26,6 +26,16 @@ import {
 } from "./assistant-documents.server";
 import { draftInputSchema } from "./assistant-drafts.server";
 import {
+  createBookingFormInputSchema,
+  createBookingFormTool,
+  getBookingForm,
+  getBookingFormInputSchema,
+  listBookingForms,
+  listBookingFormsInputSchema,
+  updateBookingForm,
+  updateBookingFormInputSchema,
+} from "./assistant-forms.server";
+import {
   draftLetterheadChange,
   getLetterheadForAssistant,
   letterheadChangeInputSchema,
@@ -750,6 +760,42 @@ const draftFromBookingTool = defineAssistantTool({
   run: draftFromBooking,
 });
 
+const listBookingFormsTool = defineAssistantTool({
+  description:
+    "Lists the business's forms, built in CollectAm (builtIn) or connected Google Forms: formId, name, public link, whether it's published or paused, its workflow and how many responses it has.",
+  effect: "read",
+  input: listBookingFormsInputSchema,
+  name: "list_booking_forms",
+  run: listBookingForms,
+});
+
+const getBookingFormTool = defineAssistantTool({
+  description:
+    "Shows a built-in booking form's draft in full (sections, questions with their ids, types, roles, prices and conditions, and settings), its workflow, its public link, and the publishProblems that stop it being published.",
+  effect: "read",
+  input: getBookingFormInputSchema,
+  name: "get_booking_form",
+  run: getBookingForm,
+});
+
+const createBookingFormToolDef = defineAssistantTool({
+  description:
+    "Creates a built-in booking form as an unpublished draft, from a sample or by copying a connected Google Form (copyFromFormId). Customers can't see it until the member publishes it. Returns the form as get_booking_form does.",
+  effect: "write",
+  input: createBookingFormInputSchema,
+  name: "create_booking_form",
+  run: createBookingFormTool,
+});
+
+const updateBookingFormTool = defineAssistantTool({
+  description:
+    "Replaces a built-in form's draft with the whole form you send (from get_booking_form, changed as asked), and optionally its workflow. Keep existing ids; leave id out for new sections, questions and options. Customers see it only after the member publishes. Returns the saved form and its publishProblems.",
+  effect: "write",
+  input: updateBookingFormInputSchema,
+  name: "update_booking_form",
+  run: updateBookingForm,
+});
+
 export const ASSISTANT_TOOLS: readonly AssistantTool[] = [
   findCustomers,
   createCustomer,
@@ -781,6 +827,10 @@ export const ASSISTANT_TOOLS: readonly AssistantTool[] = [
   listBookingRequestsTool,
   getBookingRequestTool,
   draftFromBookingTool,
+  listBookingFormsTool,
+  getBookingFormTool,
+  createBookingFormToolDef,
+  updateBookingFormTool,
 ];
 
 const TOOLS_BY_NAME = new Map(ASSISTANT_TOOLS.map((tool) => [tool.name, tool]));

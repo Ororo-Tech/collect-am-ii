@@ -14,7 +14,7 @@ export const CREATE_BOOKING_FORM_INTENT = "createBookingForm";
 /** Creates a booking form built in CollectAm, from a sample. */
 export const BUILD_BOOKING_FORM_INTENT = "buildBookingForm";
 export const SAVE_BOOKING_FORM_INTENT = "saveBookingForm";
-export const ARCHIVE_BOOKING_FORM_INTENT = "archiveBookingForm";
+export const DELETE_BOOKING_FORM_INTENT = "deleteBookingForm";
 export const SET_BOOKING_STATUS_INTENT = "setBookingStatus";
 
 /** The script property the Apps Script reads the API key from. */

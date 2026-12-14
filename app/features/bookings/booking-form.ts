@@ -157,12 +157,25 @@ export type FormSection = {
 export const PRICE_DISPLAYS = ["none", "options", "estimate"] as const;
 export type PriceDisplay = (typeof PRICE_DISPLAYS)[number];
 
+/**
+ * How far a response goes on its own, through the form's workflow:
+ * - `request`: it waits in the inbox for someone to look at it;
+ * - `draft`: the deal starts with its first document drafted, for the
+ *   business to check and send;
+ * - `startDeal`: the deal starts and its first document is sent, and the
+ *   customer goes on to it from the thank-you page.
+ * Payment is never an outcome: it's the workflow's payment step.
+ */
+export const FORM_OUTCOMES = ["request", "draft", "startDeal"] as const;
+export type FormOutcome = (typeof FORM_OUTCOMES)[number];
+
 export type FormSettings = {
   /** A refundable caution added to every booking, in minor units. */
   cautionMinor: number | null;
   priceDisplay: PriceDisplay;
   /** The form stops taking responses from this day: "2027-01-31". */
   closesOn: string | null;
+  outcome: FormOutcome;
 };
 
 export type BookingFormContent = {
@@ -218,6 +231,7 @@ export function newSection(title = ""): FormSection {
 export const DEFAULT_FORM_SETTINGS: FormSettings = {
   cautionMinor: null,
   closesOn: null,
+  outcome: "request",
   priceDisplay: "options",
 };
 
@@ -310,6 +324,7 @@ export const bookingFormContentSchema = z
           .nullable()
           .default(null),
         closesOn: day.nullable().default(null),
+        outcome: z.enum(FORM_OUTCOMES).default("request"),
         priceDisplay: z.enum(PRICE_DISPLAYS).default("options"),
       })
       .default(DEFAULT_FORM_SETTINGS),
@@ -374,6 +389,8 @@ export type PublishProblem = {
     | "badRange"
     | "badCondition"
     | "conditionalName"
+    | "outcomeNeedsWorkflow"
+    | "outcomeNeedsPrices"
     | "tooManyPrices";
   questionId?: string;
 };
@@ -394,11 +411,13 @@ function conditionIsValid(
 
 /**
  * What stands between the form and publishing. `productIds` are the
- * organization's products that aren't archived.
+ * organization's products that aren't archived; `hasWorkflow` says whether
+ * the form has a workflow its responses follow.
  */
 export function publishProblems(
   content: BookingFormContent,
   productIds: ReadonlySet<string>,
+  { hasWorkflow = true }: { hasWorkflow?: boolean } = {},
 ): PublishProblem[] {
   const problems: PublishProblem[] = [];
   const questions = allQuestions(content);
@@ -495,8 +514,16 @@ export function publishProblems(
   if (!roles.has("phone") && !roles.has("email")) {
     problems.push({ code: "noContact" });
   }
-  if (quoteRulesOf(content).length > MAX_QUOTE_RULES) {
+  const rules = quoteRulesOf(content);
+  if (rules.length > MAX_QUOTE_RULES) {
     problems.push({ code: "tooManyPrices" });
+  }
+  // A deal started on its own needs a workflow to follow and lines to bill.
+  if (content.settings.outcome !== "request") {
+    if (!hasWorkflow) problems.push({ code: "outcomeNeedsWorkflow" });
+    if (!rules.some((rule) => "productId" in rule)) {
+      problems.push({ code: "outcomeNeedsPrices" });
+    }
   }
   return problems;
 }

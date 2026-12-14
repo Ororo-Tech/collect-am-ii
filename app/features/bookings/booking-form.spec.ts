@@ -133,6 +133,7 @@ function pricedForm(products: {
     settings: {
       cautionMinor: 5_000_000,
       closesOn: null,
+      outcome: "request",
       priceDisplay: "options",
     },
     thanks: "Thanks, we'll confirm your date.",
@@ -186,6 +187,7 @@ describe("booking forms built in CollectAm", () => {
         settings: {
           cautionMinor: null,
           closesOn: null,
+          outcome: "request",
           priceDisplay: "options",
         },
         thanks: "",
@@ -261,7 +263,7 @@ describe("booking forms built in CollectAm", () => {
       submissionId: "first",
       versionId: publicForm.versionId,
     });
-    expect(again).toEqual({
+    expect(again).toMatchObject({
       bookingId: booking.id,
       created: false,
       status: "submitted",

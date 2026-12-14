@@ -9,8 +9,8 @@ import {
   loader as formLoader,
 } from "./connected.$sourceId";
 import {
-  ARCHIVE_BOOKING_FORM_INTENT,
   CREATE_BOOKING_FORM_INTENT,
+  DELETE_BOOKING_FORM_INTENT,
   SAVE_BOOKING_FORM_INTENT,
   SET_BOOKING_STATUS_INTENT,
 } from "~/features/bookings/bookings-constants";
@@ -355,11 +355,11 @@ describe("bookings routes", () => {
     });
   });
 
-  test("given: a form being disconnected, should: archive it and keep its bookings", async () => {
+  test("given: a form with responses being deleted, should: take it offline and keep its bookings", async () => {
     const { organization, user, source } = await setupFormWithBooking();
 
     const response = (await callRoute({
-      formData: form([["intent", ARCHIVE_BOOKING_FORM_INTENT]]),
+      formData: form([["intent", DELETE_BOOKING_FORM_INTENT]]),
       handler: formAction,
       params: { organizationSlug: organization.slug, sourceId: source.id },
       path: `/organizations/${organization.slug}/forms/connected/${source.id}`,
@@ -375,6 +375,46 @@ describe("bookings routes", () => {
     expect(
       await prisma.bookingRequest.count({ where: { sourceId: source.id } }),
     ).toEqual(1);
+  });
+
+  test("given: a form nobody answered being deleted from the list, should: delete it for good", async () => {
+    const { organization, user } = await setupUserWithOrgAndAddAsMember();
+    const source = await prisma.bookingSource.create({
+      data: { name: "Test form", organizationId: organization.id },
+    });
+    const other = await setupUserWithOrgAndAddAsMember();
+
+    // Someone from another organization can't delete it.
+    await expect(
+      callRoute({
+        formData: form([
+          ["intent", DELETE_BOOKING_FORM_INTENT],
+          ["sourceId", source.id],
+        ]),
+        handler: formsAction,
+        params: { organizationSlug: other.organization.slug },
+        path: `/organizations/${other.organization.slug}/forms/connected`,
+        pattern: "/organizations/:organizationSlug/forms/connected",
+        user: other.user,
+      }),
+    ).rejects.toMatchObject({ init: { status: 404 } });
+
+    const response = (await callRoute({
+      formData: form([
+        ["intent", DELETE_BOOKING_FORM_INTENT],
+        ["sourceId", source.id],
+      ]),
+      handler: formsAction,
+      params: { organizationSlug: organization.slug },
+      path: `/organizations/${organization.slug}/forms/connected`,
+      pattern: "/organizations/:organizationSlug/forms/connected",
+      user,
+    })) as Response;
+
+    expect(response.status).toEqual(302);
+    expect(
+      await prisma.bookingSource.findUnique({ where: { id: source.id } }),
+    ).toBeNull();
   });
 });
 

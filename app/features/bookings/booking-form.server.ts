@@ -2,7 +2,11 @@ import { createId } from "@paralleldrive/cuid2";
 
 import { unavailableDays } from "./booking-availability.server";
 import { parseAnswers, parseFieldMap, parseQuestions } from "./booking-fields";
-import type { BookingFormContent, PublishedBookingForm } from "./booking-form";
+import type {
+  BookingFormContent,
+  FormOutcome,
+  PublishedBookingForm,
+} from "./booking-form";
 import {
   allQuestions,
   bookingFormContentSchema,
@@ -289,10 +293,19 @@ export async function publishBookingForm({
   });
   if (!found) return null;
   const { draft, source } = found;
-  const products = await retrieveFormProducts(organizationId);
+  const [products, workflow] = await Promise.all([
+    retrieveFormProducts(organizationId),
+    source.workflowId
+      ? prisma.workflow.findFirst({
+          select: { id: true },
+          where: { archivedAt: null, id: source.workflowId, organizationId },
+        })
+      : null,
+  ]);
   const problems = publishProblems(
     draft,
     new Set(products.map((product) => product.id)),
+    { hasWorkflow: Boolean(workflow) },
   );
   if (problems.length > 0) {
     return { problems, status: "problems" as const };
@@ -479,6 +492,7 @@ export async function retrievePublicBookingForm(slug: string) {
         { amountMinor: product.unitPriceMinor, currency: product.currency },
       ]),
     ),
+    formId: form.sourceId,
     status: "open" as const,
     title: form.source.name,
     versionId: form.publishedVersion.id,
@@ -486,7 +500,14 @@ export async function retrievePublicBookingForm(slug: string) {
 }
 
 export type BookingFormSubmissionResult =
-  | { status: "submitted"; bookingId: string; created: boolean }
+  | {
+      status: "submitted";
+      bookingId: string;
+      created: boolean;
+      organizationId: string;
+      /** How far the form takes the booking on its own. */
+      outcome: FormOutcome;
+    }
   | { status: "invalid"; problems: Record<string, string> }
   | { status: "closed" }
   | { status: "stale" };
@@ -616,8 +637,13 @@ export async function submitBookingForm({
       },
     },
   });
+  const submitted = {
+    organizationId: form.source.organizationId,
+    outcome: content.settings.outcome,
+    status: "submitted" as const,
+  };
   if (existing) {
-    return { bookingId: existing.id, created: false, status: "submitted" };
+    return { ...submitted, bookingId: existing.id, created: false };
   }
 
   const tokens = new Map<string, string[]>();
@@ -650,7 +676,7 @@ export async function submitBookingForm({
       },
       sourceId: form.sourceId,
     });
-    return { bookingId: booking.id, created, status: "submitted" };
+    return { ...submitted, bookingId: booking.id, created };
   } catch (error) {
     if (error instanceof BookingIntakeError) return { status: "closed" };
     throw error;

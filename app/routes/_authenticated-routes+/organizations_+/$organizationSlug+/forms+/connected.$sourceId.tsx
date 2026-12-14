@@ -34,11 +34,11 @@ import {
 } from "~/features/bookings/booking-fields";
 import { retrieveQuoteMapEditor } from "~/features/bookings/booking-quote.server";
 import {
-  archiveBookingFormAction,
+  deleteBookingFormAction,
   saveBookingFormAction,
 } from "~/features/bookings/bookings-action.server";
 import {
-  ARCHIVE_BOOKING_FORM_INTENT,
+  DELETE_BOOKING_FORM_INTENT,
   SAVE_BOOKING_FORM_INTENT,
 } from "~/features/bookings/bookings-constants";
 import {
@@ -47,6 +47,7 @@ import {
   retrieveBookingSource,
 } from "~/features/bookings/bookings-model.server";
 import { saveBookingFormSchema } from "~/features/bookings/bookings-schemas";
+import { DeleteFormButton } from "~/features/bookings/components/delete-form-button";
 import { QuoteMapEditor } from "~/features/bookings/components/quote-map-editor";
 import { getInstance } from "~/features/localization/i18next-middleware.server";
 import { organizationMembershipContext } from "~/features/organizations/organizations-middleware.server";
@@ -104,6 +105,7 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
         paused: source.pausedAt !== null,
         questions: parseQuestions(source.questions),
         recipientIds: source.recipients.map((recipient) => recipient.userId),
+        responses: source._count.requests,
         workflowId: source.workflowId ?? "",
       },
       workflows,
@@ -114,8 +116,8 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
 
 export async function action(args: Route.ActionArgs) {
   const intent = (await args.request.clone().formData()).get("intent");
-  if (intent === ARCHIVE_BOOKING_FORM_INTENT) {
-    return await archiveBookingFormAction(args, args.params.sourceId);
+  if (intent === DELETE_BOOKING_FORM_INTENT) {
+    return await deleteBookingFormAction(args, args.params.sourceId);
   }
   return await saveBookingFormAction(args, args.params.sourceId);
 }
@@ -437,22 +439,16 @@ export default function BookingFormRoute({
         </Card>
       )}
 
-      <Form
-        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed p-4"
-        method="POST"
-      >
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed p-4">
         <p className="max-w-xl text-muted-foreground text-sm">
-          {native ? t("archiveHintNative") : t("archiveHint")}
+          {t("delete.hint")}
         </p>
-        <Button
-          name="intent"
-          type="submit"
-          value={ARCHIVE_BOOKING_FORM_INTENT}
-          variant="outline"
-        >
-          {native ? t("archiveNative") : t("archive")}
-        </Button>
-      </Form>
+        <DeleteFormButton
+          name={source.name}
+          responses={source.responses}
+          sourceId={source.id}
+        />
+      </div>
     </div>
   );
 }

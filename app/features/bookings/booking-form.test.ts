@@ -86,6 +86,7 @@ const content: BookingFormContent = {
   settings: {
     cautionMinor: 5_000_000,
     closesOn: null,
+    outcome: "request",
     priceDisplay: "options",
   },
   thanks: "",
@@ -282,7 +283,12 @@ function form(
         null) as BookingFormContent["sections"][number]["showIf"],
       title: "",
     })),
-    settings: { cautionMinor: null, closesOn: null, priceDisplay: "options" },
+    settings: {
+      cautionMinor: null,
+      closesOn: null,
+      outcome: "request",
+      priceDisplay: "options",
+    },
     thanks: "",
   };
 }
