@@ -301,8 +301,8 @@ function saturation(hex: string) {
 /**
  * Guesses each slot's role. Built-in templates put backgrounds and text in
  * different slots ("#eff6ff, #0F2854, …" or "#1e3a5f, #ffffff, …"), so the
- * colour itself says what it's for: white is the page, other very light
- * colours are tints, the darkest is the main colour (or the text when it's
+ * colour itself says what it's for: white and off-white are the page, other
+ * very light colours are tints, the darkest is the main colour (or the text when it's
  * grey), and what's left is the accent.
  */
 export function guessPaletteRoles(palette: string[]): PaletteRole[] {
@@ -320,7 +320,9 @@ export function guessPaletteRoles(palette: string[]): PaletteRole[] {
     if (index === darkest && luminance < 0.2) {
       return saturation(hex) < 0.15 ? "text" : "main";
     }
-    if (luminance > 0.97) return "page";
+    // Off-white (a body of #f8fafc) is paper, not a highlight: only
+    // clearly coloured light shades take the letterhead's highlight.
+    if (luminance > 0.93) return "page";
     if (luminance > 0.8) return "tint";
     return "accent";
   });

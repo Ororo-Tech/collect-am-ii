@@ -164,12 +164,12 @@ export function DashboardKpis({
   return (
     <section
       aria-label={t("label")}
-      className="rounded-2xl bg-surface-group p-1"
+      className="rounded-xl bg-surface-group p-1"
     >
       <h2 className="px-3.5 pt-2.5 pb-3 font-normal text-body-l text-ink-secondary">
         {tChart("current", { count: period })}
       </h2>
-      <div className="grid gap-px overflow-hidden rounded-[13px] border border-line bg-line-soft shadow-hairline sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line-soft shadow-hairline sm:grid-cols-2 xl:grid-cols-4">
         <KpiCell
           caption={
             stats.collected.previousAmountMinor > 0
