@@ -280,7 +280,8 @@ function generateOrderConfirmationHTML(
     .section-oc-header[style*="background"] .oc-company-address,
     .section-oc-header[style*="background"] .oc-company-contact,
     .section-oc-header[style*="background"] .oc-label,
-    .section-oc-header[style*="background"] .oc-customer-address { color: inherit; opacity: 0.9; }
+    .section-oc-header[style*="background"] .oc-customer-address,
+    .section-oc-header[style*="background"] .oc-delivery-address { color: inherit; opacity: 0.9; }
     .oc-meta { text-align: right; }
     .oc-title { font-size: 2rem; font-weight: bold; margin-bottom: 1rem; }
     .oc-details { font-size: 0.875rem; }

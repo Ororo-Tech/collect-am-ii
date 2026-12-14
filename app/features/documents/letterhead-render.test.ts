@@ -49,11 +49,29 @@ describe("guessPaletteRoles()", () => {
       ["tint", "main", "accent", "page"],
     ],
     [
+      // Off-white is the page: the body of a document, not a highlight.
       ["#1e3a5f", "#ffffff", "#3b82f6", "#f8fafc"],
-      ["main", "page", "accent", "tint"],
+      ["main", "page", "accent", "page"],
     ],
   ])("given: the palette %j, should: read the roles %j", (palette, roles) => {
     expect(guessPaletteRoles(palette)).toEqual(roles);
+  });
+
+  test("given: a design with an off-white body, should: keep the body white and the accent for highlights", () => {
+    // Order confirmation, packing slip, delivery note and contract.
+    expect(
+      brandPalette(
+        ["#1e3a5f", "#ffffff", "#3b82f6", "#f8fafc", "#1e3a5f"],
+        letterhead,
+        [4],
+      ),
+    ).toEqual([
+      "#c2185b",
+      "#ffffff",
+      "#c2185b",
+      "#ffffff",
+      letterhead.textColor,
+    ]);
   });
 
   test("given: a professional palette and a light accent, should: repaint it in the letterhead's colours, keeping the main colour behind white text", () => {

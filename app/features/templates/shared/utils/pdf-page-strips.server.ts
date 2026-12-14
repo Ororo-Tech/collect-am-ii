@@ -128,23 +128,32 @@ export async function preparePages(page: Page): Promise<string[] | null> {
       return "";
     };
 
-    // How far down the last page the document reaches.
-    const lastLeft = left + (pages - 1) * width;
-    let reach = 0;
+    // How far down each page the document reaches. A page can end early,
+    // when the next block mustn't split and moves on to the next page.
+    const reaches = Array.from({ length: pages }, () => 0);
     for (const element of container.querySelectorAll("*")) {
       for (const rect of element.getClientRects()) {
         if (rect.width === 0 || rect.height === 0) continue;
-        if (rect.left + window.scrollX < lastLeft - 1) continue;
-        reach = Math.max(reach, rect.bottom + window.scrollY - top);
+        const index = Math.min(
+          pages - 1,
+          Math.max(
+            0,
+            Math.floor((rect.left + window.scrollX - left + 1) / width),
+          ),
+        );
+        reaches[index] = Math.max(
+          reaches[index] ?? 0,
+          Math.min(pageHeight, rect.bottom + window.scrollY - top),
+        );
       }
     }
+    const reach = reaches[pages - 1] ?? 0;
 
-    // The colour at the bottom of each page, from its left edge; on the
-    // last page, of whatever ends the document there.
-    const colours = Array.from({ length: pages }, (_, index) =>
-      index === pages - 1
-        ? colourAt(lastLeft + 2, top + Math.max(1, reach - 2))
-        : colourAt(left + index * width + 2, top + pageHeight - 4),
+    // The colour at the bottom of each page: of whatever is last on it, so
+    // a page that ends early carries on in the colour of its last section
+    // rather than the white of the paper.
+    const colours = reaches.map((pageReach, index) =>
+      colourAt(left + index * width + 2, top + Math.max(1, pageReach - 2)),
     );
 
     columns.before(container);
