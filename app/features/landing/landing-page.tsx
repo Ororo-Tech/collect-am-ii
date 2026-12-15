@@ -1,3 +1,5 @@
+import { Assistant } from "./assistant";
+import { BookingForms } from "./booking-forms";
 import { CTA } from "./cta";
 import { DealRoomSection } from "./deal-room-section";
 import { FAQ } from "./faq";
@@ -17,7 +19,9 @@ export default function LandingPage() {
         <Hero />
         <Trades />
         <HowItWorks />
+        <BookingForms />
         <DealRoomSection />
+        <Assistant />
         <Features />
         <FAQ />
         <CTA />

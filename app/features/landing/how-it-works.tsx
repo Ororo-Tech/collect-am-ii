@@ -23,7 +23,7 @@ export function HowItWorks() {
     <section className="scroll-mt-20 py-24 sm:py-32" id="how-it-works">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-primary font-mono text-sm font-medium">
+          <p className="text-accent-pink font-mono text-sm font-medium">
             {t("eyebrow")}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -44,7 +44,7 @@ export function HowItWorks() {
                 {visuals[step]}
               </div>
               <div className="p-6">
-                <p className="text-muted-foreground font-mono text-xs">
+                <p className="text-accent-pink font-mono text-xs">
                   0{index + 1}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold">

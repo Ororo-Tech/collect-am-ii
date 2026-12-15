@@ -1,12 +1,10 @@
 import {
   ArrowRightIcon,
-  BellIcon,
   CheckIcon,
   CreditCardIcon,
   FileTextIcon,
-  HandCoinsIcon,
-  LinkIcon,
   ReceiptIcon,
+  SparklesIcon,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -20,36 +18,10 @@ import { cn } from "~/lib/utils";
 type StepState = "done" | "active" | "pending";
 
 const MOCK_STEPS = [
-  {
-    icon: FileTextIcon,
-    key: "quote",
-    note: "accepted",
-    state: "done",
-  },
-  {
-    icon: FileTextIcon,
-    key: "invoice",
-    note: "sent",
-    state: "done",
-  },
-  {
-    icon: CreditCardIcon,
-    key: "payment",
-    note: null,
-    state: "active",
-  },
-  {
-    icon: ReceiptIcon,
-    key: "receipt",
-    note: "automatic",
-    state: "pending",
-  },
-  {
-    icon: HandCoinsIcon,
-    key: "refund",
-    note: "afterEvent",
-    state: "pending",
-  },
+  { icon: FileTextIcon, key: "quote", note: "accepted", state: "done" },
+  { icon: FileTextIcon, key: "invoice", note: "sent", state: "done" },
+  { icon: CreditCardIcon, key: "payment", note: null, state: "active" },
+  { icon: ReceiptIcon, key: "receipt", note: "automatic", state: "pending" },
 ] as const satisfies ReadonlyArray<{
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   key: string;
@@ -61,37 +33,44 @@ export function Hero() {
   const { t } = useTranslation("landing", { keyPrefix: "hero" });
 
   return (
-    <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
+    <section className="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 lg:pb-32">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[56px_56px] opacity-50 mask-[radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
+        className="-z-10 absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[56px_56px] opacity-40 mask-[radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]"
       />
       <div
         aria-hidden="true"
-        className="bg-primary/25 absolute -top-40 left-1/2 -z-10 size-160 -translate-x-1/2 rounded-full blur-3xl"
+        className="-z-10 -translate-x-1/2 absolute -top-48 left-1/2 size-[42rem] rounded-full bg-accent-pink/10 blur-3xl"
       />
 
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-[1fr_1.05fr]">
         <div className="text-center lg:text-left">
-          <Badge className="mb-6 rounded-full px-3 py-1" variant="secondary">
-            <span className="bg-primary size-1.5 rounded-full" />
+          <Badge
+            className="mb-6 rounded-full border-accent-pink/25 bg-accent-pink/10 px-3 py-1 text-accent-pink"
+            variant="outline"
+          >
+            <SparklesIcon className="size-3.5" />
             {t("badge")}
           </Badge>
 
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          <h1 className="text-balance font-semibold text-4xl tracking-tight sm:text-6xl">
             <Trans
-              components={{ 1: <span className="text-primary" /> }}
+              components={{ 1: <span className="text-accent-pink" /> }}
               i18nKey="hero.title"
               ns="landing"
             />
           </h1>
 
-          <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-lg text-pretty lg:mx-0">
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-muted-foreground lg:mx-0">
             {t("description")}
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button asChild size="lg">
+            <Button
+              asChild
+              className="bg-accent-pink text-white hover:bg-accent-pink/90"
+              size="lg"
+            >
               <Link to={href("/register")}>
                 {t("cta.primary")}
                 <ArrowRightIcon />
@@ -101,37 +80,34 @@ export function Hero() {
               <Link to="/#how-it-works">{t("cta.secondary")}</Link>
             </Button>
           </div>
-          <p className="text-muted-foreground mt-4 text-sm">{t("note")}</p>
+          <p className="mt-4 text-muted-foreground text-sm">{t("note")}</p>
         </div>
 
-        <HeroMock />
+        <HeroScene />
       </div>
     </section>
   );
 }
 
-/** A deal as the business sees it, with the customer's deal room beside it. */
-function HeroMock() {
+/** The product at a glance: a deal running itself, with the assistant beside it. */
+function HeroScene() {
   const { t, i18n } = useTranslation("landing", { keyPrefix: "hero.mock" });
-  const amount = formatMoney({
-    amountMinor: 85_000_000,
-    currency: "NGN",
-    locale: i18n.language,
-  });
+  const money = (amountMinor: number) =>
+    formatMoney({ amountMinor, currency: "NGN", locale: i18n.language });
 
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto mb-8 w-full max-w-xl sm:mb-28"
+      className="relative mx-auto w-full max-w-xl pb-16 sm:pb-24 lg:pb-8"
     >
-      <div className="bg-card relative rounded-2xl border p-5 shadow-2xl shadow-black/5 sm:p-6 dark:shadow-black/40">
+      <div className="relative rounded-2xl border bg-card p-5 shadow-2xl shadow-black/5 sm:p-6 dark:shadow-black/40">
         <div className="flex items-start gap-3">
-          <div className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted font-semibold text-muted-foreground text-sm">
             AO
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{t("dealTitle")}</p>
-            <p className="text-muted-foreground truncate text-sm">
+            <p className="truncate text-muted-foreground text-sm">
               {t("customer")} · {t("workflow")}
             </p>
           </div>
@@ -143,8 +119,7 @@ function HeroMock() {
             <li
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5",
-                step.state === "active" &&
-                  "bg-primary/5 ring-primary/20 ring-1",
+                step.state === "active" && "bg-muted/60",
               )}
               key={step.key}
             >
@@ -170,49 +145,49 @@ function HeroMock() {
                 className={cn(
                   "text-xs",
                   step.state === "active"
-                    ? "text-primary font-medium"
+                    ? "font-medium text-accent-pink"
                     : "text-muted-foreground",
                 )}
               >
-                {step.note
-                  ? t(`states.${step.note}`)
-                  : t("amountDue", { amount })}
+                {step.note ? t(`states.${step.note}`) : money(85_000_000)}
               </span>
             </li>
           ))}
         </ol>
-
-        <div className="text-muted-foreground mt-4 flex items-center gap-2 border-t pt-4 text-xs">
-          <LinkIcon className="size-3.5" />
-          {t("shareLink")}
-        </div>
       </div>
 
-      <div className="bg-card absolute -bottom-20 -left-2 flex items-center gap-3 rounded-xl border px-4 py-3 shadow-xl sm:-left-10">
-        <div className="flex size-8 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-          <BellIcon className="size-4" />
+      {/* The assistant, drafting for a booking: AI as a co-star up front. */}
+      <div className="-right-2 -bottom-6 absolute w-72 rounded-xl border bg-card p-4 shadow-xl sm:-right-10 sm:-bottom-10 dark:shadow-black/40">
+        <div className="flex items-center gap-2 text-muted-foreground text-xs">
+          <SparklesIcon className="size-3.5 text-accent-pink" />
+          {t("assistantName")}
         </div>
-        <div>
-          <p className="text-sm font-medium">{t("toast")}</p>
-          <p className="text-muted-foreground text-xs">{t("toastTime")}</p>
+        <div className="mt-3 ml-auto w-fit max-w-[80%] rounded-lg rounded-br-sm bg-foreground px-3 py-1.5 text-background text-xs">
+          {t("assistantPrompt")}
         </div>
-      </div>
-
-      <div className="bg-card absolute -right-2 -bottom-28 hidden w-56 rounded-xl border p-4 shadow-xl sm:block lg:-right-8">
-        <div className="flex items-center gap-2">
-          <div className="bg-foreground text-background flex size-6 items-center justify-center rounded-md text-[10px] font-bold">
-            EH
+        <div className="mt-2 rounded-lg border bg-surface-sunken p-3">
+          <div className="flex items-center justify-between">
+            <span className="font-medium text-xs">{t("draftDoc")}</span>
+            <span className="font-semibold text-xs">{money(234_500_000)}</span>
           </div>
-          <span className="text-sm font-medium">{t("roomBusiness")}</span>
+          <div className="mt-2.5 flex items-center gap-1.5 font-medium text-[11px] text-positive-ink">
+            <CheckIcon className="size-3" strokeWidth={3} />
+            {t("draftReady")}
+          </div>
         </div>
-        <p className="text-muted-foreground mt-4 text-xs">{t("roomLabel")}</p>
-        <p className="text-xl font-semibold tracking-tight">{amount}</p>
-        <div className="bg-primary text-primary-foreground mt-3 rounded-md py-2 text-center text-sm font-medium">
-          {t("payNow", { amount })}
+      </div>
+
+      {/* A payment landing by itself. */}
+      <div className="-left-2 -top-5 absolute hidden items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xl sm:flex sm:-left-8 dark:shadow-black/40">
+        <span className="flex size-8 items-center justify-center rounded-full bg-positive-soft text-positive-ink">
+          <CheckIcon className="size-4" strokeWidth={3} />
+        </span>
+        <div>
+          <p className="font-medium text-sm">
+            {t("paid", { amount: money(85_000_000) })}
+          </p>
+          <p className="text-muted-foreground text-xs">{t("paidNote")}</p>
         </div>
-        <p className="text-muted-foreground mt-2 text-center text-[11px]">
-          {t("paymentMethods")}
-        </p>
       </div>
     </div>
   );
@@ -221,7 +196,7 @@ function HeroMock() {
 function StepMarker({ state }: { state: StepState }) {
   if (state === "done") {
     return (
-      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-positive text-white">
         <CheckIcon className="size-3" strokeWidth={3} />
       </span>
     );
@@ -229,12 +204,12 @@ function StepMarker({ state }: { state: StepState }) {
   if (state === "active") {
     return (
       <span className="relative flex size-5 shrink-0 items-center justify-center">
-        <span className="bg-primary/40 absolute inline-flex size-full animate-ping rounded-full motion-reduce:animate-none" />
-        <span className="bg-primary relative size-2.5 rounded-full" />
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-pink/30 motion-reduce:animate-none" />
+        <span className="relative size-2.5 rounded-full bg-accent-pink" />
       </span>
     );
   }
   return (
-    <span className="border-muted-foreground/30 size-5 shrink-0 rounded-full border-2 border-dashed" />
+    <span className="size-5 shrink-0 rounded-full border-2 border-muted-foreground/30 border-dashed" />
   );
 }

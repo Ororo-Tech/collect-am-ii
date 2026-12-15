@@ -32,7 +32,7 @@ export function DealRoomSection() {
     <section className="bg-muted/40 border-y py-24 sm:py-32">
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
         <div>
-          <p className="text-primary font-mono text-sm font-medium">
+          <p className="text-accent-pink font-mono text-sm font-medium">
             {t("eyebrow")}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -47,7 +47,7 @@ export function DealRoomSection() {
               <li className="flex gap-3" key={point.key}>
                 <point.icon
                   aria-hidden="true"
-                  className="text-primary mt-0.5 size-5 shrink-0"
+                  className="text-accent-pink mt-0.5 size-5 shrink-0"
                 />
                 <div>
                   <h3 className="font-medium">
@@ -118,7 +118,7 @@ function DealRoomMock() {
           <div className="rounded-md border py-2 text-center text-sm font-medium">
             {t("suggest")}
           </div>
-          <div className="bg-primary text-primary-foreground rounded-md py-2 text-center text-sm font-medium">
+          <div className="bg-accent-pink text-white rounded-md py-2 text-center text-sm font-medium">
             {t("accept")}
           </div>
         </div>
