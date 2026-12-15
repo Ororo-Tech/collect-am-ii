@@ -31,7 +31,7 @@ export function Header({ className, ...props }: ComponentProps<"header">) {
   return (
     <header
       className={cn(
-        "bg-background/70 fixed top-0 left-0 z-50 w-full border-b backdrop-blur-md",
+        "bg-background/70 fixed top-0 left-0 z-50 w-full border-foreground border-b-2 backdrop-blur-md",
         className,
       )}
       {...props}
@@ -64,7 +64,7 @@ export function Header({ className, ...props }: ComponentProps<"header">) {
           </Button>
           <Button
             asChild
-            className="bg-accent-pink text-white hover:bg-accent-pink/90"
+            className="border-2 border-foreground bg-accent-pink text-white shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-accent-pink/90 hover:shadow-[1px_1px_0_0_var(--foreground)]"
             size="sm"
           >
             <Link to={href("/register")}>{t("register")}</Link>

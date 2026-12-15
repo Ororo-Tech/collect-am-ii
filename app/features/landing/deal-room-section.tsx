@@ -29,13 +29,13 @@ export function DealRoomSection() {
   const { t } = useTranslation("landing", { keyPrefix: "dealRoom" });
 
   return (
-    <section className="bg-muted/40 border-y py-24 sm:py-32">
+    <section className="border-foreground border-y-2 bg-surface-sunken py-24 sm:py-32">
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
         <div>
-          <p className="text-accent-pink font-mono text-sm font-medium">
+          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-accent-pink text-xs shadow-[2px_2px_0_0_var(--foreground)]">
             {t("eyebrow")}
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          </span>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
             {t("title")}
           </h2>
           <p className="text-muted-foreground mt-4 max-w-lg text-lg text-pretty">
@@ -44,13 +44,12 @@ export function DealRoomSection() {
 
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {POINTS.map((point) => (
-              <li className="flex gap-3" key={point.key}>
-                <point.icon
-                  aria-hidden="true"
-                  className="text-accent-pink mt-0.5 size-5 shrink-0"
-                />
+              <li className="flex items-start gap-4" key={point.key}>
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-accent-pink/15 text-accent-pink shadow-[2px_2px_0_0_var(--foreground)]">
+                  <point.icon aria-hidden="true" className="size-5" />
+                </span>
                 <div>
-                  <h3 className="font-medium">
+                  <h3 className="font-bold">
                     {t(`points.${point.key}.title`)}
                   </h3>
                   <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
@@ -77,18 +76,18 @@ function DealRoomMock() {
   return (
     <div
       aria-hidden="true"
-      className="bg-card mx-auto w-full max-w-md rounded-2xl border shadow-2xl shadow-black/5 dark:shadow-black/40"
+      className="bg-card mx-auto w-full max-w-md rounded-2xl border-2 border-foreground shadow-[8px_8px_0_0_var(--foreground)]"
     >
-      <div className="flex items-center gap-2 border-b px-5 py-4">
+      <div className="flex items-center gap-2 border-b-2 border-foreground px-5 py-4">
         <div className="bg-foreground text-background flex size-7 items-center justify-center rounded-md text-xs font-bold">
           EH
         </div>
-        <span className="font-medium">{t("business")}</span>
+        <span className="font-semibold">{t("business")}</span>
       </div>
 
       <div className="space-y-5 p-5">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="font-semibold">{t("document")}</p>
+          <p className="font-bold">{t("document")}</p>
           <p className="text-muted-foreground text-xs">{t("validUntil")}</p>
         </div>
 
@@ -101,24 +100,24 @@ function DealRoomMock() {
               <span className="tabular-nums">{money(line.amountMinor)}</span>
             </li>
           ))}
-          <li className="flex justify-between gap-4 border-t pt-2.5 font-semibold">
+          <li className="flex justify-between gap-4 border-t-2 border-foreground/10 pt-2.5 font-bold">
             <span>{t("total")}</span>
             <span className="tabular-nums">{money(85_000_000)}</span>
           </li>
         </ul>
 
         <div>
-          <p className="text-sm font-medium">{t("purchaseOrder")}</p>
-          <div className="text-muted-foreground mt-1.5 rounded-md border px-3 py-2 text-sm">
+          <p className="text-sm font-semibold">{t("purchaseOrder")}</p>
+          <div className="text-muted-foreground mt-1.5 rounded-lg border-2 border-foreground/30 px-3 py-2 text-sm">
             {t("purchaseOrderPlaceholder")}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-md border py-2 text-center text-sm font-medium">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-lg border-2 border-foreground bg-card py-2 text-center text-sm font-semibold shadow-[3px_3px_0_0_var(--foreground)]">
             {t("suggest")}
           </div>
-          <div className="bg-accent-pink text-white rounded-md py-2 text-center text-sm font-medium">
+          <div className="bg-accent-pink text-white rounded-lg border-2 border-foreground py-2 text-center text-sm font-semibold shadow-[3px_3px_0_0_var(--foreground)]">
             {t("accept")}
           </div>
         </div>

@@ -32,7 +32,7 @@ export default function UserAuthenticationLayout({
   return (
     <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
       {/* Left side */}
-      <div className="bg-muted/60 relative hidden h-full flex-col border-r p-10 lg:flex">
+      <div className="bg-muted/60 border-foreground relative hidden h-full flex-col border-r-2 p-10 lg:flex">
         <div className="from-background to-transparent absolute inset-0 z-10 bg-linear-to-t" />
         <Link
           className="z-10 flex items-center gap-2 font-medium"

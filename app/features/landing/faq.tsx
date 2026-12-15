@@ -22,9 +22,13 @@ export function FAQ() {
   return (
     <section className="px-4 py-16 sm:py-24">
       <div className="container mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1fr_2fr]">
-        <h2 className="text-3xl font-semibold tracking-tight">{t("title")}</h2>
+        <h2 className="text-3xl font-extrabold tracking-tight">{t("title")}</h2>
 
-        <Accordion collapsible type="single">
+        <Accordion
+          className="rounded-2xl border-2 border-foreground bg-card px-5 shadow-[6px_6px_0_0_var(--foreground)]"
+          collapsible
+          type="single"
+        >
           {items.map((item, index) => (
             <AccordionItem key={item.question} value={`item-${index}`}>
               <AccordionTrigger>{item.question}</AccordionTrigger>
