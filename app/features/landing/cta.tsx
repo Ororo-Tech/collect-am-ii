@@ -12,7 +12,7 @@ export function CTA() {
       <div className="bg-foreground text-background relative isolate mx-auto max-w-5xl overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-16 sm:py-20">
         <div
           aria-hidden="true"
-          className="bg-primary/40 absolute -top-24 left-1/2 -z-10 size-96 -translate-x-1/2 rounded-full blur-3xl"
+          className="bg-accent-pink/50 absolute -top-24 left-1/2 -z-10 size-96 -translate-x-1/2 rounded-full blur-3xl"
         />
         <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           {t("title")}
@@ -21,7 +21,11 @@ export function CTA() {
           {t("description")}
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg">
+          <Button
+            asChild
+            className="bg-accent-pink text-white hover:bg-accent-pink/90"
+            size="lg"
+          >
             <Link to={href("/register")}>
               {t("buttons.primary")}
               <ArrowRightIcon />

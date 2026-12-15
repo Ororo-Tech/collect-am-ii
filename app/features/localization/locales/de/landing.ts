@@ -1,4 +1,74 @@
 export default {
+  assistant: {
+    description:
+      "Frag CollectAm in ganz normalen Worten. Es liest deine Buchungen, Kunden und Preise, entwirft die Dokumente und richtet Dinge ein — du behältst die Kontrolle, und nichts geht raus, bevor du es sagst.",
+    eyebrow: "Der Assistent",
+    mock: {
+      ask: "Entwirf Adaezes Buchung",
+      draftCustomer: "Adaeze Okafor · Buchung Eventlocation",
+      draftTitle: "Rechnung INV-0042",
+      edit: "Bearbeiten",
+      reply:
+        "Ich habe aus dem Paket und den Extras der Buchung eine Rechnung entworfen. Prüfe und sende sie, wenn du bereit bist.",
+      review: "Prüfen & senden",
+      title: "Frag CollectAm",
+    },
+    points: {
+      answer: {
+        description:
+          "Frag, was fällig ist, wer noch nicht gezahlt hat oder was ein Kunde bestellt hat, und bekomm eine klare Antwort.",
+        title: "Antworten zu deinen Deals",
+      },
+      build: {
+        description:
+          "Es baut Buchungsformulare, Workflows und deinen Briefkopf aus einem Satz, damit du es nicht musst.",
+        title: "Erledigt den Papierkram",
+      },
+      draft: {
+        description:
+          "„Entwirf Adaezes Buchung“, und es erstellt das Angebot oder die Rechnung aus deinen Preisen, bereit zum Senden.",
+        title: "Entwirft deine Dokumente",
+      },
+    },
+    title: "Ein Assistent, der dein Geschäft kennt",
+  },
+  bookingForms: {
+    description:
+      "Baue ein Buchungsformular in CollectAm — deine Fragen, deine Preise, dein Look. Teile einen Link auf Instagram, WhatsApp oder als QR-Code, und jede Antwort kommt bepreist und bereit, ein Deal zu werden.",
+    eyebrow: "Buchungsformulare",
+    mock: {
+      business: "Eko Hall",
+      date: "Wähle dein Datum",
+      link: "/book/eko-hall",
+      optionOff: "Premium-Paket",
+      optionOn: "Standard-Paket",
+      question: "Welches Paket möchtest du?",
+      responseItem: "Standard-Paket",
+      responseName: "Adaeze Okafor",
+      responseNew: "Neu",
+      responsePriced: "Automatisch bepreist",
+      responseTotal: "Gesamt",
+      send: "Buchung senden",
+    },
+    points: {
+      availability: {
+        description:
+          "Lege fest, wie viele Buchungen ein Tag aufnimmt, und sperre Tage. Volle Tage sind nicht wählbar.",
+        title: "Nur deine freien Tage",
+      },
+      priced: {
+        description:
+          "Verknüpfe Optionen mit deinen Produkten, und jede Antwort kommt bepreist — kein Angebot von Grund auf.",
+        title: "Bepreist beim Ausfüllen",
+      },
+      share: {
+        description:
+          "Ein Link, ein QR-Code oder ein WhatsApp-Share. Kunden antworten am Handy, ganz ohne Konto.",
+        title: "Teile es überall",
+      },
+    },
+    title: "Buchungen über einen einzigen Link",
+  },
   cta: {
     buttons: {
       primary: "Kostenlos starten",
@@ -6,7 +76,7 @@ export default {
     },
     description:
       "Richte deinen ersten Workflow in wenigen Minuten ein. Ohne Kreditkarte, und deine Kunden brauchen nie ein Konto.",
-    title: "Dein nächster Deal kann von selbst laufen",
+    title: "Dein nächster Verkauf kann von selbst laufen",
   },
   dealRoom: {
     description:
@@ -54,6 +124,16 @@ export default {
     items: [
       {
         answer:
+          "In ganz normalen Worten. Bitte ihn, eine Buchung zu entwerfen, zu sagen, was fällig ist oder wer noch nicht gezahlt hat, oder ein Formular oder einen Workflow zu bauen. Er liest deine eigenen Buchungen, Kunden und Preise, handelt nur anhand strukturierter Angaben, nie anhand von Freitext, und nichts wird gesendet, bevor du bestätigst.",
+        question: "Was kann der KI-Assistent?",
+      },
+      {
+        answer:
+          "Baue ein Buchungsformular mit deinen Fragen und Preisen, veröffentliche es und teile den Link oder seinen QR-Code. Antworten kommen bepreist in dein Postfach, und ein Formular kann den Deal entwerfen oder von selbst starten.",
+        question: "Wie funktionieren Buchungsformulare?",
+      },
+      {
+        answer:
           "Nein. Jeder Deal hat einen eigenen privaten Link. Dein Kunde öffnet ihn, um Dokumente zu lesen, anzunehmen, zu verhandeln, zu bezahlen und Belege herunterzuladen, ganz ohne Konto oder Passwort.",
         question: "Brauchen meine Kunden ein Konto?",
       },
@@ -67,36 +147,16 @@ export default {
           "Wähle einen fertigen Workflow für deine Branche und passe ihn an, oder baue deinen eigenen aus Dokumenten, Zahlungen, Belegen und Kautionserstattungen. Bearbeite ihn als Liste oder auf einer Arbeitsfläche.",
         question: "Was ist ein Workflow?",
       },
-      {
-        answer:
-          "Füge die Kaution als Position zu deinem Angebot oder deiner Rechnung hinzu. Nach der Buchung listest du auf, was du einbehältst, mit Fotos oder Videos als Nachweis. Dein Kunde gibt das Konto für die Erstattung an, du überweist, und er bekommt in jedem Fall eine E-Mail.",
-        question: "Wie funktionieren Kautionen?",
-      },
-      {
-        answer:
-          "Ja. Lade Teammitglieder als Inhaber, Admins oder Mitglieder ein. Alle in der Organisation sehen dieselben Deals, Kunden und Produkte.",
-        question: "Kann mein Team gemeinsam an Deals arbeiten?",
-      },
-      {
-        answer:
-          "Deals lassen sich in 30 Währungen abrechnen, darunter Naira, Cedi, Schilling, Rand, Dollar, Pfund und Euro. Jedes Produkt hat einen eigenen Preis pro Währung.",
-        question: "In welchen Währungen kann ich abrechnen?",
-      },
     ],
     title: "Fragen und Antworten",
   },
   features: {
-    eyebrow: "Alles rund um den Deal",
+    eyebrow: "Alles rund um den Verkauf",
     items: {
       caution: {
         description:
           "Halte eine erstattbare Kaution, ziehe Schäden mit Foto- und Videonachweis ab und erstatte auf das Konto, das dein Kunde angibt.",
         title: "Kautionen und Erstattungen",
-      },
-      currencies: {
-        description:
-          "Rechne in Naira, Dollar, Pfund und 27 weiteren Währungen ab, mit Preisen pro Währung.",
-        title: "30 Währungen",
       },
       dashboard: {
         description:
@@ -132,7 +192,6 @@ export default {
     title: "Um den Rest ist schon gesorgt",
   },
   footer: {
-    nav: "Fußzeile",
     copyright: "© {{year}} CollectAm. Alle Rechte vorbehalten.",
     links: {
       documentation: "Dokumentation",
@@ -140,18 +199,20 @@ export default {
       privacy: "Datenschutz",
       terms: "AGB",
     },
+    nav: "Fußzeile",
     social: {
       github: "Github",
       linkedin: "LinkedIn",
       twitter: "X, ehemals Twitter",
     },
     tagline:
-      "Angebote, Rechnungen, Zahlungen und Belege, die von selbst laufen.",
+      "Buchungen, Angebote, Rechnungen, Zahlungen und Belege, die von selbst laufen.",
   },
   header: {
-    mainNav: "Hauptnavigation",
     login: "Anmelden",
+    mainNav: "Hauptnavigation",
     navLinks: {
+      assistant: "Assistent",
       documentation: "Doku",
       features: "Funktionen",
       howItWorks: "So funktioniert's",
@@ -161,50 +222,46 @@ export default {
     register: "Loslegen",
   },
   hero: {
-    badge: "Workflows, Deal-Räume und Online-Zahlungen",
+    badge: "Verkaufsautomatisierung mit KI-Assistent",
     cta: {
       primary: "Kostenlos starten",
       secondary: "So funktioniert's",
     },
     description:
-      "CollectAm führt jeden Verkauf durch deinen eigenen Workflow. Angebote, Rechnungen, Zahlungen und Belege gehen von selbst raus, und dein Kunde nimmt an, verhandelt und bezahlt über einen Link.",
+      "CollectAm führt jeden Verkauf durch deinen eigenen Workflow — Buchungsformulare, Angebote, Rechnungen, Zahlungen und Belege gehen von selbst raus. Ein KI-Assistent entwirft und antwortet für dich, du prüfst nur und wirst bezahlt.",
     mock: {
-      amountDue: "{{amount}} fällig",
+      assistantName: "Frag CollectAm",
+      assistantPrompt: "Entwirf Adaezes Buchung",
       customer: "Adaeze Okafor",
-      dealTitle: "Saalbuchung, 14. Dezember",
+      dealTitle: "Saalbuchung · 14. Dezember",
+      draftDoc: "Rechnung INV-0042",
+      draftReady: "Bereit zum Senden",
       open: "Offen",
-      payNow: "{{amount}} bezahlen",
-      paymentMethods: "Karte oder Überweisung",
-      shareLink: "Deal-Link an Adaeze gesendet",
-      roomBusiness: "Eko Hall",
-      roomLabel: "Fälliger Betrag",
+      paid: "{{amount}} bezahlt",
+      paidNote: "Beleg automatisch gesendet",
+      states: {
+        accepted: "Angenommen",
+        automatic: "Wird automatisch gesendet",
+        sent: "Gesendet",
+      },
       steps: {
         invoice: "Buchungsrechnung",
         payment: "Zahlung",
         quote: "Angebot",
         receipt: "Beleg",
-        refund: "Kautionserstattung",
       },
-      states: {
-        accepted: "Angenommen",
-        afterEvent: "Nach der Veranstaltung",
-        automatic: "Wird automatisch gesendet",
-        sent: "Gesendet",
-      },
-      toast: "Adaeze hat das Angebot angenommen",
-      toastTime: "Gerade eben",
       workflow: "Buchung Eventlocation",
     },
     note: "Kostenlos starten. Ohne Kreditkarte.",
-    title: "Vom Angebot zur Zahlung, <1>ohne Hinterherlaufen</1>",
+    title: "Aus Anfragen wird Bezahltes, <1>ohne den Papierkram.</1>",
   },
   howItWorks: {
     eyebrow: "So funktioniert's",
     steps: {
       deal: {
         description:
-          "Wähle den Kunden, füge Produkte oder eigene Positionen hinzu, und das erste Dokument ist bereit zum Prüfen und Senden.",
-        title: "Deal starten",
+          "Wähle einen Kunden und füge Produkte hinzu, oder lass ein Buchungsformular ihn starten. Das erste Dokument ist bereit zum Prüfen und Senden.",
+        title: "Deal starten, oder ein Formular",
       },
       run: {
         description:
@@ -217,7 +274,7 @@ export default {
         title: "Abbilden, wie du verkaufst",
       },
     },
-    title: "Einmal einrichten. Jeder Deal folgt.",
+    title: "Einmal einrichten. Jeder Verkauf folgt.",
   },
   trades: {
     items: {

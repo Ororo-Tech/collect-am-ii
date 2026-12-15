@@ -1,4 +1,74 @@
 export default {
+  assistant: {
+    description:
+      "Ask CollectAm in plain words. It reads your bookings, customers and prices, drafts the documents and sets things up — you stay in control, and nothing goes out until you say so.",
+    eyebrow: "The assistant",
+    mock: {
+      ask: "Draft Adaeze's booking",
+      draftCustomer: "Adaeze Okafor · Event booking",
+      draftTitle: "Invoice INV-0042",
+      edit: "Edit",
+      reply:
+        "I've drafted an invoice from the booking's package and extras. Review and send when you're ready.",
+      review: "Review & send",
+      title: "Ask CollectAm",
+    },
+    points: {
+      answer: {
+        description:
+          "Ask what's due, who hasn't paid or what a customer ordered, and get a straight answer.",
+        title: "Answers about your deals",
+      },
+      build: {
+        description:
+          "It builds booking forms, workflows and your letterhead from a sentence, so you don't have to.",
+        title: "Sets up the busywork",
+      },
+      draft: {
+        description:
+          "“Draft Adaeze's booking” and it prepares the quote or invoice from your prices, ready to send.",
+        title: "Drafts your documents",
+      },
+    },
+    title: "An assistant that knows your business",
+  },
+  bookingForms: {
+    description:
+      "Build a booking form in CollectAm — your questions, your prices, your branding. Share one link on Instagram, WhatsApp or a QR code, and every response arrives priced and ready to become a deal.",
+    eyebrow: "Booking forms",
+    mock: {
+      business: "Eko Hall",
+      date: "Choose your date",
+      link: "/book/eko-hall",
+      optionOff: "Premium package",
+      optionOn: "Standard package",
+      question: "Which package would you like?",
+      responseItem: "Standard package",
+      responseName: "Adaeze Okafor",
+      responseNew: "New",
+      responsePriced: "Priced automatically",
+      responseTotal: "Total",
+      send: "Send booking",
+    },
+    points: {
+      availability: {
+        description:
+          "Set how many bookings a day can take and block dates. Full days can't be picked.",
+        title: "Only your free dates",
+      },
+      priced: {
+        description:
+          "Link options to your products and every response comes in costed — no quoting from scratch.",
+        title: "Priced as they answer",
+      },
+      share: {
+        description:
+          "A link, a QR code or a WhatsApp share. Customers answer on their phone, with no account.",
+        title: "Share it anywhere",
+      },
+    },
+    title: "Take bookings from a single link",
+  },
   cta: {
     buttons: {
       primary: "Get started free",
@@ -6,7 +76,7 @@ export default {
     },
     description:
       "Set up your first workflow in minutes. No card needed, and your customers never need an account.",
-    title: "Your next deal can run itself",
+    title: "Your next sale can run itself",
   },
   dealRoom: {
     description:
@@ -54,6 +124,16 @@ export default {
     items: [
       {
         answer:
+          "In plain words. Ask it to draft a booking, say what's due or who hasn't paid, or to build a form or workflow. It reads your own bookings, customers and prices and only acts on structured details, never free text, and nothing is sent until you confirm.",
+        question: "What can the AI assistant do?",
+      },
+      {
+        answer:
+          "Build a booking form with your questions and prices, publish it, and share the link or its QR code. Responses arrive priced in your inbox, and a form can draft the deal or start it on its own.",
+        question: "How do booking forms work?",
+      },
+      {
+        answer:
           "No. Each deal has its own private link. Your customer opens it to read documents, accept, negotiate, pay and download receipts, with no account or password.",
         question: "Do my customers need an account?",
       },
@@ -67,36 +147,16 @@ export default {
           "Pick one of the ready-made workflows for your trade and adjust it, or build your own from documents, payments, receipts and caution refunds. Edit it as a list of steps or on a canvas.",
         question: "What is a workflow?",
       },
-      {
-        answer:
-          "Add the caution as a line on your quote or invoice. After the booking, list anything you're keeping with photos or videos as proof. Your customer gives the account for the refund, you send it, and they get an email either way.",
-        question: "How do caution fees work?",
-      },
-      {
-        answer:
-          "Yes. Invite teammates as owners, admins or members. Everyone in the organization sees the same deals, customers and products.",
-        question: "Can my team work on deals together?",
-      },
-      {
-        answer:
-          "Deals can be priced in 30 currencies, including naira, cedi, shilling, rand, dollars, pounds and euros. Each product keeps its own price per currency.",
-        question: "Which currencies can I bill in?",
-      },
     ],
     title: "Questions, answered",
   },
   features: {
-    eyebrow: "Everything around the deal",
+    eyebrow: "Everything around the sale",
     items: {
       caution: {
         description:
           "Hold a refundable caution, deduct for damage with photo and video proof, and refund to the account your customer gives.",
         title: "Caution fees and refunds",
-      },
-      currencies: {
-        description:
-          "Bill in naira, dollars, pounds and 27 other currencies, with prices saved per currency.",
-        title: "30 currencies",
       },
       dashboard: {
         description:
@@ -132,7 +192,6 @@ export default {
     title: "The rest is already taken care of",
   },
   footer: {
-    nav: "Footer",
     copyright: "© {{year}} CollectAm. All rights reserved.",
     links: {
       documentation: "Documentation",
@@ -140,17 +199,20 @@ export default {
       privacy: "Privacy",
       terms: "Terms",
     },
+    nav: "Footer",
     social: {
       github: "Github",
       linkedin: "LinkedIn",
       twitter: "X formerly known as Twitter",
     },
-    tagline: "Quotes, invoices, payments and receipts that run themselves.",
+    tagline:
+      "Bookings, quotes, invoices, payments and receipts that run themselves.",
   },
   header: {
-    mainNav: "Main",
     login: "Log in",
+    mainNav: "Main",
     navLinks: {
+      assistant: "Assistant",
       documentation: "Docs",
       features: "Features",
       howItWorks: "How it works",
@@ -160,50 +222,46 @@ export default {
     register: "Get started",
   },
   hero: {
-    badge: "Workflows, deal rooms and online payments",
+    badge: "Sales automation with an AI assistant",
     cta: {
       primary: "Get started free",
       secondary: "See how it works",
     },
     description:
-      "CollectAm runs every sale through your own workflow. Quotes, invoices, payments and receipts go out on their own, and your customer accepts, negotiates and pays from one link.",
+      "CollectAm runs every sale through your own workflow — booking forms, quotes, invoices, payments and receipts go out on their own. An AI assistant drafts and answers for you, so you just review and get paid.",
     mock: {
-      amountDue: "{{amount}} due",
+      assistantName: "Ask CollectAm",
+      assistantPrompt: "Draft Adaeze's booking",
       customer: "Adaeze Okafor",
-      dealTitle: "Hall booking, 14 December",
+      dealTitle: "Hall booking · 14 December",
+      draftDoc: "Invoice INV-0042",
+      draftReady: "Ready to send",
       open: "Open",
-      payNow: "Pay {{amount}}",
-      paymentMethods: "Card or bank transfer",
-      shareLink: "Deal link sent to Adaeze",
-      roomBusiness: "Eko Hall",
-      roomLabel: "Amount due",
+      paid: "{{amount}} paid",
+      paidNote: "Receipt sent automatically",
+      states: {
+        accepted: "Accepted",
+        automatic: "Sent automatically",
+        sent: "Sent",
+      },
       steps: {
         invoice: "Booking invoice",
         payment: "Payment",
         quote: "Quote",
         receipt: "Receipt",
-        refund: "Caution refund",
       },
-      states: {
-        accepted: "Accepted",
-        afterEvent: "After the event",
-        automatic: "Sent automatically",
-        sent: "Sent",
-      },
-      toast: "Adaeze accepted the quote",
-      toastTime: "Just now",
-      workflow: "Event centre booking",
+      workflow: "Event booking",
     },
     note: "Free to start. No card needed.",
-    title: "From quote to paid, <1>without the chasing</1>",
+    title: "Turn enquiries into paid, <1>without the admin.</1>",
   },
   howItWorks: {
     eyebrow: "How it works",
     steps: {
       deal: {
         description:
-          "Pick the customer, add products or custom lines, and the first document is ready to check and send.",
-        title: "Start a deal",
+          "Pick a customer and add products, or let a booking form start it for you. The first document is ready to check and send.",
+        title: "Start a deal, or let a form",
       },
       run: {
         description:
@@ -216,7 +274,7 @@ export default {
         title: "Map how you sell",
       },
     },
-    title: "Set it up once. Every deal follows it.",
+    title: "Set it up once. Every sale follows it.",
   },
   trades: {
     items: {

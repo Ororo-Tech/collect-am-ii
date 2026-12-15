@@ -1,5 +1,4 @@
 import {
-  CoinsIcon,
   HandCoinsIcon,
   HistoryIcon,
   LayoutDashboardIcon,
@@ -18,8 +17,7 @@ const FEATURES = [
   { icon: LayoutDashboardIcon, key: "dashboard", wide: true },
   { icon: PackageIcon, key: "products", wide: false },
   { icon: HistoryIcon, key: "timeline", wide: false },
-  { icon: UsersIcon, key: "team", wide: false },
-  { icon: CoinsIcon, key: "currencies", wide: false },
+  { icon: UsersIcon, key: "team", wide: true },
   { icon: PaletteIcon, key: "templates", wide: true },
   { icon: MailIcon, key: "emails", wide: true },
 ] as const satisfies ReadonlyArray<{
@@ -35,7 +33,7 @@ export function Features() {
     <section className="scroll-mt-20 py-24 sm:py-32" id="features">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-primary font-mono text-sm font-medium">
+          <p className="text-accent-pink font-mono text-sm font-medium">
             {t("eyebrow")}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
@@ -55,10 +53,10 @@ export function Features() {
               {feature.wide ? (
                 <feature.icon
                   aria-hidden="true"
-                  className="text-primary/5 absolute -right-6 -bottom-6 size-40"
+                  className="text-accent-pink/10 absolute -right-6 -bottom-6 size-40"
                 />
               ) : null}
-              <div className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-lg">
+              <div className="bg-accent-pink/10 text-accent-pink flex size-10 items-center justify-center rounded-lg">
                 <feature.icon aria-hidden="true" className="size-5" />
               </div>
               <h3 className="mt-5 font-semibold">

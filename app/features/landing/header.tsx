@@ -17,10 +17,10 @@ import {
 import { cn } from "~/lib/utils";
 
 const NAV_LINKS = [
-  { key: "features", to: "/#features" },
   { key: "howItWorks", to: "/#how-it-works" },
+  { key: "assistant", to: "/#assistant" },
+  { key: "features", to: "/#features" },
   { key: "pricing", to: "/pricing" },
-  { key: "documentation", to: "/docs" },
 ] as const;
 
 export function Header({ className, ...props }: ComponentProps<"header">) {
@@ -62,7 +62,11 @@ export function Header({ className, ...props }: ComponentProps<"header">) {
           >
             <Link to={href("/login")}>{t("login")}</Link>
           </Button>
-          <Button asChild size="sm">
+          <Button
+            asChild
+            className="bg-accent-pink text-white hover:bg-accent-pink/90"
+            size="sm"
+          >
             <Link to={href("/register")}>{t("register")}</Link>
           </Button>
           <ThemeToggle />
