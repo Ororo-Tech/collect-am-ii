@@ -10,7 +10,6 @@ import type { ComponentType, SVGProps } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { href, Link } from "react-router";
 
-import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { formatMoney } from "~/features/organizations/dashboard/dashboard-format";
 import { cn } from "~/lib/utils";
@@ -36,26 +35,32 @@ export function Hero() {
     <section className="relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 lg:pb-32">
       <div
         aria-hidden="true"
-        className="-z-10 absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[56px_56px] opacity-40 mask-[radial-gradient(ellipse_70%_55%_at_50%_0%,black,transparent)]"
+        className="-z-10 absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_14%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_14%,transparent)_1px,transparent_1px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_90%_75%_at_50%_0%,black_40%,transparent)]"
+      />
+      {/* Flat colour blocks with hard borders — neo-brutalist scenery. */}
+      <div
+        aria-hidden="true"
+        className="-z-10 absolute -top-16 -right-10 size-64 rotate-12 rounded-3xl border-2 border-foreground/70 bg-accent-pink/20"
       />
       <div
         aria-hidden="true"
-        className="-z-10 -translate-x-1/2 absolute -top-48 left-1/2 size-[42rem] rounded-full bg-accent-pink/10 blur-3xl"
+        className="-z-10 absolute top-44 -left-16 size-40 -rotate-6 rounded-3xl border-2 border-foreground/70 bg-accent-orange/20"
       />
 
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-[1fr_1.05fr]">
         <div className="text-center lg:text-left">
-          <Badge
-            className="mb-6 rounded-full border-accent-pink/25 bg-accent-pink/10 px-3 py-1 text-accent-pink"
-            variant="outline"
-          >
-            <SparklesIcon className="size-3.5" />
+          <span className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3.5 py-1.5 font-semibold text-sm shadow-[3px_3px_0_0_var(--foreground)]">
+            <SparklesIcon className="size-3.5 text-accent-pink" />
             {t("badge")}
-          </Badge>
+          </span>
 
-          <h1 className="text-balance font-semibold text-4xl tracking-tight sm:text-6xl">
+          <h1 className="text-balance font-extrabold text-4xl tracking-tight sm:text-6xl">
             <Trans
-              components={{ 1: <span className="text-accent-pink" /> }}
+              components={{
+                1: (
+                  <span className="-mx-1 -rotate-1 inline-block rounded-lg border-2 border-foreground bg-accent-pink px-2 text-white shadow-[3px_3px_0_0_var(--foreground)]" />
+                ),
+              }}
               i18nKey="hero.title"
               ns="landing"
             />
@@ -68,7 +73,7 @@ export function Hero() {
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Button
               asChild
-              className="bg-accent-pink text-white hover:bg-accent-pink/90"
+              className="border-2 border-foreground bg-accent-pink text-white shadow-[4px_4px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-accent-pink/90 hover:shadow-[2px_2px_0_0_var(--foreground)]"
               size="lg"
             >
               <Link to={href("/register")}>
@@ -76,7 +81,12 @@ export function Hero() {
                 <ArrowRightIcon />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button
+              asChild
+              className="border-2 border-foreground bg-card text-foreground shadow-[4px_4px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--foreground)]"
+              size="lg"
+              variant="outline"
+            >
               <Link to="/#how-it-works">{t("cta.secondary")}</Link>
             </Button>
           </div>
@@ -100,26 +110,30 @@ function HeroScene() {
       aria-hidden="true"
       className="relative mx-auto w-full max-w-xl pb-16 sm:pb-24 lg:pb-8"
     >
-      <div className="relative rounded-2xl border bg-card p-5 shadow-2xl shadow-black/5 sm:p-6 dark:shadow-black/40">
+      <div className="relative rounded-2xl border-2 border-foreground bg-card p-5 shadow-[8px_8px_0_0_var(--foreground)] sm:p-6">
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted font-semibold text-muted-foreground text-sm">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-accent-pink font-bold text-sm text-white">
             AO
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-medium">{t("dealTitle")}</p>
+            <p className="truncate font-semibold">{t("dealTitle")}</p>
             <p className="truncate text-muted-foreground text-sm">
               {t("customer")} · {t("workflow")}
             </p>
           </div>
-          <Badge variant="outline">{t("open")}</Badge>
+          <span className="rounded-full border-2 border-foreground px-2.5 py-0.5 font-semibold text-xs">
+            {t("open")}
+          </span>
         </div>
 
-        <ol className="mt-6 space-y-1">
+        <ol className="mt-6 space-y-2">
           {MOCK_STEPS.map((step) => (
             <li
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2.5",
-                step.state === "active" && "bg-muted/60",
+                "flex items-center gap-3 rounded-xl border-2 px-3 py-2.5",
+                step.state === "active"
+                  ? "border-foreground bg-accent-pink/10 shadow-[3px_3px_0_0_var(--foreground)]"
+                  : "border-transparent",
               )}
               key={step.key}
             >
@@ -136,7 +150,7 @@ function HeroScene() {
                 className={cn(
                   "flex-1 text-sm",
                   step.state === "pending" && "text-muted-foreground",
-                  step.state === "active" && "font-medium",
+                  step.state === "active" && "font-semibold",
                 )}
               >
                 {t(`steps.${step.key}`)}
@@ -145,7 +159,7 @@ function HeroScene() {
                 className={cn(
                   "text-xs",
                   step.state === "active"
-                    ? "font-medium text-accent-pink"
+                    ? "font-semibold text-accent-pink"
                     : "text-muted-foreground",
                 )}
               >
@@ -157,20 +171,20 @@ function HeroScene() {
       </div>
 
       {/* The assistant, drafting for a booking: AI as a co-star up front. */}
-      <div className="-right-2 -bottom-6 absolute w-72 rounded-xl border bg-card p-4 shadow-xl sm:-right-10 sm:-bottom-10 dark:shadow-black/40">
-        <div className="flex items-center gap-2 text-muted-foreground text-xs">
+      <div className="-right-2 -bottom-6 absolute w-72 rotate-2 rounded-xl border-2 border-foreground bg-card p-4 shadow-[6px_6px_0_0_var(--foreground)] sm:-right-10 sm:-bottom-10">
+        <div className="flex items-center gap-2 font-semibold text-muted-foreground text-xs">
           <SparklesIcon className="size-3.5 text-accent-pink" />
           {t("assistantName")}
         </div>
-        <div className="mt-3 ml-auto w-fit max-w-[80%] rounded-lg rounded-br-sm bg-foreground px-3 py-1.5 text-background text-xs">
+        <div className="mt-3 ml-auto w-fit max-w-[80%] rounded-lg rounded-br-sm border-2 border-foreground bg-foreground px-3 py-1.5 text-background text-xs">
           {t("assistantPrompt")}
         </div>
-        <div className="mt-2 rounded-lg border bg-surface-sunken p-3">
+        <div className="mt-2 rounded-lg border-2 border-foreground bg-surface-sunken p-3">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-xs">{t("draftDoc")}</span>
-            <span className="font-semibold text-xs">{money(234_500_000)}</span>
+            <span className="font-semibold text-xs">{t("draftDoc")}</span>
+            <span className="font-bold text-xs">{money(234_500_000)}</span>
           </div>
-          <div className="mt-2.5 flex items-center gap-1.5 font-medium text-[11px] text-positive-ink">
+          <div className="mt-2.5 flex items-center gap-1.5 font-semibold text-[11px] text-positive-ink">
             <CheckIcon className="size-3" strokeWidth={3} />
             {t("draftReady")}
           </div>
@@ -178,12 +192,12 @@ function HeroScene() {
       </div>
 
       {/* A payment landing by itself. */}
-      <div className="-left-2 -top-5 absolute hidden items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-xl sm:flex sm:-left-8 dark:shadow-black/40">
-        <span className="flex size-8 items-center justify-center rounded-full bg-positive-soft text-positive-ink">
+      <div className="-left-2 -top-5 absolute hidden -rotate-2 items-center gap-3 rounded-xl border-2 border-foreground bg-card px-4 py-3 shadow-[5px_5px_0_0_var(--foreground)] sm:flex sm:-left-8">
+        <span className="flex size-8 items-center justify-center rounded-full border-2 border-foreground bg-emerald-400 text-emerald-950">
           <CheckIcon className="size-4" strokeWidth={3} />
         </span>
         <div>
-          <p className="font-medium text-sm">
+          <p className="font-semibold text-sm">
             {t("paid", { amount: money(85_000_000) })}
           </p>
           <p className="text-muted-foreground text-xs">{t("paidNote")}</p>
@@ -196,7 +210,7 @@ function HeroScene() {
 function StepMarker({ state }: { state: StepState }) {
   if (state === "done") {
     return (
-      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-positive text-white">
+      <span className="flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-emerald-400 text-emerald-950">
         <CheckIcon className="size-3" strokeWidth={3} />
       </span>
     );
@@ -204,12 +218,12 @@ function StepMarker({ state }: { state: StepState }) {
   if (state === "active") {
     return (
       <span className="relative flex size-5 shrink-0 items-center justify-center">
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-pink/30 motion-reduce:animate-none" />
-        <span className="relative size-2.5 rounded-full bg-accent-pink" />
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-pink/40 motion-reduce:animate-none" />
+        <span className="relative size-3 rounded-full border-2 border-foreground bg-accent-pink" />
       </span>
     );
   }
   return (
-    <span className="size-5 shrink-0 rounded-full border-2 border-muted-foreground/30 border-dashed" />
+    <span className="size-5 shrink-0 rounded-full border-2 border-muted-foreground/40 border-dashed" />
   );
 }

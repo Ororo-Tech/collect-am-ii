@@ -29,7 +29,10 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
   const { t: tCommon } = useTranslation("translation");
 
   return (
-    <footer className={cn("border-t", className)} {...props}>
+    <footer
+      className={cn("border-foreground border-t-2", className)}
+      {...props}
+    >
       <div className="container mx-auto grid gap-10 px-4 py-12 md:grid-cols-[1fr_auto]">
         <div className="max-w-xs">
           <Link
@@ -58,7 +61,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
         </nav>
       </div>
 
-      <div className="container mx-auto flex flex-col items-center justify-between gap-4 border-t px-4 py-6 sm:flex-row">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-4 border-foreground border-t-2 px-4 py-6 sm:flex-row">
         <p className="text-muted-foreground text-xs">
           {t("copyright", { year: new Date().getFullYear() })}
         </p>
