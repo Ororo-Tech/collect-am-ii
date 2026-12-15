@@ -39,13 +39,6 @@ export const REGISTER_WITH_EMAIL_INTENT = registerIntents.registerWithEmail;
 export const REGISTER_WITH_GOOGLE_INTENT = registerIntents.registerWithGoogle;
 export const VERIFY_REGISTRATION_CODE_INTENT = registerIntents.verifyCode;
 
-const authCard =
-  "rounded-2xl border-2 border-foreground bg-card p-6 shadow-[8px_8px_0_0_var(--foreground)] sm:p-8";
-const primaryButton =
-  "border-2 border-foreground bg-accent-pink text-white shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-accent-pink/90 hover:shadow-[1px_1px_0_0_var(--foreground)]";
-const outlineButton =
-  "border-2 border-foreground bg-card text-foreground shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_0_var(--foreground)]";
-
 export async function loader({ request, context }: Route.LoaderArgs) {
   const i18n = getInstance(context);
   const linkData = await getInviteInfoForAuthRoutes(request);
@@ -109,10 +102,10 @@ export default function RegisterRoute({
   }
 
   return (
-    <FieldSet className={authCard} disabled={isSubmitting}>
+    <FieldSet disabled={isSubmitting}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-2xl font-medium">
             {inviteLinkInfo
               ? t("form.joinOrganization", {
                   organizationName: inviteLinkInfo.organizationName,
@@ -155,7 +148,6 @@ export default function RegisterRoute({
 
             <Field>
               <Button
-                className={primaryButton}
                 name="intent"
                 type="submit"
                 value={REGISTER_WITH_EMAIL_INTENT}
@@ -178,7 +170,6 @@ export default function RegisterRoute({
         <Form method="POST">
           <Field>
             <Button
-              className={outlineButton}
               name="intent"
               type="submit"
               value={REGISTER_WITH_GOOGLE_INTENT}

@@ -26,13 +26,6 @@ import { Spinner } from "~/components/ui/spinner";
 export const EMAIL_CODE_LENGTH = 6;
 const CODE_SLOTS = Array.from({ length: EMAIL_CODE_LENGTH }, (_, slot) => slot);
 
-const authCard =
-  "rounded-2xl border-2 border-foreground shadow-[8px_8px_0_0_var(--foreground)]";
-const primaryButton =
-  "w-full border-2 border-foreground bg-accent-pink text-white shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-accent-pink/90 hover:shadow-[1px_1px_0_0_var(--foreground)]";
-const outlineButton =
-  "w-full border-2 border-foreground bg-card text-foreground shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_0_var(--foreground)]";
-
 export type EmailCodeVerificationProps = {
   email: string;
   /** The `login` or `register` translation section. */
@@ -72,9 +65,9 @@ export function EmailCodeVerification({
   const codeField = fields.code;
 
   return (
-    <Card className={authCard}>
+    <Card>
       <CardHeader className="text-center">
-        <CardTitle className="text-xl font-bold">{t("cardTitle")}</CardTitle>
+        <CardTitle className="text-xl">{t("cardTitle")}</CardTitle>
 
         <CardDescription className="text-center">
           <Trans
@@ -127,7 +120,7 @@ export function EmailCodeVerification({
               </Field>
 
               <Button
-                className={primaryButton}
+                className="w-full"
                 name="intent"
                 type="submit"
                 value={verifyIntent}
@@ -157,7 +150,7 @@ export function EmailCodeVerification({
               <input name="email" type="hidden" value={email} />
 
               <Button
-                className={outlineButton}
+                className="w-full"
                 name="intent"
                 type="submit"
                 value={resendIntent}
