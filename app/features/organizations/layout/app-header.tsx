@@ -59,7 +59,7 @@ export function AppHeader({
   return (
     <header
       className={cn(
-        "bg-surface-sunken sticky top-0 z-20 flex h-(--header-height) shrink-0 items-center gap-2 border-b border-line transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)",
+        "bg-surface-sunken dark:bg-surface sticky top-0 z-20 flex h-(--header-height) shrink-0 items-center gap-2 border-b border-line transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)",
         // On desktop the panel sits in an 8px gutter. The header sticks inside
         // that gutter, carries its own border so the rounded top survives
         // once the panel scrolls away, and paints the gutter strip above it

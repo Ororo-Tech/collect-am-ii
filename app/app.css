@@ -105,14 +105,15 @@
 
 .dark {
   color-scheme: dark;
-  --surface: #121212;
-  --surface-panel: #1b1b1a;
-  --surface-sunken: #161615;
-  --surface-group: #20201f;
-  --surface-muted: #262625;
-  --surface-selected: #2e2e2c;
-  --line: #2f2f2d;
-  --line-soft: #262624;
+  --surface: #201f1e;
+  --surface-panel: #201f1e;
+  --surface-sunken: #1a1918;
+  --surface-group: #272624;
+  --surface-muted: #2c2b29;
+  --surface-selected: #333230;
+  --background: #141312;
+  --line: #343330;
+  --line-soft: #242321;
   --line-control: #3a3a38;
   --ink: #f2f2f0;
   --ink-secondary: #cfcfcc;
@@ -147,14 +148,15 @@
 .system {
   @media (prefers-color-scheme: dark) {
     color-scheme: dark;
-    --surface: #121212;
-    --surface-panel: #1b1b1a;
-    --surface-sunken: #161615;
-    --surface-group: #20201f;
-    --surface-muted: #262625;
-    --surface-selected: #2e2e2c;
-    --line: #2f2f2d;
-    --line-soft: #262624;
+    --surface: #201f1e;
+    --surface-panel: #201f1e;
+    --surface-sunken: #1a1918;
+    --surface-group: #272624;
+    --surface-muted: #2c2b29;
+    --surface-selected: #333230;
+    --background: #141312;
+    --line: #343330;
+    --line-soft: #242321;
     --line-control: #3a3a38;
     --ink: #f2f2f0;
     --ink-secondary: #cfcfcc;
