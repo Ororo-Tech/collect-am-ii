@@ -11,6 +11,7 @@ import {
   ARCHIVE_PRODUCT_INTENT,
   RESTORE_PRODUCT_INTENT,
 } from "../products-constants";
+import { StickyActionBar } from "~/components/sticky-action-bar";
 import {
   Accordion,
   AccordionContent,
@@ -169,35 +170,32 @@ export function ProductDetail({
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-
-        <div className="mt-auto flex flex-wrap gap-2">
-          <Button asChild className="flex-1">
-            <Link to={editTo}>
-              <PencilIcon aria-hidden="true" />
-              {t("edit")}
-            </Link>
-          </Button>
-          <statusFetcher.Form method="POST">
-            <input name="productId" type="hidden" value={product.id} />
-            <Button
-              disabled={statusFetcher.state !== "idle"}
-              name="intent"
-              type="submit"
-              value={
-                isArchived ? RESTORE_PRODUCT_INTENT : ARCHIVE_PRODUCT_INTENT
-              }
-              variant="outline"
-            >
-              {isArchived ? (
-                <ArchiveRestoreIcon aria-hidden="true" />
-              ) : (
-                <ArchiveIcon aria-hidden="true" />
-              )}
-              {isArchived ? t("restore") : t("archive")}
-            </Button>
-          </statusFetcher.Form>
-        </div>
       </div>
+      <StickyActionBar className="justify-end lg:col-span-2">
+        <Button asChild className="flex-1 sm:flex-none">
+          <Link to={editTo}>
+            <PencilIcon aria-hidden="true" />
+            {t("edit")}
+          </Link>
+        </Button>
+        <statusFetcher.Form method="POST">
+          <input name="productId" type="hidden" value={product.id} />
+          <Button
+            disabled={statusFetcher.state !== "idle"}
+            name="intent"
+            type="submit"
+            value={isArchived ? RESTORE_PRODUCT_INTENT : ARCHIVE_PRODUCT_INTENT}
+            variant="outline"
+          >
+            {isArchived ? (
+              <ArchiveRestoreIcon aria-hidden="true" />
+            ) : (
+              <ArchiveIcon aria-hidden="true" />
+            )}
+            {isArchived ? t("restore") : t("archive")}
+          </Button>
+        </statusFetcher.Form>
+      </StickyActionBar>
     </div>
   );
 }
