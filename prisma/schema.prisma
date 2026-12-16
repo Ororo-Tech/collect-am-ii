@@ -975,6 +975,9 @@ model AssistantConversation {
   /// Things that happened outside the chat (a draft sent or changed from its
   /// card) that the model hasn't been told yet. Added to the next message.
   pendingNotes   String[]                 @default([])
+  /// When the member deleted it. It disappears everywhere but still counts
+  /// towards the day's fair-use cap, so deleting chats doesn't reset it.
+  deletedAt      DateTime?
   messages       AssistantMessage[]
   pendingActions AssistantPendingAction[]
   usage          AssistantUsage[]

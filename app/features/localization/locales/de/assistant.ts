@@ -163,6 +163,15 @@ export default {
   },
   empty: {
     body: "Ich erstelle Angebote und Rechnungen als Entwurf, finde und lege Kunden und Produkte an und erkläre deine Workflows und Vorlagen. Du prüfst jeden Entwurf und sendest ihn selbst.",
+    contextHint: "Zu dem, was du gerade ansiehst",
+    hints: {
+      documents: "Durchsuche deine Preislisten und Richtlinien",
+      invoice: "Als Entwurf zum Prüfen und Senden",
+      owing: "Summen und wer überfällig ist",
+      quote: "Aus deinen Produkten bepreist",
+      receipt: "Ein PDF zum Herunterladen und Teilen",
+      templates: "Sieh deine Designs oder füge eines hinzu",
+    },
     contextSuggestions: {
       booking: "Angebot oder Rechnung für diese Antwort entwerfen",
       customer: "Diesem Kunden eine Rechnung stellen",
@@ -175,8 +184,8 @@ export default {
       owing: "Wer schuldet mir Geld?",
       invoice: "Einem Kunden eine Rechnung stellen",
       quote: "Einem Kunden ein Angebot machen",
+      receipt: "Eine Quittung für eine erhaltene Zahlung erstellen",
       templates: "Welche Vorlagen habe ich?",
-      workflows: "Erklär mir meine Workflows",
     },
     title: "Wobei kann ich helfen?",
   },
@@ -194,7 +203,22 @@ export default {
     unavailable:
       "Der Assistent antwortet gerade nicht. Versuch es gleich noch einmal.",
   },
+  delete: {
+    button: "Chat löschen",
+    cancel: "Behalten",
+    confirm: "Chat löschen",
+    description:
+      "„{{title}}“ wird aus deinen Chats entfernt. Dokumente und Verkäufe, die darin entstanden sind, bleiben erhalten.",
+    label: "Chat {{title}} löschen",
+    title: "Diesen Chat löschen?",
+  },
   history: {
+    groups: {
+      earlier: "Früher",
+      thisWeek: "Diese Woche",
+      today: "Heute",
+      yesterday: "Gestern",
+    },
     drawerDescription:
       "Starte einen neuen Chat, öffne einen früheren oder verwalte deine Referenzdateien.",
     empty: "Noch keine Chats.",

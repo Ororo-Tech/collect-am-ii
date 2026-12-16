@@ -105,6 +105,11 @@ export function AssistantPanel({
     [organizationSlug],
   );
 
+  const onConversationMissing = useCallback(() => {
+    setConversationId(null);
+    writeStored(organizationSlug, null);
+  }, [organizationSlug]);
+
   const startNewChat = () => {
     setPendingMessage(null);
     setConversationId(null);
@@ -161,6 +166,7 @@ export function AssistantPanel({
             conversationId={conversationId}
             initialMessage={pendingMessage}
             key={chatKey}
+            onConversationMissing={onConversationMissing}
             onConversationStarted={onConversationStarted}
             organizationSlug={organizationSlug}
             pageContext={pageContext}

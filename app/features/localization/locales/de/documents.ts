@@ -3,8 +3,30 @@ export default {
   tabs: {
     label: "Dokumente",
     templates: "Vorlagen",
+    issued: "Ausgestellt",
     letterhead: "Briefkopf",
     terms: "AGB",
+  },
+  issued: {
+    title: "Ausgestellte Dokumente",
+    pageTitle: "Ausgestellte Dokumente",
+    description:
+      "Rechnungen, Quittungen, Angebote und Kostenvoranschläge, die ohne Verkauf erstellt wurden, etwa vom Assistenten. Lade sie herunter oder kopiere einen Link zum Teilen.",
+    emptyTitle: "Noch keine ausgestellten Dokumente",
+    emptyDescription:
+      "Bitte den Assistenten um eine Rechnung oder Quittung, dann erscheint sie hier.",
+    askAssistant: "Den Assistenten fragen",
+    columns: {
+      customer: "Kunde",
+      date: "Datum",
+      document: "Dokument",
+      total: "Gesamt",
+    },
+    download: "Herunterladen",
+    copyLink: "Link kopieren",
+    copied: "Kopiert",
+    open: "Öffnen",
+    due: "Fällig am {{date}}",
   },
   templates: {
     description:

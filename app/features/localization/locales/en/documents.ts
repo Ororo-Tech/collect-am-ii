@@ -3,8 +3,30 @@ export default {
   tabs: {
     label: "Documents",
     templates: "Templates",
+    issued: "Issued",
     letterhead: "Letterhead",
     terms: "Terms & Conditions",
+  },
+  issued: {
+    title: "Issued documents",
+    pageTitle: "Issued documents",
+    description:
+      "Invoices, receipts, quotes and estimates made on their own, with no sale, such as ones the assistant made for you. Download them or copy a link to share.",
+    emptyTitle: "No issued documents yet",
+    emptyDescription:
+      "Ask the assistant for an invoice or a receipt and it will appear here.",
+    askAssistant: "Ask the assistant",
+    columns: {
+      customer: "Customer",
+      date: "Date",
+      document: "Document",
+      total: "Total",
+    },
+    download: "Download",
+    copyLink: "Copy link",
+    copied: "Copied",
+    open: "Open",
+    due: "Due {{date}}",
   },
   templates: {
     description:

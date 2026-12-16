@@ -3,9 +3,9 @@ import { href, Link } from "react-router";
 
 import { cn } from "~/lib/utils";
 
-export type DocumentsTab = "templates" | "letterhead" | "terms";
+export type DocumentsTab = "templates" | "issued" | "letterhead" | "terms";
 
-/** Templates, Letterhead and Terms & Conditions: the three parts of Documents. */
+/** Templates, Issued, Letterhead and Terms & Conditions: the parts of Documents. */
 export function DocumentsTabs({
   current,
   organizationSlug,
@@ -18,6 +18,12 @@ export function DocumentsTabs({
     {
       id: "templates",
       to: href("/organizations/:organizationSlug/documents", {
+        organizationSlug,
+      }),
+    },
+    {
+      id: "issued",
+      to: href("/organizations/:organizationSlug/documents/issued", {
         organizationSlug,
       }),
     },

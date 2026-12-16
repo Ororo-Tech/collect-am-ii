@@ -157,6 +157,15 @@ export default {
   },
   empty: {
     body: "I can draft quotes and invoices, find and add customers and products, and explain your workflows and templates. You check every draft and send it yourself.",
+    contextHint: "About what you're looking at",
+    hints: {
+      documents: "Search your price lists and policies",
+      invoice: "Drafted for you to check and send",
+      owing: "Totals and who is overdue",
+      quote: "Priced from your products",
+      receipt: "A PDF to download and share",
+      templates: "See your designs or add one",
+    },
     contextSuggestions: {
       booking: "Draft the quote or invoice for this response",
       customer: "Invoice this customer",
@@ -169,8 +178,8 @@ export default {
       owing: "Who owes me money?",
       invoice: "Invoice a customer",
       quote: "Quote a customer",
+      receipt: "Make a receipt for a payment I received",
       templates: "Which templates do I have?",
-      workflows: "Explain my workflows",
     },
     title: "What can I help with?",
   },
@@ -186,7 +195,22 @@ export default {
     unavailable:
       "The assistant isn't responding right now. Try again in a moment.",
   },
+  delete: {
+    button: "Delete chat",
+    cancel: "Keep it",
+    confirm: "Delete chat",
+    description:
+      "“{{title}}” will be removed from your chats. Documents and sales it made stay where they are.",
+    label: "Delete chat {{title}}",
+    title: "Delete this chat?",
+  },
   history: {
+    groups: {
+      earlier: "Earlier",
+      thisWeek: "This week",
+      today: "Today",
+      yesterday: "Yesterday",
+    },
     drawerDescription:
       "Start a new chat, open a past one, or manage your reference files.",
     empty: "No chats yet.",
