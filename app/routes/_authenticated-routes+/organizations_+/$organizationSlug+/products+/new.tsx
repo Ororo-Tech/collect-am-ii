@@ -50,7 +50,7 @@ export default function NewProductRoute({
   const navigation = useNavigation();
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
       <header className="space-y-1">
         <h1 className="font-medium text-2xl tracking-tight">{t("newTitle")}</h1>
         <p className="text-muted-foreground">{t("newDescription")}</p>

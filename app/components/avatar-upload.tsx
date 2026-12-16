@@ -127,7 +127,8 @@ export function AvatarUploadPreviewImage({
 }: ComponentProps<typeof AvatarPrimitive.Image>) {
   const { previewUrl } = useAvatarUpload();
 
-  return <AvatarImage src={previewUrl} {...props} />;
+  // A freshly picked file wins; otherwise show the image already saved.
+  return <AvatarImage src={previewUrl || src} {...props} />;
 }
 
 export function AvatarUploadInput({

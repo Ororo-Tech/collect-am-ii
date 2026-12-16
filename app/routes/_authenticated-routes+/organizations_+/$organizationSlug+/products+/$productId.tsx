@@ -1,13 +1,14 @@
 import type { SubmissionResult } from "@conform-to/react/future";
-import { ArchiveIcon, ArchiveRestoreIcon } from "lucide-react";
+import { ArchiveIcon, ArchiveRestoreIcon, ChevronLeftIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { data, href, useFetcher, useNavigation } from "react-router";
+import { data, href, Link, useFetcher, useNavigation } from "react-router";
 
 import type { Route } from "./+types/$productId";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { getInstance } from "~/features/localization/i18next-middleware.server";
 import { organizationMembershipContext } from "~/features/organizations/organizations-middleware.server";
+import { ProductDetail } from "~/features/products/components/product-detail";
 import { ProductForm } from "~/features/products/components/product-form";
 import {
   saveProductAction,
@@ -26,9 +27,10 @@ import { retrieveProductFromDatabaseById } from "~/features/products/products-mo
 import { getPageTitle } from "~/utils/get-page-title.server";
 import { notFound } from "~/utils/http-responses.server";
 
-export async function loader({ params, context }: Route.LoaderArgs) {
+export async function loader({ params, context, request }: Route.LoaderArgs) {
   const { organization, headers } = context.get(organizationMembershipContext);
   const i18n = getInstance(context);
+  const isEditing = new URL(request.url).searchParams.get("edit") === "1";
 
   const product = await retrieveProductFromDatabaseById({
     organizationId: organization.id,
@@ -47,7 +49,11 @@ export async function loader({ params, context }: Route.LoaderArgs) {
           productId: product.id,
         }),
       },
-      pageTitle: getPageTitle(i18n.t.bind(i18n), "products:editPageTitle"),
+      isEditing,
+      pageTitle: getPageTitle(
+        i18n.t.bind(i18n),
+        isEditing ? "products:editPageTitle" : "products:detailPageTitle",
+      ),
       product,
     },
     { headers },
@@ -75,14 +81,52 @@ export default function EditProductRoute({
   const { t } = useTranslation("products");
   const navigation = useNavigation();
   const statusFetcher = useFetcher();
-  const { product } = loaderData;
+  const { product, isEditing } = loaderData;
   const isArchived = product.archivedAt !== null;
   const isSaving =
     navigation.state === "submitting" &&
     navigation.formData?.get("intent") === SAVE_PRODUCT_INTENT;
 
+  if (!isEditing) {
+    return (
+      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
+        <Button asChild className="-ml-2 self-start" size="sm" variant="ghost">
+          <Link
+            to={href("/organizations/:organizationSlug/products", {
+              organizationSlug: params.organizationSlug,
+            })}
+          >
+            <ChevronLeftIcon aria-hidden="true" />
+            {t("detail.back")}
+          </Link>
+        </Button>
+        <ProductDetail
+          editTo={`${href(
+            "/organizations/:organizationSlug/products/:productId",
+            {
+              organizationSlug: params.organizationSlug,
+              productId: product.id,
+            },
+          )}?edit=1`}
+          product={product}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
+      <Button asChild className="-ml-2 self-start" size="sm" variant="ghost">
+        <Link
+          to={href("/organizations/:organizationSlug/products/:productId", {
+            organizationSlug: params.organizationSlug,
+            productId: product.id,
+          })}
+        >
+          <ChevronLeftIcon aria-hidden="true" />
+          {t("detail.backToDetails")}
+        </Link>
+      </Button>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
