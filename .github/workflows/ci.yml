@@ -1,16 +1,13 @@
 name: Pull Request
 
+# Checks run on pull requests only. Merging to dev deploys (see deploy.yml)
+# without running them again.
 on:
-  push:
-    branches:
-      - main
-      - dev
   pull_request: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Supersede stale PR runs, but never cancel a push run: it may be deploying.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -117,14 +114,6 @@ jobs:
 
       - name: ⚡ Run vitest
         run: npm run test -- --coverage
-
-  deploy:
-    name: 🚀 Deploy
-    # Pushes to dev deploy to https://collect-am.orololuwa.dev once the checks pass.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
-    needs: [lint, type-check, vitest]
-    uses: ./.github/workflows/deploy.yml
-    secrets: inherit
 
   # playwright-chrome:
   #   name: 🎭 Playwright Chrome
