@@ -5,21 +5,21 @@ export default {
       cancelled: "Das wurde abgebrochen.",
       changed:
         "Das hat sich geändert, nachdem die Karte angezeigt wurde. Frag den Assistenten noch einmal.",
-      dealClosed: "Der Deal ist abgeschlossen.",
-      dealNotFound: "Der Deal wurde nicht gefunden.",
+      dealClosed: "Der Verkauf ist abgeschlossen.",
+      dealNotFound: "Der Verkauf wurde nicht gefunden.",
       documentNotSent: "Dieses Dokument wurde noch nicht gesendet.",
       expired: "Das ist abgelaufen. Frag den Assistenten noch einmal.",
       generic: "Das hat nicht geklappt. Versuch es noch einmal.",
       inProgress: "Das wird bereits erledigt.",
       notFound: "Das wurde nicht gefunden.",
       notPaymentStep:
-        "Der Deal wartet nicht mehr auf diese Zahlung. Sieh auf der Deal-Seite nach.",
+        "Der Verkauf wartet nicht mehr auf diese Zahlung. Sieh auf der Verkaufsseite nach.",
     },
     notes: {
       cancelled: "Abgebrochen. Es wurde nichts geändert.",
       expired: "Das ist abgelaufen. Frag den Assistenten noch einmal.",
     },
-    openDeal: "Deal öffnen",
+    openDeal: "Verkauf öffnen",
     payment: {
       amount: "Betrag",
       confirm: "Zahlung erfassen",
@@ -90,7 +90,7 @@ export default {
       unavailable:
         "Kunde oder Workflow sind nicht mehr verfügbar. Bitte den Assistenten, den Entwurf neu zu erstellen.",
     },
-    openDeal: "Deal öffnen",
+    openDeal: "Verkauf öffnen",
     previewTitle: "Vorschau von {{title}}",
     quantity: "{{quantity}} × {{name}}",
     send: "An {{name}} senden",
@@ -163,10 +163,19 @@ export default {
   },
   empty: {
     body: "Ich erstelle Angebote und Rechnungen als Entwurf, finde und lege Kunden und Produkte an und erkläre deine Workflows und Vorlagen. Du prüfst jeden Entwurf und sendest ihn selbst.",
+    contextHint: "Zu dem, was du gerade ansiehst",
+    hints: {
+      documents: "Durchsuche deine Preislisten und Richtlinien",
+      invoice: "Als Entwurf zum Prüfen und Senden",
+      owing: "Summen und wer überfällig ist",
+      quote: "Aus deinen Produkten bepreist",
+      receipt: "Ein PDF zum Herunterladen und Teilen",
+      templates: "Sieh deine Designs oder füge eines hinzu",
+    },
     contextSuggestions: {
       booking: "Angebot oder Rechnung für diese Antwort entwerfen",
       customer: "Diesem Kunden eine Rechnung stellen",
-      deal: "Was ist bei diesem Deal los?",
+      deal: "Was ist bei diesem Verkauf los?",
       template: "Welche Workflows nutzen diese Vorlage?",
       workflow: "Erklär mir diesen Workflow",
     },
@@ -175,8 +184,8 @@ export default {
       owing: "Wer schuldet mir Geld?",
       invoice: "Einem Kunden eine Rechnung stellen",
       quote: "Einem Kunden ein Angebot machen",
+      receipt: "Eine Quittung für eine erhaltene Zahlung erstellen",
       templates: "Welche Vorlagen habe ich?",
-      workflows: "Erklär mir meine Workflows",
     },
     title: "Wobei kann ich helfen?",
   },
@@ -194,7 +203,22 @@ export default {
     unavailable:
       "Der Assistent antwortet gerade nicht. Versuch es gleich noch einmal.",
   },
+  delete: {
+    button: "Chat löschen",
+    cancel: "Behalten",
+    confirm: "Chat löschen",
+    description:
+      "„{{title}}“ wird aus deinen Chats entfernt. Dokumente und Verkäufe, die darin entstanden sind, bleiben erhalten.",
+    label: "Chat {{title}} löschen",
+    title: "Diesen Chat löschen?",
+  },
   history: {
+    groups: {
+      earlier: "Früher",
+      thisWeek: "Diese Woche",
+      today: "Heute",
+      yesterday: "Gestern",
+    },
     drawerDescription:
       "Starte einen neuen Chat, öffne einen früheren oder verwalte deine Referenzdateien.",
     empty: "Noch keine Chats.",
@@ -239,7 +263,7 @@ export default {
     template: {
       becomes: "{{name}} wird deine Standardvorlage für {{type}}.",
       confirm: "Als Standard festlegen",
-      done: "Erledigt. Neue Deals nutzen diese Vorlage, sofern ihr Schritt keine andere wählt.",
+      done: "Erledigt. Neue Verkäufe nutzen diese Vorlage, sofern ihr Schritt keine andere wählt.",
       open: "Dokumente öffnen",
       replaces:
         "{{name}} wird deine Standardvorlage für {{type}} statt {{replaces}}.",
@@ -293,9 +317,19 @@ export default {
     copyFallback: "Kopiere diesen Link:",
     copyLink: "Kundenlink kopieren",
     downloadPdf: "PDF herunterladen",
-    openDeal: "Deal öffnen",
+    openDeal: "Verkauf öffnen",
+  },
+  standalone: {
+    copied: "Link kopiert",
+    copyFallback: "Kopiere diesen Link:",
+    copyLink: "Link kopieren",
+    downloadPdf: "PDF herunterladen",
+    due: "Fällig",
+    hint: "Lade das PDF herunter oder kopiere den Link, um es selbst zu teilen. Es wurde nichts per E-Mail gesendet.",
+    total: "Gesamt",
   },
   tools: {
+    create_standalone_document: "Dokument wird erstellt",
     get_letterhead: "Briefkopf wird geprüft",
     read_logo_colors: "Farben des Logos werden gelesen",
     update_letterhead: "Briefkopf-Änderung wird vorbereitet",
@@ -312,8 +346,8 @@ export default {
     read_document: "Dokument wird gelesen",
     search_documents: "Dokumente werden durchsucht",
     set_default_template: "Standardvorlage wird vorbereitet",
-    get_deal: "Deal wird geöffnet",
-    list_deals: "Deals werden geprüft",
+    get_deal: "Verkauf wird geöffnet",
+    list_deals: "Verkäufe werden geprüft",
     record_payment: "Zahlung wird vorbereitet",
     resend_document: "Erneutes Senden wird vorbereitet",
     share_document: "Dokument wird geholt",

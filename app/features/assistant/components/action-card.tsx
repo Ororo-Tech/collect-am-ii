@@ -249,7 +249,7 @@ export function ActionCard({
         )}
         <Button asChild size="sm" variant="ghost">
           <Link
-            to={href("/organizations/:organizationSlug/deals/:dealId", {
+            to={href("/organizations/:organizationSlug/sales/:dealId", {
               dealId: card.dealId,
               organizationSlug,
             })}

@@ -11,6 +11,7 @@ import {
   percentChange,
   pickDashboardCurrency,
 } from "./dashboard-metrics";
+import { defaultCurrency } from "~/features/products/default-currency.server";
 import type { PaymentStatus, TemplateType } from "~/generated/client";
 import { prisma } from "~/utils/database.server";
 
@@ -29,35 +30,33 @@ export type DashboardActivity =
       pageName: string;
     }
   | { id: string; kind: "memberJoined"; timestamp: Date; member: string }
-  | { id: string; kind: "templateCreated"; timestamp: Date; name: string }
-  | { id: string; kind: "checkoutPageCreated"; timestamp: Date; name: string };
+  | { id: string; kind: "templateCreated"; timestamp: Date; name: string };
 
 /**
  * Whether the organization has done the steps the first-run checklist lists.
  */
 async function getSetupProgress(organizationId: string) {
-  const [templates, checkoutPages, payments, members, letterheads] =
-    await Promise.all([
-      prisma.template.count({ where: { organizationId } }),
-      prisma.checkoutPage.count({ where: { organizationId } }),
-      prisma.payment.count({
-        where: {
-          organizationId,
-          purpose: "sale",
-          status: { in: [...COLLECTED_STATUSES] },
-        },
-      }),
-      prisma.organizationMembership.count({
-        where: {
-          organizationId,
-          OR: [{ deactivatedAt: null }, { deactivatedAt: { gt: new Date() } }],
-        },
-      }),
-      prisma.letterhead.count({ where: { organizationId } }),
-    ]);
+  const [templates, sales, payments, members, letterheads] = await Promise.all([
+    prisma.template.count({ where: { organizationId } }),
+    prisma.deal.count({ where: { organizationId } }),
+    prisma.payment.count({
+      where: {
+        organizationId,
+        purpose: "sale",
+        status: { in: [...COLLECTED_STATUSES] },
+      },
+    }),
+    prisma.organizationMembership.count({
+      where: {
+        organizationId,
+        OR: [{ deactivatedAt: null }, { deactivatedAt: { gt: new Date() } }],
+      },
+    }),
+    prisma.letterhead.count({ where: { organizationId } }),
+  ]);
 
   return {
-    hasCheckoutPage: checkoutPages > 0,
+    hasSale: sales > 0,
     hasLetterhead: letterheads > 0,
     hasPayment: payments > 0,
     hasTeammates: members > 1,
@@ -78,7 +77,6 @@ async function getPaymentCurrencies(organizationId: string) {
 
 /** Whether a collected payment's receipt has gone out to the customer. */
 function isReceiptSent(payment: {
-  receipt: { sentAt: Date | null } | null;
   dealStep: {
     position: number;
     deal: {
@@ -89,14 +87,11 @@ function isReceiptSent(payment: {
     };
   } | null;
 }) {
-  if (payment.dealStep) {
-    const { position, deal } = payment.dealStep;
-    return Boolean(
-      deal.steps.find((step) => step.position === position + 1)?.document
-        ?.sentAt,
-    );
-  }
-  return Boolean(payment.receipt?.sentAt);
+  if (!payment.dealStep) return false;
+  const { position, deal } = payment.dealStep;
+  return Boolean(
+    deal.steps.find((step) => step.position === position + 1)?.document?.sentAt,
+  );
 }
 
 /**
@@ -140,8 +135,8 @@ async function getPaymentStats({
         createdAt: { gte: currentStart },
       },
     }),
-    // Checkout payments have a Receipt row; deal payments get theirs from
-    // the deal's receipt step that follows the payment step.
+    // A payment's receipt comes from the sale's receipt step that follows
+    // the payment step.
     prisma.payment.findMany({
       select: {
         dealStep: {
@@ -160,7 +155,6 @@ async function getPaymentStats({
             position: true,
           },
         },
-        receipt: { select: { sentAt: true } },
       },
       where: {
         ...inOrganization,
@@ -229,7 +223,6 @@ async function getRecentPayments(organizationId: string) {
     orderBy: { createdAt: "desc" },
     select: {
       amountMinor: true,
-      checkoutPage: { select: { id: true, name: true } },
       createdAt: true,
       currency: true,
       customerEmail: true,
@@ -242,19 +235,13 @@ async function getRecentPayments(organizationId: string) {
     take: RECENT_PAYMENTS,
     where: { organizationId, purpose: "sale" },
   });
-  return payments.map(({ checkoutPage, deal, ...payment }) => ({
+  return payments.map(({ deal, ...payment }) => ({
     ...payment,
     currency: payment.currency.toUpperCase(),
-    /** Where the payment came from: a checkout page or a deal. */
-    source: checkoutPage
-      ? {
-          id: checkoutPage.id,
-          kind: "checkoutPage" as const,
-          name: checkoutPage.name,
-        }
-      : deal
-        ? { id: deal.id, kind: "deal" as const, name: deal.title }
-        : null,
+    /** The sale the payment was for. */
+    source: deal
+      ? { id: deal.id, kind: "deal" as const, name: deal.title }
+      : null,
   }));
 }
 
@@ -409,12 +396,11 @@ async function getRecentActivity(
   now: Date,
 ): Promise<DashboardActivity[]> {
   const since = subDays(now, 30);
-  const [payments, members, templates, checkoutPages] = await Promise.all([
+  const [payments, members, templates] = await Promise.all([
     prisma.payment.findMany({
       orderBy: { createdAt: "desc" },
       select: {
         amountMinor: true,
-        checkoutPage: { select: { name: true } },
         createdAt: true,
         currency: true,
         customerEmail: true,
@@ -445,12 +431,6 @@ async function getRecentActivity(
       take: ACTIVITY_ITEMS,
       where: { createdAt: { gte: since }, organizationId },
     }),
-    prisma.checkoutPage.findMany({
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true, id: true, name: true },
-      take: ACTIVITY_ITEMS,
-      where: { createdAt: { gte: since }, organizationId },
-    }),
   ]);
 
   const activity: DashboardActivity[] = [
@@ -460,7 +440,7 @@ async function getRecentActivity(
       customer: payment.customerName || payment.customerEmail,
       id: `payment-${payment.id}`,
       kind: "payment" as const,
-      pageName: payment.checkoutPage?.name ?? payment.deal?.title ?? "",
+      pageName: payment.deal?.title ?? "",
       timestamp: payment.createdAt,
     })),
     ...members.map((membership) => ({
@@ -474,12 +454,6 @@ async function getRecentActivity(
       kind: "templateCreated" as const,
       name: template.name,
       timestamp: template.createdAt,
-    })),
-    ...checkoutPages.map((page) => ({
-      id: `checkout-page-${page.id}`,
-      kind: "checkoutPageCreated" as const,
-      name: page.name,
-      timestamp: page.createdAt,
     })),
   ];
 
@@ -502,15 +476,11 @@ export async function getDashboardData({
   requestedCurrency: string | null;
   now?: Date;
 }) {
-  const [setup, paymentCurrencies, defaultPage, organization] =
+  const [setup, paymentCurrencies, fallbackCurrency, organization] =
     await Promise.all([
       getSetupProgress(organizationId),
       getPaymentCurrencies(organizationId),
-      prisma.checkoutPage.findFirst({
-        orderBy: { createdAt: "asc" },
-        select: { defaultCurrency: true },
-        where: { organizationId },
-      }),
+      defaultCurrency(organizationId),
       prisma.organization.findUnique({
         select: { setupGuideDismissedAt: true },
         where: { id: organizationId },
@@ -518,15 +488,15 @@ export async function getDashboardData({
     ]);
 
   const currency = pickDashboardCurrency({
-    fallback: defaultPage?.defaultCurrency,
+    fallback: fallbackCurrency,
     paymentCurrencies,
     requested: requestedCurrency,
   });
 
-  // Until the first checkout page exists there's nothing to chart, so the
-  // page shows the setup guide, unless someone in the organization skipped it.
+  // Until the first sale exists there's nothing to chart, so the page shows
+  // the setup guide, unless someone in the organization skipped it.
   if (
-    !setup.hasCheckoutPage &&
+    !setup.hasSale &&
     !setup.hasPayment &&
     !organization?.setupGuideDismissedAt
   ) {

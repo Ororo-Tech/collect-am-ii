@@ -1,9 +1,16 @@
 import {
   AlertCircleIcon,
   ArrowUpIcon,
+  BookOpenIcon,
   CheckIcon,
+  FilePlus2Icon,
+  FileTextIcon,
+  LayoutTemplateIcon,
   Loader2Icon,
+  ReceiptTextIcon,
+  SparklesIcon,
   SquareIcon,
+  WalletIcon,
   XIcon,
 } from "lucide-react";
 import type { KeyboardEvent } from "react";
@@ -12,9 +19,11 @@ import { useTranslation } from "react-i18next";
 
 import type { PageContext, ToolStatus } from "../assistant-types";
 import { ActionCard } from "./action-card";
+import { ChatProse } from "./chat-prose";
 import { DocumentCard } from "./document-card";
 import { DraftCard } from "./draft-card";
 import { SetupCard } from "./setup-card";
+import { StandaloneDocumentCard } from "./standalone-document-card";
 import type { ChatEntry } from "./use-assistant-chat";
 import { useAssistantChat } from "./use-assistant-chat";
 import { Button } from "~/components/ui/button";
@@ -51,6 +60,7 @@ const KNOWN_TOOLS = [
   "search_documents",
   "search_products",
   "set_default_template",
+  "create_standalone_document",
   "share_document",
   "update_customer",
   "update_letterhead",
@@ -61,20 +71,35 @@ function isKnownTool(name: string): name is KnownTool {
   return (KNOWN_TOOLS as readonly string[]).includes(name);
 }
 
-function ToolLine({ name, status }: { name: string; status: ToolStatus }) {
+function ToolChip({ name, status }: { name: string; status: ToolStatus }) {
   const { t } = useTranslation("assistant", { keyPrefix: "tools" });
   const label = isKnownTool(name) ? t(name) : t("unknown");
   return (
-    <p className="text-muted-foreground flex items-center gap-2 text-xs">
+    <span
+      className={cn(
+        "bg-surface-sunken text-muted-foreground inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs",
+        status === "failed" && "border-destructive/40 text-destructive",
+      )}
+    >
       {status === "running" && (
-        <Loader2Icon aria-hidden="true" className="size-3.5 animate-spin" />
+        <Loader2Icon aria-hidden="true" className="size-3 animate-spin" />
       )}
-      {status === "done" && (
-        <CheckIcon aria-hidden="true" className="size-3.5" />
-      )}
-      {status === "failed" && <XIcon aria-hidden="true" className="size-3.5" />}
+      {status === "done" && <CheckIcon aria-hidden="true" className="size-3" />}
+      {status === "failed" && <XIcon aria-hidden="true" className="size-3" />}
       {status === "failed" ? t("failed", { label }) : label}
-    </p>
+    </span>
+  );
+}
+
+/** The mark beside the assistant's replies. */
+function AssistantMark() {
+  return (
+    <span
+      aria-hidden="true"
+      className="from-accent-orange to-accent-pink mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white"
+    >
+      <SparklesIcon className="size-3.5" />
+    </span>
   );
 }
 
@@ -88,6 +113,46 @@ function ErrorLine({ code, limit }: Extract<ChatEntry, { kind: "error" }>) {
   );
 }
 
+const SUGGESTIONS = [
+  { icon: FilePlus2Icon, key: "invoice" },
+  { icon: ReceiptTextIcon, key: "receipt" },
+  { icon: FileTextIcon, key: "quote" },
+  { icon: WalletIcon, key: "owing" },
+  { icon: LayoutTemplateIcon, key: "templates" },
+  { icon: BookOpenIcon, key: "documents" },
+] as const;
+
+type Block =
+  | {
+      kind: "tools";
+      entries: Extract<ChatEntry, { kind: "tool" }>[];
+      startsReply: boolean;
+    }
+  | { kind: "entry"; entry: ChatEntry; startsReply: boolean };
+
+function groupEntries(entries: ChatEntry[]): Block[] {
+  const blocks: Block[] = [];
+  let previousWasReply = false;
+  for (const entry of entries) {
+    if (entry.kind === "tool") {
+      const last = blocks.at(-1);
+      if (last?.kind === "tools") last.entries.push(entry);
+      else {
+        blocks.push({
+          entries: [entry],
+          kind: "tools",
+          startsReply: !previousWasReply,
+        });
+      }
+      previousWasReply = true;
+      continue;
+    }
+    blocks.push({ entry, kind: "entry", startsReply: !previousWasReply });
+    previousWasReply = entry.kind !== "user";
+  }
+  return blocks;
+}
+
 function EmptyState({
   pageContext,
   onPick,
@@ -97,33 +162,58 @@ function EmptyState({
 }) {
   const { t } = useTranslation("assistant", { keyPrefix: "empty" });
   const suggestions = [
-    ...(pageContext ? [t(`contextSuggestions.${pageContext.type}`)] : []),
-    t("suggestions.invoice"),
-    t("suggestions.owing"),
-    t("suggestions.quote"),
-    t("suggestions.documents"),
-    t("suggestions.templates"),
-    t("suggestions.workflows"),
+    ...(pageContext
+      ? [
+          {
+            hint: t("contextHint"),
+            icon: SparklesIcon,
+            text: t(`contextSuggestions.${pageContext.type}`),
+          },
+        ]
+      : []),
+    ...SUGGESTIONS.map(({ icon, key }) => ({
+      hint: t(`hints.${key}`),
+      icon,
+      text: t(`suggestions.${key}`),
+    })),
   ];
   return (
-    <div className="flex flex-col gap-4 py-6">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-base font-medium">{t("title")}</h2>
-        <p className="text-muted-foreground text-sm">{t("body")}</p>
+    <div className="m-auto flex w-full max-w-xl flex-col items-center gap-6 py-6 text-center">
+      <span
+        aria-hidden="true"
+        className="from-accent-orange to-accent-pink flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md"
+      >
+        <SparklesIcon className="size-7" />
+      </span>
+      <div className="flex flex-col gap-1.5">
+        <h2 className="text-xl font-semibold tracking-tight">{t("title")}</h2>
+        <p className="text-muted-foreground mx-auto max-w-md text-sm leading-relaxed">
+          {t("body")}
+        </p>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <ul className="grid w-full gap-2 text-left sm:grid-cols-2">
         {suggestions.map((suggestion) => (
-          <Button
-            key={suggestion}
-            onClick={() => onPick(suggestion)}
-            size="sm"
-            type="button"
-            variant="outline"
-          >
-            {suggestion}
-          </Button>
+          <li key={suggestion.text}>
+            <button
+              className="bg-card hover:bg-accent focus-visible:ring-ring/50 group flex h-full w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+              onClick={() => onPick(suggestion.text)}
+              type="button"
+            >
+              <span className="bg-surface-muted group-hover:bg-card text-ink-secondary flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors">
+                <suggestion.icon aria-hidden="true" className="size-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-medium">
+                  {suggestion.text}
+                </span>
+                <span className="text-muted-foreground block text-xs">
+                  {suggestion.hint}
+                </span>
+              </span>
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -139,6 +229,7 @@ export function AssistantChat({
   initialMessage,
   onConversationStarted,
   onTurnFinished,
+  onConversationMissing,
   className,
 }: {
   organizationSlug: string;
@@ -148,11 +239,13 @@ export function AssistantChat({
   initialMessage?: string | null;
   onConversationStarted?: (id: string) => void;
   onTurnFinished?: (conversationId: string) => void;
+  onConversationMissing?: () => void;
   className?: string;
 }) {
   const { t } = useTranslation("assistant");
   const chat = useAssistantChat({
     initialConversationId: conversationId,
+    onConversationMissing,
     onConversationStarted,
     onTurnFinished,
     organizationSlug,
@@ -197,6 +290,9 @@ export function AssistantChat({
     }
   };
 
+  // Tool lines in a row become one row of chips; a reply starts where the
+  // member last spoke.
+  const blocks = groupEntries(chat.entries);
   const waitingForFirstWords = chat.streaming && lastEntry?.kind === "user";
 
   return (
@@ -204,7 +300,7 @@ export function AssistantChat({
       <div
         aria-busy={chat.streaming}
         aria-live="polite"
-        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-5 sm:px-6"
       >
         {chat.entries.length === 0 && !chat.loadingHistory && (
           <EmptyState onPick={submit} pageContext={pageContext} />
@@ -215,12 +311,33 @@ export function AssistantChat({
             className="text-muted-foreground mx-auto size-5 animate-spin"
           />
         )}
-        {chat.entries.map((entry) => {
+        {blocks.map((block) => {
+          if (block.kind === "tools") {
+            return (
+              <div className="flex gap-3" key={block.entries[0]?.id}>
+                {block.startsReply ? (
+                  <AssistantMark />
+                ) : (
+                  <span className="w-7" />
+                )}
+                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-0.5">
+                  {block.entries.map((entry) => (
+                    <ToolChip
+                      key={entry.id}
+                      name={entry.name}
+                      status={entry.status}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          }
+          const { entry, startsReply } = block;
           switch (entry.kind) {
             case "user":
               return (
                 <p
-                  className="bg-primary text-primary-foreground max-w-[85%] self-end rounded-lg px-3 py-2 text-sm whitespace-pre-wrap"
+                  className="bg-primary text-primary-foreground max-w-[85%] self-end rounded-2xl rounded-br-md px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap shadow-xs"
                   key={entry.id}
                 >
                   {entry.text}
@@ -228,83 +345,100 @@ export function AssistantChat({
               );
             case "assistant":
               return (
-                <p
-                  className="max-w-full text-sm leading-relaxed whitespace-pre-wrap"
-                  key={entry.id}
-                >
-                  {entry.text}
-                </p>
-              );
-            case "tool":
-              return (
-                <ToolLine
-                  key={entry.id}
-                  name={entry.name}
-                  status={entry.status}
-                />
+                <div className="flex gap-3" key={entry.id}>
+                  {startsReply ? <AssistantMark /> : <span className="w-7" />}
+                  <div className="min-w-0 flex-1">
+                    <ChatProse text={entry.text} />
+                  </div>
+                </div>
               );
             case "draft":
               return (
-                <DraftCard
-                  card={entry.card}
-                  key={entry.id}
-                  onCardChange={(card) => chat.updateCard(entry.id, card)}
-                  organizationSlug={organizationSlug}
-                />
+                <div className="pl-10" key={entry.id}>
+                  <DraftCard
+                    card={entry.card}
+                    onCardChange={(card) => chat.updateCard(entry.id, card)}
+                    organizationSlug={organizationSlug}
+                  />
+                </div>
               );
             case "action":
               return (
-                <ActionCard
-                  card={entry.card}
-                  key={entry.id}
-                  onCardChange={(card) => chat.updateActionCard(entry.id, card)}
-                  organizationSlug={organizationSlug}
-                />
+                <div className="pl-10" key={entry.id}>
+                  <ActionCard
+                    card={entry.card}
+                    onCardChange={(card) =>
+                      chat.updateActionCard(entry.id, card)
+                    }
+                    organizationSlug={organizationSlug}
+                  />
+                </div>
               );
             case "document":
               return (
-                <DocumentCard
-                  card={entry.card}
-                  key={entry.id}
-                  organizationSlug={organizationSlug}
-                />
+                <div className="pl-10" key={entry.id}>
+                  <DocumentCard
+                    card={entry.card}
+                    organizationSlug={organizationSlug}
+                  />
+                </div>
+              );
+            case "standalone":
+              return (
+                <div className="pl-10" key={entry.id}>
+                  <StandaloneDocumentCard card={entry.card} />
+                </div>
               );
             case "setup":
               return (
-                <SetupCard
-                  card={entry.card}
-                  key={entry.id}
-                  onCardChange={(card) => chat.updateSetupCard(entry.id, card)}
-                  organizationSlug={organizationSlug}
-                />
+                <div className="pl-10" key={entry.id}>
+                  <SetupCard
+                    card={entry.card}
+                    onCardChange={(card) =>
+                      chat.updateSetupCard(entry.id, card)
+                    }
+                    organizationSlug={organizationSlug}
+                  />
+                </div>
               );
             case "error":
-              return <ErrorLine key={entry.id} {...entry} />;
+              return (
+                <div className="pl-10" key={entry.id}>
+                  <ErrorLine {...entry} />
+                </div>
+              );
           }
           return null;
         })}
         {waitingForFirstWords && (
-          <p className="text-muted-foreground flex items-center gap-2 text-xs">
-            <Loader2Icon aria-hidden="true" className="size-3.5 animate-spin" />
-            {t("thinking")}
-          </p>
+          <div className="flex items-center gap-3">
+            <AssistantMark />
+            <output
+              aria-label={t("thinking")}
+              className="text-muted-foreground flex items-center gap-1 text-sm"
+            >
+              <span className="bg-muted-foreground/60 size-1.5 animate-bounce rounded-full [animation-delay:-0.3s]" />
+              <span className="bg-muted-foreground/60 size-1.5 animate-bounce rounded-full [animation-delay:-0.15s]" />
+              <span className="bg-muted-foreground/60 size-1.5 animate-bounce rounded-full" />
+            </output>
+          </div>
         )}
         <div ref={endRef} />
       </div>
 
       <form
-        className="border-t p-3"
+        className="px-3 pt-1 pb-3"
         onSubmit={(event) => {
           event.preventDefault();
           submit(draft);
         }}
       >
-        <div className="bg-background focus-within:ring-ring/50 flex items-end gap-2 rounded-lg border p-2 focus-within:ring-[3px]">
+        <div className="bg-card focus-within:ring-ring/50 focus-within:border-ring flex items-end gap-2 rounded-2xl border p-2 shadow-sm transition-shadow focus-within:ring-[3px]">
           <label className="sr-only" htmlFor="assistant-message">
             {t("composer.label")}
           </label>
           <Textarea
-            className="max-h-40 min-h-10 resize-none border-0 p-1 shadow-none focus-visible:ring-0"
+            className="max-h-40 min-h-10 resize-none border-0 bg-transparent p-2 shadow-none focus-visible:ring-0"
             id="assistant-message"
             maxLength={MAX_MESSAGE_LENGTH}
             onChange={(event) => setDraft(event.target.value)}
@@ -317,6 +451,7 @@ export function AssistantChat({
           {chat.streaming ? (
             <Button
               aria-label={t("composer.stop")}
+              className="rounded-full"
               onClick={chat.stop}
               size="icon"
               type="button"
@@ -327,6 +462,7 @@ export function AssistantChat({
           ) : (
             <Button
               aria-label={t("composer.send")}
+              className="rounded-full"
               disabled={!draft.trim()}
               size="icon"
               type="submit"
@@ -335,7 +471,7 @@ export function AssistantChat({
             </Button>
           )}
         </div>
-        <p className="text-muted-foreground mt-1.5 hidden text-xs sm:block">
+        <p className="text-muted-foreground mt-1.5 hidden px-2 text-xs sm:block">
           {t("composer.hint")}
         </p>
       </form>

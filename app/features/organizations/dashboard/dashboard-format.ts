@@ -1,4 +1,4 @@
-import { fromMinorUnits } from "~/features/checkout/money";
+import { fromMinorUnits } from "~/features/payments/money";
 
 /**
  * Formats an amount in minor units with the currency's symbol, e.g.

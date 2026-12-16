@@ -15,30 +15,8 @@ import { prisma } from "~/utils/database.server";
 
 const now = new Date();
 
-async function createCheckoutPage(
-  organizationId: string,
-  overrides: Partial<{
-    name: string;
-    expiresAt: Date | null;
-    receiptTemplateId: string | null;
-  }> = {},
-) {
-  return prisma.checkoutPage.create({
-    data: {
-      defaultCurrency: "NGN",
-      globalStyles: {},
-      name: overrides.name ?? "Consulting deposit",
-      organizationId,
-      paymentProviders: ["paystack"],
-      sections: [],
-      slug: `page-${createId()}`,
-      ...overrides,
-    },
-  });
-}
-
 async function createPayment(
-  checkoutPageId: string,
+  organizationId: string,
   {
     amountMinor,
     currency = "NGN",
@@ -56,14 +34,9 @@ async function createPayment(
     daysAgo?: number;
   },
 ) {
-  const { organizationId } = await prisma.checkoutPage.findUniqueOrThrow({
-    select: { organizationId: true },
-    where: { id: checkoutPageId },
-  });
   return prisma.payment.create({
     data: {
       amountMinor,
-      checkoutPageId,
       organizationId,
       createdAt: subDays(now, daysAgo),
       currency,
@@ -89,7 +62,7 @@ describe("getDashboardData()", () => {
     await teardownOrganizationAndMember({ organization, user });
   });
 
-  test("given: an organization with no checkout pages or payments, should: return the first-run setup state", async () => {
+  test("given: an organization with no sales or payments, should: return the first-run setup state", async () => {
     const result = await getDashboardData({
       now,
       organizationId: organization.id,
@@ -102,9 +75,9 @@ describe("getDashboardData()", () => {
       isFirstRun: true,
       period: 30,
       setup: {
-        hasCheckoutPage: false,
         hasLetterhead: false,
         hasPayment: false,
+        hasSale: false,
         hasTeammates: false,
         hasTemplate: false,
       },
@@ -132,28 +105,36 @@ describe("getDashboardData()", () => {
   });
 
   test("given: payments in both periods and currencies, should: total the chosen currency and compare it with the previous period", async () => {
-    const deposit = await createCheckoutPage(organization.id);
-    const workshop = await createCheckoutPage(organization.id, {
-      name: "Workshop ticket",
-    });
     // Current 30 days, NGN.
-    await createPayment(deposit.id, { amountMinor: 5_000_000, daysAgo: 1 });
-    await createPayment(deposit.id, { amountMinor: 3_000_000, daysAgo: 3 });
-    await createPayment(workshop.id, { amountMinor: 2_000_000, daysAgo: 2 });
-    await createPayment(workshop.id, {
+    await createPayment(organization.id, {
+      amountMinor: 5_000_000,
+      daysAgo: 1,
+    });
+    await createPayment(organization.id, {
+      amountMinor: 3_000_000,
+      daysAgo: 3,
+    });
+    await createPayment(organization.id, {
+      amountMinor: 2_000_000,
+      daysAgo: 2,
+    });
+    await createPayment(organization.id, {
       amountMinor: 2_000_000,
       daysAgo: 2,
       status: "failed",
     });
-    await createPayment(deposit.id, {
+    await createPayment(organization.id, {
       amountMinor: 1_000_000,
       daysAgo: 4,
       status: "refunded",
     });
     // Previous 30 days, NGN.
-    await createPayment(deposit.id, { amountMinor: 4_000_000, daysAgo: 40 });
+    await createPayment(organization.id, {
+      amountMinor: 4_000_000,
+      daysAgo: 40,
+    });
     // Current 30 days, USD: kept out of the NGN totals.
-    await createPayment(deposit.id, {
+    await createPayment(organization.id, {
       amountMinor: 10_000,
       currency: "USD",
       daysAgo: 1,
@@ -189,9 +170,11 @@ describe("getDashboardData()", () => {
   });
 
   test("given: a requested currency, should: show that currency's totals", async () => {
-    const page = await createCheckoutPage(organization.id);
-    await createPayment(page.id, { amountMinor: 5_000_000 });
-    await createPayment(page.id, { amountMinor: 10_000, currency: "USD" });
+    await createPayment(organization.id, { amountMinor: 5_000_000 });
+    await createPayment(organization.id, {
+      amountMinor: 10_000,
+      currency: "USD",
+    });
 
     const result = await getDashboardData({
       now,
@@ -208,11 +191,8 @@ describe("getDashboardData()", () => {
     expect(result.stats.daily).toHaveLength(7);
   });
 
-  test("given: checkout pages but no deals, should: have nothing needing attention and no open deals", async () => {
-    await createCheckoutPage(organization.id, {
-      expiresAt: subDays(now, -3),
-      name: "Workshop ticket",
-    });
+  test("given: a skipped guide but no sales, should: have nothing needing attention and no open sales", async () => {
+    await dismissSetupGuide(organization.id);
 
     const result = await getDashboardData({
       now,

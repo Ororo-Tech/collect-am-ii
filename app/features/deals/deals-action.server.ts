@@ -159,7 +159,7 @@ export async function startDealAction({
       workflowId: result.data.workflowId,
     });
     return redirectWithToast(
-      href("/organizations/:organizationSlug/deals/:dealId", {
+      href("/organizations/:organizationSlug/sales/:dealId", {
         dealId: deal.id,
         organizationSlug: params.organizationSlug,
       }),

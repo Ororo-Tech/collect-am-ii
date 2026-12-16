@@ -90,7 +90,7 @@ export async function emailDealDocument({
       : {
           buttonText: `View ${lowerType} online`,
           onlineNote:
-            "You can also view it online, along with every document for this deal.",
+            "You can also view it online, along with every document for this sale.",
         };
   const sender = await emailSenderFor({
     organization: deal.organization,

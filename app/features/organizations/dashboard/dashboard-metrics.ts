@@ -32,7 +32,7 @@ export function getPeriodRanges(days: DashboardPeriod, now = new Date()) {
 /**
  * Picks the currency to show: the requested one if the organization has
  * payments in it, else the one it has the most payments in, else its
- * checkout pages' default, else USD.
+ * organization's default currency, else naira.
  */
 export function pickDashboardCurrency({
   requested,

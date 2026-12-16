@@ -25,7 +25,8 @@ export type ChatEntry =
   | { kind: "error"; id: string; code: ChatErrorCode; limit?: number };
 
 type HistoryData = {
-  conversation: { id: string; title: string };
+  /** Null when the chat was deleted. */
+  conversation: { id: string; title: string } | null;
   items: ChatItem[];
 };
 
@@ -88,12 +89,15 @@ export function useAssistantChat({
   pageContext,
   onConversationStarted,
   onTurnFinished,
+  onConversationMissing,
 }: {
   organizationSlug: string;
   initialConversationId?: string | null;
   pageContext?: PageContext | null;
   onConversationStarted?: (id: string) => void;
   onTurnFinished?: (conversationId: string) => void;
+  /** The chat this one opened with has been deleted; start fresh. */
+  onConversationMissing?: () => void;
 }) {
   const [conversationId, setConversationId] = useState(
     initialConversationId ?? null,
@@ -122,8 +126,15 @@ export function useAssistantChat({
     if (historyUrl) void load(historyUrl);
   }, [historyUrl, load]);
   useEffect(() => {
-    if (history.data?.items) setEntries(history.data.items);
-  }, [history.data]);
+    if (!history.data) return;
+    if (!history.data.conversation) {
+      conversationRef.current = null;
+      setConversationId(null);
+      onConversationMissing?.();
+      return;
+    }
+    setEntries(history.data.items);
+  }, [history.data, onConversationMissing]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -187,6 +198,16 @@ export function useAssistantChat({
           setEntries((current) => [
             ...current,
             { card: event.card, id: `document-${event.id}`, kind: "document" },
+          ]);
+          return;
+        case "standalone":
+          setEntries((current) => [
+            ...current,
+            {
+              card: event.card,
+              id: `standalone-${event.id}`,
+              kind: "standalone",
+            },
           ]);
           return;
         case "setup":

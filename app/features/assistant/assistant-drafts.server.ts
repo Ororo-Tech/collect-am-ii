@@ -241,7 +241,7 @@ async function loadCustomer(organizationId: string, customerId: string) {
   return customer;
 }
 
-async function resolveItems(
+export async function resolveDraftItems(
   organizationId: string,
   inputs: DraftInput["items"],
   requestedCurrency: string | undefined,
@@ -448,7 +448,7 @@ export async function resolveSendDocumentPayload(
     await checkTemplate(organizationId, templateId, type);
   }
 
-  const { currency, items } = await resolveItems(
+  const { currency, items } = await resolveDraftItems(
     organizationId,
     input.items,
     input.currency,

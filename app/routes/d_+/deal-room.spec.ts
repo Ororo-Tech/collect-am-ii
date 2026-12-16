@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { action as dealAction } from "../_authenticated-routes+/organizations_+/$organizationSlug+/deals+/$dealId";
+import { action as dealAction } from "../_authenticated-routes+/organizations_+/$organizationSlug+/sales+/$dealId";
 import { action, loader } from "./$token";
 import { createPopulatedCustomer } from "~/features/customers/customers-factories.server";
 import {
@@ -342,10 +342,10 @@ describe("deal room (/d/:token)", () => {
         versionId: proposal.id,
       }),
       method: "POST",
-      url: `http://localhost:3000/organizations/${organization.slug}/deals/${deal.id}`,
+      url: `http://localhost:3000/organizations/${organization.slug}/sales/${deal.id}`,
       user,
     });
-    const dealPattern = "/organizations/:organizationSlug/deals/:dealId";
+    const dealPattern = "/organizations/:organizationSlug/sales/:dealId";
     await dealAction({
       context: await createOrganizationMembershipTestContextProvider({
         params,

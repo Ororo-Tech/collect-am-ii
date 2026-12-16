@@ -1,8 +1,8 @@
 export default {
-  breadcrumb: "Deals",
-  newBreadcrumb: "Neuer Deal",
-  pageTitle: "Deals",
-  newPageTitle: "Neuer Deal",
+  breadcrumb: "Verkäufe",
+  newBreadcrumb: "Neuer Verkauf",
+  pageTitle: "Verkäufe",
+  newPageTitle: "Neuer Verkauf",
   status: {
     open: "Offen",
     won: "Abgeschlossen",
@@ -34,22 +34,22 @@ export default {
     refunded: "Erstattet",
   },
   list: {
-    title: "Deals",
+    title: "Verkäufe",
     description:
-      "Jeder Deal führt einen Kunden durch einen Workflow, vom ersten Dokument bis zur Quittung.",
-    newDeal: "Neuer Deal",
-    filterLabel: "Deal-Status",
+      "Jeder Verkauf führt einen Kunden durch einen Workflow, vom ersten Dokument bis zur Quittung.",
+    newDeal: "Neuer Verkauf",
+    filterLabel: "Verkaufsstatus",
     open: "Offen",
     closed: "Abgeschlossen",
-    searchLabel: "Deals durchsuchen",
+    searchLabel: "Verkäufe durchsuchen",
     searchPlaceholder: "Nach Titel oder Kunde suchen",
-    empty: "Noch keine Deals",
+    empty: "Noch keine Verkäufe",
     emptyDescription:
-      "Starte einen Deal, um einem Kunden sein erstes Dokument zu senden und ihn bis zur Zahlung zu begleiten.",
-    noClosed: "Keine abgeschlossenen Deals",
-    noResults: "Keine Deals zu „{{search}}“",
+      "Starte einen Verkauf, um einem Kunden sein erstes Dokument zu senden und ihn bis zur Zahlung zu begleiten.",
+    noClosed: "Keine abgeschlossenen Verkäufe",
+    noResults: "Keine Verkäufe zu „{{search}}“",
     columns: {
-      deal: "Deal",
+      deal: "Verkauf",
       step: "Aktueller Schritt",
       value: "Wert",
       status: "Status",
@@ -72,12 +72,12 @@ export default {
     eventAtInvalid: "Wähle Datum und Uhrzeit.",
     settleAfterLabel: "Kaution abrechnen nach",
     cautionAmountInvalid: "Gib die Kaution als Betrag ein, z. B. 50000.",
-    title: "Neuer Deal",
+    title: "Neuer Verkauf",
     description:
       "Wähle einen Kunden und einen Workflow und füge hinzu, was du anbietest. Das erste Dokument wird als Entwurf gespeichert, damit du es vor dem Senden prüfen kannst.",
-    titleLabel: "Titel des Deals",
+    titleLabel: "Titel des Verkaufs",
     titlePlaceholder: "z. B. Website-Relaunch für Ada",
-    titleRequired: "Gib dem Deal einen Titel.",
+    titleRequired: "Gib dem Verkauf einen Titel.",
     titleTooLong: "Der Titel darf höchstens 120 Zeichen lang sein.",
     customerLabel: "Kunde",
     customerPlaceholder: "Kunden wählen",
@@ -92,15 +92,15 @@ export default {
     itemsTitle: "Was du anbietest",
     itemsDescription:
       "Diese Positionen kommen auf das erste Dokument. Spätere Dokumente übernehmen sie.",
-    submit: "Deal starten",
+    submit: "Verkauf starten",
     submitting: "Wird gestartet…",
     cancel: "Abbrechen",
     needWorkflow: "Lege zuerst einen Workflow an",
     needWorkflowDescription:
-      "Deals folgen einem Workflow. Starte einen aus einer Vorlage, das dauert nur eine Minute.",
+      "Verkäufe folgen einem Workflow. Starte einen aus einer Vorlage, das dauert nur eine Minute.",
     createWorkflow: "Workflow anlegen",
     needCustomer: "Lege zuerst einen Kunden an",
-    needCustomerDescription: "Ein Deal gehört immer zu einem Kunden.",
+    needCustomerDescription: "Ein Verkauf gehört immer zu einem Kunden.",
   },
   items: {
     addCaution: "Kaution hinzufügen",
@@ -137,7 +137,7 @@ export default {
   detail: {
     caution: {
       heldFromInvoice:
-        "Aus der Kautionsposition auf den Dokumenten dieses Deals. Ändere sie, falls sie abweicht.",
+        "Aus der Kautionsposition auf den Dokumenten dieses Verkaufs. Ändere sie, falls sie abweicht.",
       heldHint:
         "Meist die Kautionsposition auf deinem Angebot oder deiner Rechnung.",
       heldLabel: "Einbehaltene Kaution ({{currency}})",
@@ -160,7 +160,7 @@ export default {
       markRefunded: "Rückzahlung als gesendet markieren",
       noDeductions: "Noch nichts. Die ganze Kaution geht zurück.",
       paymentDescription:
-        "Erstattbar. Die Kundschaft bezahlt sie über die Deal-Seite; sie zählt nicht als Einnahme. Trage sie hier ein, wenn anders bezahlt wurde.",
+        "Erstattbar. Die Kundschaft bezahlt sie über die Verkaufsseite; sie zählt nicht als Einnahme. Trage sie hier ein, wenn anders bezahlt wurde.",
       reasonLabel: "Wofür",
       reasonPlaceholder: "z. B. Kaputter Stuhl",
       referenceLabel: "Überweisungsreferenz (optional)",
@@ -195,15 +195,15 @@ export default {
     workflow: "Workflow",
     eventOn: "Termin: {{date}}",
     startedBy: "Gestartet am {{date}} von {{name}}",
-    closeDeal: "Deal schließen",
+    closeDeal: "Verkauf schließen",
     markLost: "Als verloren markieren",
-    cancelDeal: "Deal abbrechen",
-    closeLostTitle: "Diesen Deal als verloren markieren?",
-    closeCancelTitle: "Diesen Deal abbrechen?",
+    cancelDeal: "Verkauf abbrechen",
+    closeLostTitle: "Diesen Verkauf als verloren markieren?",
+    closeCancelTitle: "Diesen Verkauf abbrechen?",
     closeDescription:
-      "Der Deal bleibt stehen, wo er ist. Seine Dokumente und der Verlauf bleiben erhalten.",
+      "Der Verkauf bleibt stehen, wo er ist. Seine Dokumente und der Verlauf bleiben erhalten.",
     keepOpen: "Offen lassen",
-    confirmClose: "Deal schließen",
+    confirmClose: "Verkauf schließen",
     steps: "Schritte",
     stepStatus: {
       pending: "Noch nicht begonnen",
@@ -213,8 +213,8 @@ export default {
     currentStep: "Aktueller Schritt",
     dealWon: "Alle Schritte sind erledigt",
     dealWonDescription:
-      "Dieser Deal ist abgeschlossen. Alle Dokumente stehen unten.",
-    dealClosed: "Dieser Deal ist geschlossen",
+      "Dieser Verkauf ist abgeschlossen. Alle Dokumente stehen unten.",
+    dealClosed: "Dieser Verkauf ist geschlossen",
     documentLabel: "{{type}} {{number}}",
     draftNumber: "Entwurf",
     version: "Version {{version}}",
@@ -228,7 +228,7 @@ export default {
     draftHint:
       "Dieses Dokument wurde noch nicht gesendet. Prüfe die Positionen und sende es dann an {{email}}.",
     draftHintNoEmail:
-      "Dieses Dokument wurde noch nicht gesendet. Die Kundschaft hat keine E-Mail-Adresse; teile nach dem Senden den Link zum Deal.",
+      "Dieses Dokument wurde noch nicht gesendet. Die Kundschaft hat keine E-Mail-Adresse; teile nach dem Senden den Link zum Verkauf.",
     awaitingHint:
       "Wartet auf die Antwort von {{name}} über den Freigabelink. Antwortet er anders, erfasse es hier.",
     preview: "Vorschau",
@@ -242,12 +242,12 @@ export default {
     markDeclined: "Ablehnung erfassen",
     acceptTitle: "Erfassen, dass der Kunde angenommen hat",
     acceptDescription:
-      "Nutze das, wenn er außerhalb der App angenommen hat, z. B. per E-Mail oder Telefon. Der Deal geht zum nächsten Schritt.",
+      "Nutze das, wenn er außerhalb der App angenommen hat, z. B. per E-Mail oder Telefon. Der Verkauf geht zum nächsten Schritt.",
     acceptedByLabel: "Angenommen von",
     acceptedByRequired: "Gib an, wer angenommen hat.",
     declineTitle: "Erfassen, dass der Kunde abgelehnt hat",
     declineDescription:
-      "Der Deal bleibt offen, sodass du das Dokument überarbeiten und erneut senden kannst.",
+      "Der Verkauf bleibt offen, sodass du das Dokument überarbeiten und erneut senden kannst.",
     reasonLabel: "Grund (optional)",
     confirm: "Speichern",
     cancel: "Abbrechen",
@@ -281,7 +281,7 @@ export default {
     onlineAttempts: "Online-Zahlungen",
     shareLink: "Freigabelink",
     shareLinkDescription:
-      "Wer diesen Link hat, sieht die Dokumente des Deals, kann sie annehmen, Änderungen vorschlagen und dir schreiben. Er steht in jeder E-Mail, die du sendest.",
+      "Wer diesen Link hat, sieht die Dokumente des Verkaufs, kann sie annehmen, Änderungen vorschlagen und dir schreiben. Er steht in jeder E-Mail, die du sendest.",
     copyLink: "Link kopieren",
     copied: "Kopiert",
     openLink: "Öffnen",
@@ -304,7 +304,7 @@ export default {
   messages: {
     title: "Nachrichten",
     empty:
-      "Noch keine Nachrichten. Notizen, die du hier hinzufügst, bleiben beim Deal.",
+      "Noch keine Nachrichten. Notizen, die du hier hinzufügst, bleiben beim Verkauf.",
     placeholder: "Nachricht schreiben…",
     send: "Senden",
     bodyRequired: "Schreibe zuerst eine Nachricht.",
@@ -313,7 +313,7 @@ export default {
     customer: "Kunde",
   },
   events: {
-    dealCreated: "{{actor}} hat den Deal gestartet",
+    dealCreated: "{{actor}} hat den Verkauf gestartet",
     documentPrepared: "{{document}} vorbereitet",
     documentRevised:
       "{{actor}} hat {{document}} überarbeitet (Version {{version}})",
@@ -341,9 +341,9 @@ export default {
       "{{actor}} hat ein Erstattungskonto bei {{bank}} angegeben",
     cautionRefunded:
       "{{actor}} hat die Kautionsrückzahlung von {{refund}} als gesendet markiert",
-    dealWon: "Alle Schritte erledigt, der Deal ist abgeschlossen",
-    dealLost: "{{actor}} hat den Deal als verloren markiert",
-    dealCancelled: "{{actor}} hat den Deal abgebrochen",
+    dealWon: "Alle Schritte erledigt, der Verkauf ist abgeschlossen",
+    dealLost: "{{actor}} hat den Verkauf als verloren markiert",
+    dealCancelled: "{{actor}} hat den Verkauf abgebrochen",
     system: "CollectAm",
     customer: "Der Kunde",
     someone: "Jemand",
@@ -359,7 +359,7 @@ export default {
     declined: "Ablehnung erfasst",
     paymentRecorded: "Zahlung erfasst",
     messagePosted: "Nachricht hinzugefügt",
-    closed: "Deal geschlossen",
+    closed: "Verkauf geschlossen",
     proposalApproved: "Änderungen genehmigt und gesendet",
     proposalRejected: "Änderungen abgelehnt",
     linkReset: "Freigabelink zurückgesetzt",
@@ -368,12 +368,12 @@ export default {
       "Prüfe die E-Mail-Einstellungen und nutze dann „Erneut senden“.",
   },
   errors: {
-    dealNotFound: "Diesen Deal gibt es nicht.",
-    dealClosed: "Dieser Deal ist geschlossen.",
+    dealNotFound: "Diesen Verkauf gibt es nicht.",
+    dealClosed: "Dieser Verkauf ist geschlossen.",
     workflowNotFound: "Wähle einen aktiven Workflow.",
     customerNotFound: "Wähle einen aktiven Kunden.",
     notCurrentStep:
-      "Das ist nicht der aktuelle Schritt des Deals. Lade die Seite neu.",
+      "Das ist nicht der aktuelle Schritt des Verkaufs. Lade die Seite neu.",
     documentNotDraft: "Dieses Dokument wurde bereits gesendet.",
     documentNotSent: "Sende das Dokument zuerst.",
     documentNotAwaitingAnswer: "Dieses Dokument wartet auf keine Antwort.",
@@ -393,7 +393,7 @@ export default {
     refundAccountMissing:
       "Warte zuerst auf das Erstattungskonto der Kundschaft.",
     customerHasNoEmail:
-      "Diese Kundschaft hat keine E-Mail-Adresse. Teile stattdessen den Link zum Deal.",
+      "Diese Kundschaft hat keine E-Mail-Adresse. Teile stattdessen den Link zum Verkauf.",
     termsNotAccepted: "Die Kundschaft muss zuerst die AGB akzeptieren.",
   },
 } satisfies typeof import("../en/deals").default;

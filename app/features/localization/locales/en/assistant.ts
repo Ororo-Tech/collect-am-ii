@@ -5,21 +5,21 @@ export default {
       cancelled: "This was cancelled.",
       changed:
         "This changed after the card was shown. Ask the assistant again.",
-      dealClosed: "The deal is closed.",
-      dealNotFound: "The deal couldn't be found.",
+      dealClosed: "The sale is closed.",
+      dealNotFound: "The sale couldn't be found.",
       documentNotSent: "That document hasn't been sent yet.",
       expired: "This expired. Ask the assistant again.",
       generic: "That didn't work. Try again.",
       inProgress: "It's already being done.",
       notFound: "This couldn't be found.",
       notPaymentStep:
-        "The deal isn't waiting for this payment any more. Check the deal page.",
+        "The sale isn't waiting for this payment any more. Check the sale page.",
     },
     notes: {
       cancelled: "Cancelled. Nothing was changed.",
       expired: "This expired. Ask the assistant again.",
     },
-    openDeal: "Open deal",
+    openDeal: "Open sale",
     payment: {
       amount: "Amount",
       confirm: "Record payment",
@@ -87,7 +87,7 @@ export default {
       unavailable:
         "Its customer or workflow is no longer available. Ask the assistant to draft it again.",
     },
-    openDeal: "Open deal",
+    openDeal: "Open sale",
     previewTitle: "Preview of {{title}}",
     quantity: "{{quantity}} × {{name}}",
     send: "Send to {{name}}",
@@ -157,10 +157,19 @@ export default {
   },
   empty: {
     body: "I can draft quotes and invoices, find and add customers and products, and explain your workflows and templates. You check every draft and send it yourself.",
+    contextHint: "About what you're looking at",
+    hints: {
+      documents: "Search your price lists and policies",
+      invoice: "Drafted for you to check and send",
+      owing: "Totals and who is overdue",
+      quote: "Priced from your products",
+      receipt: "A PDF to download and share",
+      templates: "See your designs or add one",
+    },
     contextSuggestions: {
       booking: "Draft the quote or invoice for this response",
       customer: "Invoice this customer",
-      deal: "What's happening with this deal?",
+      deal: "What's happening with this sale?",
       template: "Which workflows use this template?",
       workflow: "Explain this workflow",
     },
@@ -169,8 +178,8 @@ export default {
       owing: "Who owes me money?",
       invoice: "Invoice a customer",
       quote: "Quote a customer",
+      receipt: "Make a receipt for a payment I received",
       templates: "Which templates do I have?",
-      workflows: "Explain my workflows",
     },
     title: "What can I help with?",
   },
@@ -186,7 +195,22 @@ export default {
     unavailable:
       "The assistant isn't responding right now. Try again in a moment.",
   },
+  delete: {
+    button: "Delete chat",
+    cancel: "Keep it",
+    confirm: "Delete chat",
+    description:
+      "“{{title}}” will be removed from your chats. Documents and sales it made stay where they are.",
+    label: "Delete chat {{title}}",
+    title: "Delete this chat?",
+  },
   history: {
+    groups: {
+      earlier: "Earlier",
+      thisWeek: "This week",
+      today: "Today",
+      yesterday: "Yesterday",
+    },
     drawerDescription:
       "Start a new chat, open a past one, or manage your reference files.",
     empty: "No chats yet.",
@@ -229,7 +253,7 @@ export default {
     template: {
       becomes: "{{name}} becomes your default {{type}} template.",
       confirm: "Make default",
-      done: "Done. Future deals use this template unless their step picks another.",
+      done: "Done. Future sales use this template unless their step picks another.",
       open: "Open documents",
       replaces:
         "{{name}} becomes your default {{type}} template, instead of {{replaces}}.",
@@ -283,9 +307,19 @@ export default {
     copyFallback: "Copy this link:",
     copyLink: "Copy customer link",
     downloadPdf: "Download PDF",
-    openDeal: "Open deal",
+    openDeal: "Open sale",
+  },
+  standalone: {
+    copied: "Link copied",
+    copyFallback: "Copy this link:",
+    copyLink: "Copy link",
+    downloadPdf: "Download PDF",
+    due: "Due",
+    hint: "Download the PDF or copy the link to share it yourself. Nothing was emailed.",
+    total: "Total",
   },
   tools: {
+    create_standalone_document: "Making the document",
     get_letterhead: "Checking your letterhead",
     read_logo_colors: "Reading your logo's colours",
     update_letterhead: "Preparing the letterhead change",
@@ -302,8 +336,8 @@ export default {
     read_document: "Reading a document",
     search_documents: "Searching your documents",
     set_default_template: "Preparing the default template",
-    get_deal: "Opening the deal",
-    list_deals: "Checking deals",
+    get_deal: "Opening the sale",
+    list_deals: "Checking sales",
     record_payment: "Preparing the payment",
     resend_document: "Preparing to resend",
     share_document: "Getting the document",

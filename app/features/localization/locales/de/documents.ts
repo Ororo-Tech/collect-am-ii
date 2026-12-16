@@ -3,18 +3,40 @@ export default {
   tabs: {
     label: "Dokumente",
     templates: "Vorlagen",
+    issued: "Ausgestellt",
     letterhead: "Briefkopf",
     terms: "AGB",
   },
+  issued: {
+    title: "Ausgestellte Dokumente",
+    pageTitle: "Ausgestellte Dokumente",
+    description:
+      "Rechnungen, Quittungen, Angebote und Kostenvoranschläge, die ohne Verkauf erstellt wurden, etwa vom Assistenten. Lade sie herunter oder kopiere einen Link zum Teilen.",
+    emptyTitle: "Noch keine ausgestellten Dokumente",
+    emptyDescription:
+      "Bitte den Assistenten um eine Rechnung oder Quittung, dann erscheint sie hier.",
+    askAssistant: "Den Assistenten fragen",
+    columns: {
+      customer: "Kunde",
+      date: "Datum",
+      document: "Dokument",
+      total: "Gesamt",
+    },
+    download: "Herunterladen",
+    copyLink: "Link kopieren",
+    copied: "Kopiert",
+    open: "Öffnen",
+    due: "Fällig am {{date}}",
+  },
   templates: {
     description:
-      "So sehen deine Dokumente aus, wenn Deals sie versenden. Ein Workflow-Schritt nutzt die Vorlage, die du für ihn wählst, sonst deine Standardvorlage für diesen Typ.",
+      "So sehen deine Dokumente aus, wenn Verkäufe sie versenden. Ein Workflow-Schritt nutzt die Vorlage, die du für ihn wählst, sonst deine Standardvorlage für diesen Typ.",
     new: "Neue Vorlage",
     search: "Vorlagen suchen",
     noMatch: "Keine Vorlagen passen zu „{{search}}“",
     empty: "Noch keine Vorlagen",
     emptyHint:
-      "Vorlagen bestimmen, wie deine Angebote, Rechnungen und Quittungen aussehen, wenn Deals sie versenden.",
+      "Vorlagen bestimmen, wie deine Angebote, Rechnungen und Quittungen aussehen, wenn Verkäufe sie versenden.",
   },
   templateMenu: {
     button: "Briefkopf",
@@ -41,7 +63,7 @@ export default {
     breadcrumb: "Briefkopf",
     pageTitle: "Briefkopf",
     description:
-      "Dein Logo, deine Farben, Schriften und Kontaktdaten. Neue Vorlagen beginnen damit, ebenso dein AGB-PDF, E-Mails und der Deal-Raum. Bestehende Vorlagen behalten ihr Aussehen; aktualisiere eine über ihr Briefkopf-Menü.",
+      "Dein Logo, deine Farben, Schriften und Kontaktdaten. Neue Vorlagen beginnen damit, ebenso dein AGB-PDF, E-Mails und der Verkaufsraum. Bestehende Vorlagen behalten ihr Aussehen; aktualisiere eine über ihr Briefkopf-Menü.",
     notSavedYet:
       "Noch nicht gespeichert. Bis dahin zeigen Dokumente nur das Logo und den Namen deiner Organisation.",
     sections: {

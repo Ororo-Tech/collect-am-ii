@@ -13,7 +13,7 @@ export default {
     addCaution: "Kaution hinzufügen",
     addCautionRefund: "Kautionsrückzahlung hinzufügen",
     cautionDescription:
-      "Eine erstattbare Kaution, die die Kundschaft auf der Deal-Seite bezahlt. Du legst den Betrag bei jedem Deal fest, und sie zählt nicht als Einnahme.",
+      "Eine erstattbare Kaution, die die Kundschaft auf der Verkaufsseite bezahlt. Du legst den Betrag bei jedem Verkauf fest, und sie zählt nicht als Einnahme.",
     cautionRefundDescription:
       "Nach dem Abrechnungsdatum trägst du die einbehaltene Kaution und alle Abzüge ein, gern mit Fotos. Die Kundschaft wird nach dem Erstattungskonto gefragt; du überweist den Rest von deiner Bank und markierst ihn als gesendet.",
     cautionRefundGate: {
@@ -28,12 +28,12 @@ export default {
       addStep: "Schritt hinzufügen",
       addStepHint:
         "Auf eine Linie ziehen zum Einfügen, oder klicken, um ihn ans Ende zu setzen.",
-      end: "Deal abgeschlossen",
+      end: "Verkauf abgeschlossen",
       fit: "Einpassen",
       insertBefore: "Schritt vor {{name}} hinzufügen",
       insertFirst: "Schritt am Anfang hinzufügen",
       insertLast: "Schritt am Ende hinzufügen",
-      start: "Deal startet",
+      start: "Verkauf startet",
       zoomIn: "Vergrößern",
       zoomHint:
         "Auf 100 % zurücksetzen. Zum Zoomen Strg oder ⌘ halten und scrollen, oder mit zwei Fingern ziehen.",
@@ -54,15 +54,15 @@ export default {
     hasProblem: "Hat ein Problem, das behoben werden muss",
     lanes: {
       customer: "Kundschaft",
-      customerHint: "Über den Freigabelink des Deals",
+      customerHint: "Über den Freigabelink des Verkaufs",
       you: "Du",
       youHint: "Dein Team",
     },
     moveDownShort: "Nach unten",
     moveUpShort: "Nach oben",
-    noOpenDeals: "Kein offener Deal nutzt ihn",
-    openDeals_one: "Von {{count}} offenen Deal genutzt",
-    openDeals_other: "Von {{count}} offenen Deals genutzt",
+    noOpenDeals: "Kein offener Verkauf nutzt ihn",
+    openDeals_one: "Von {{count}} offenen Verkauf genutzt",
+    openDeals_other: "Von {{count}} offenen Verkäufen genutzt",
     problems_one: "{{count}} Problem zu beheben",
     problems_other: "{{count}} Probleme zu beheben",
     ready: "Einsatzbereit",
@@ -103,7 +103,7 @@ export default {
     carryBalance: "Der noch offene Restbetrag",
     carryDeposit: "Eine Anzahlung",
     carryItems: "Die bisher vereinbarten Positionen",
-    carryItemsFirst: "Produkte, die du für den Deal auswählst",
+    carryItemsFirst: "Produkte, die du für den Verkauf auswählst",
     defaultTemplate: "Deine Standardvorlage",
     depositPercent: "Anzahlung (%)",
     description: "Beschreibung",
@@ -117,7 +117,7 @@ export default {
     nameRequired: "Gib einen Namen für den Workflow ein.",
     nameTooLong: "Der Name darf höchstens 120 Zeichen lang sein.",
     paymentDescription:
-      "Der Kunde bezahlt das letzte Dokument auf der Deal-Seite, per Karte oder Überweisung.",
+      "Der Kunde bezahlt das letzte Dokument auf der Verkaufsseite, per Karte oder Überweisung.",
     dueWhen: "Wann sie fällig ist",
     dueAfterSending: "Nach dem Senden",
     dueBeforeEvent: "Vor dem Termin",
@@ -144,16 +144,16 @@ export default {
       "Beim Annehmen gibt die Kundschaft ihre Bestellnummer an und kann ihre Bestellung als Datei anhängen. Spätere Dokumente zeigen die Nummer.",
     requiresAcceptance: "Der Kunde muss es annehmen",
     requiresAcceptanceHint:
-      "Er kann es auf der Deal-Seite annehmen, ablehnen oder Änderungen anfragen.",
+      "Er kann es auf der Verkaufsseite annehmen, ablehnen oder Änderungen anfragen.",
     runningDealsNote:
-      "Änderungen gelten für neue Deals. Laufende Deals behalten ihre Schritte.",
+      "Änderungen gelten für neue Verkäufe. Laufende Verkäufe behalten ihre Schritte.",
     save: "Workflow speichern",
     saved: "Gespeichert",
     stepLabel: "Schritt {{number}}",
     stepName: "Name des Schritts",
     steps: "Schritte",
     stepsHint:
-      "Ein Deal durchläuft diese der Reihe nach. Zahlungen beziehen sich auf das Dokument davor.",
+      "Ein Verkauf durchläuft diese der Reihe nach. Zahlungen beziehen sich auf das Dokument davor.",
     template: "Vorlage",
     unsaved: "Ungespeicherte Änderungen",
     validityDays: "Gültig für (Tage)",
@@ -222,7 +222,7 @@ export default {
     archive: "Archivieren",
     archived: "Archiviert",
     description:
-      "Die Dokumente und Zahlungen, die ein Deal durchläuft, vom ersten Angebot bis zur Quittung.",
+      "Die Dokumente und Zahlungen, die ein Verkauf durchläuft, vom ersten Angebot bis zur Quittung.",
     empty: "Noch keine Workflows",
     emptyDescription:
       "Beginne mit einem Beispiel aus der Praxis, etwa Angebot bis Rechnung oder Anzahlung und Restbetrag.",
@@ -241,7 +241,7 @@ export default {
   payment: {
     title: "Wie Kunden bezahlen",
     description:
-      "Was die Deal-Seite anbietet, wenn eine Zahlung fällig ist. Neue Deals übernehmen das; laufende Deals behalten ihre Einstellungen.",
+      "Was die Verkaufsseite anbietet, wenn eine Zahlung fällig ist. Neue Verkäufe übernehmen das; laufende Verkäufe behalten ihre Einstellungen.",
     options: {
       bankTransfer: "Banküberweisung",
       paystack: "Paystack",

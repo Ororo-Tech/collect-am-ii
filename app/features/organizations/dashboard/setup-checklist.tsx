@@ -9,7 +9,7 @@ import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 
 /**
- * What a new organization sees until it has a checkout page: the steps to
+ * What a new organization sees until it starts a sale: the steps to
  * its first payment, and the numbers that will appear once it has some.
  */
 export function SetupChecklist({
@@ -63,12 +63,12 @@ export function SetupChecklist({
       }),
     },
     {
-      done: setup.hasCheckoutPage,
-      key: "checkoutPage",
-      actionKey: "steps.checkoutPage.action",
-      detailKey: "steps.checkoutPage.detail",
-      titleKey: "steps.checkoutPage.title",
-      to: href("/organizations/:organizationSlug/checkout-pages/new", {
+      done: setup.hasSale,
+      key: "sale",
+      actionKey: "steps.sale.action",
+      detailKey: "steps.sale.detail",
+      titleKey: "steps.sale.title",
+      to: href("/organizations/:organizationSlug/sales/new", {
         organizationSlug,
       }),
     },
@@ -78,7 +78,7 @@ export function SetupChecklist({
       actionKey: "steps.payment.action",
       detailKey: "steps.payment.detail",
       titleKey: "steps.payment.title",
-      to: href("/organizations/:organizationSlug/checkout-pages", {
+      to: href("/organizations/:organizationSlug/sales", {
         organizationSlug,
       }),
     },

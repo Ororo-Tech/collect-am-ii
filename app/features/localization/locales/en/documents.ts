@@ -3,18 +3,40 @@ export default {
   tabs: {
     label: "Documents",
     templates: "Templates",
+    issued: "Issued",
     letterhead: "Letterhead",
     terms: "Terms & Conditions",
   },
+  issued: {
+    title: "Issued documents",
+    pageTitle: "Issued documents",
+    description:
+      "Invoices, receipts, quotes and estimates made on their own, with no sale, such as ones the assistant made for you. Download them or copy a link to share.",
+    emptyTitle: "No issued documents yet",
+    emptyDescription:
+      "Ask the assistant for an invoice or a receipt and it will appear here.",
+    askAssistant: "Ask the assistant",
+    columns: {
+      customer: "Customer",
+      date: "Date",
+      document: "Document",
+      total: "Total",
+    },
+    download: "Download",
+    copyLink: "Copy link",
+    copied: "Copied",
+    open: "Open",
+    due: "Due {{date}}",
+  },
   templates: {
     description:
-      "How your documents look when deals send them. A workflow step uses the template you pick for it, or your default for that type.",
+      "How your documents look when sales send them. A workflow step uses the template you pick for it, or your default for that type.",
     new: "New template",
     search: "Search templates",
     noMatch: 'No templates match "{{search}}"',
     empty: "No templates yet",
     emptyHint:
-      "Templates set how your quotes, invoices and receipts look when deals send them.",
+      "Templates set how your quotes, invoices and receipts look when sales send them.",
   },
   templateMenu: {
     button: "Letterhead",
@@ -41,7 +63,7 @@ export default {
     breadcrumb: "Letterhead",
     pageTitle: "Letterhead",
     description:
-      "Your logo, colours, fonts and contact details. New templates start from them, and so do your terms PDF, emails and deal room. Templates you already have keep their own look; update one from its Letterhead menu.",
+      "Your logo, colours, fonts and contact details. New templates start from them, and so do your terms PDF, emails and sale room. Templates you already have keep their own look; update one from its Letterhead menu.",
     notSavedYet:
       "Not saved yet. Until you save, documents show your organization's logo and name only.",
     sections: {

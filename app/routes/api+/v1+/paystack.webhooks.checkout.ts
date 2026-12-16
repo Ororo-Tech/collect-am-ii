@@ -1,15 +1,11 @@
 import type { Route } from "./+types/paystack.webhooks.checkout";
-import { updatePaymentStatusInDatabaseByProviderAndProviderPaymentId } from "~/features/checkout/payments-model.server";
+import { finishDealOnlinePayment } from "~/features/deals/deal-payments.server";
+import { updatePaymentStatusInDatabaseByProviderAndProviderPaymentId } from "~/features/payments/payments-model.server";
 import {
   getIsPaystackTransactionMatchingPayment,
   verifyPaystackSignature,
   verifyPaystackTransaction,
-} from "~/features/checkout/paystack.server";
-import {
-  generateReceiptForPaymentInDatabaseById,
-  sendReceiptEmailForReceiptInDatabaseById,
-} from "~/features/checkout/receipt-generation.server";
-import { finishDealOnlinePayment } from "~/features/deals/deal-payments.server";
+} from "~/features/payments/paystack.server";
 import { prisma } from "~/utils/database.server";
 import { getErrorMessage } from "~/utils/get-error-message";
 
@@ -86,7 +82,6 @@ export async function action({ request }: Route.ActionArgs) {
         select: {
           id: true,
           amountMinor: true,
-          checkoutPageId: true,
           currency: true,
           dealId: true,
           metadata: true,
@@ -99,12 +94,6 @@ export async function action({ request }: Route.ActionArgs) {
       }
 
       if (payment.status === "succeeded") {
-        if (payment.checkoutPageId) {
-          await prisma.checkoutPage.update({
-            data: { isActive: false },
-            where: { id: payment.checkoutPageId },
-          });
-        }
         return json({ message: "OK" });
       }
 
@@ -124,7 +113,7 @@ export async function action({ request }: Route.ActionArgs) {
           transaction: verified,
         })
       ) {
-        // Leave the payment pending and the page open, and keep what Paystack
+        // Leave the payment pending, and keep what Paystack
         // reported so the business can follow up. A 200 stops Paystack retrying
         // an event that can never become valid.
         console.error(
@@ -156,30 +145,7 @@ export async function action({ request }: Route.ActionArgs) {
 
       if (payment.dealId) {
         await finishDealOnlinePayment(payment.id);
-        return json({ message: "OK" });
       }
-      if (!payment.checkoutPageId) {
-        return json({ message: "OK" });
-      }
-
-      await prisma.checkoutPage.update({
-        data: {
-          isActive: false,
-          paymentCount: { increment: 1 },
-          totalRevenueMinor: { increment: payment.amountMinor },
-        },
-        where: { id: payment.checkoutPageId },
-      });
-
-      const receipt = await generateReceiptForPaymentInDatabaseById({
-        paymentId: payment.id,
-      });
-      if (receipt) {
-        await sendReceiptEmailForReceiptInDatabaseById({
-          receiptId: receipt.id,
-        });
-      }
-
       return json({ message: "OK" });
     }
 

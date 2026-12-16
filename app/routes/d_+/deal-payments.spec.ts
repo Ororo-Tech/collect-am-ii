@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { action as paystackWebhook } from "../api+/v1+/paystack.webhooks.checkout";
 import { action as payAction } from "./$token_.pay";
-import { handleStripeCheckoutPaymentIntentSucceeded } from "~/features/checkout/stripe-checkout-webhook.server";
 import { createPopulatedCustomer } from "~/features/customers/customers-factories.server";
 import {
   acceptDealDocument,
@@ -15,6 +14,7 @@ import {
 import type { DealLineItem } from "~/features/deals/deal-items";
 import { createDealShareToken } from "~/features/deals/deal-share-link.server";
 import { getDashboardData } from "~/features/organizations/dashboard/dashboard-helpers.server";
+import { handleStripePaymentIntentSucceeded } from "~/features/payments/stripe-payment-webhook.server";
 import type { WorkflowSampleKey } from "~/features/workflows/workflow-samples";
 import { WORKFLOW_SAMPLES } from "~/features/workflows/workflow-samples";
 import { saveWorkflowWithStepsToDatabase } from "~/features/workflows/workflows-model.server";
@@ -201,7 +201,6 @@ describe("deal payments", () => {
     });
     expect(payment).toMatchObject({
       amountMinor: total,
-      checkoutPageId: null,
       dealStepId: paymentStep?.id,
       organizationId: deal.organizationId,
       provider: "paystack",
@@ -249,8 +248,8 @@ describe("deal payments", () => {
       source: "deal_payment",
     });
 
-    await handleStripeCheckoutPaymentIntentSucceeded(pi);
-    await handleStripeCheckoutPaymentIntentSucceeded(pi);
+    await handleStripePaymentIntentSucceeded(pi);
+    await handleStripePaymentIntentSucceeded(pi);
 
     const payments = await prisma.payment.findMany({
       where: { dealId: deal.id },
@@ -270,7 +269,7 @@ describe("deal payments", () => {
     const { deal, paymentStep } = await setupDealAwaitingPayment();
     const { organization: other } = await setupUserWithOrgAndAddAsMember();
 
-    await handleStripeCheckoutPaymentIntentSucceeded(
+    await handleStripePaymentIntentSucceeded(
       stripePaymentIntent({
         dealId: deal.id,
         dealStepId: paymentStep?.id ?? "",

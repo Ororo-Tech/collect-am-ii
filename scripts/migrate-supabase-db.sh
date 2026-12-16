@@ -88,7 +88,7 @@ echo "▶ Applying pending Prisma migrations (removes the Supabase-only columns)
 docker compose run --rm --no-deps --build migrate
 
 echo "▶ Pointing saved templates at the Cloudinary copies of the placeholder logos…"
-# Saved templates, checkout pages and receipts copy the sample logo URLs into
+# Saved templates and documents copy the sample logo URLs into
 # their JSON, so rewrite them in every jsonb column.
 local_psql <<'SQL'
 DO $$

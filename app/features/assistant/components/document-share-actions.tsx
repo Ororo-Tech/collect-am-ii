@@ -34,7 +34,7 @@ export function DocumentShareActions({
   const downloadRef = useRef<HTMLAnchorElement>(null);
   const pdfUrl = documentId
     ? href(
-        "/organizations/:organizationSlug/deals/:dealId/documents/:documentId/pdf",
+        "/organizations/:organizationSlug/sales/:dealId/documents/:documentId/pdf",
         { dealId, documentId, organizationSlug },
       )
     : null;
@@ -84,7 +84,7 @@ export function DocumentShareActions({
         )}
         <Button asChild size="sm" variant="ghost">
           <Link
-            to={href("/organizations/:organizationSlug/deals/:dealId", {
+            to={href("/organizations/:organizationSlug/sales/:dealId", {
               dealId,
               organizationSlug,
             })}

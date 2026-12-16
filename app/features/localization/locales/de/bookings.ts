@@ -43,20 +43,20 @@ export default {
       "Der gewünschte Tag ist bereits ausgebucht oder geschlossen. Prüfe das, bevor du ein Angebot sendest.",
     outcomeProblem: {
       noWorkflow:
-        "Dieses Formular startet Deals selbst, hat aber keinen Workflow. Diese Antwort wartet deshalb auf dich.",
+        "Dieses Formular startet Verkäufe selbst, hat aber keinen Workflow. Diese Antwort wartet deshalb auf dich.",
       noCustomer:
-        "Dieses Formular startet Deals selbst, aber diese Antwort hat noch keinen Kunden. Sie wartet deshalb auf dich.",
+        "Dieses Formular startet Verkäufe selbst, aber diese Antwort hat noch keinen Kunden. Sie wartet deshalb auf dich.",
       notPriced:
-        "Dieses Formular startet Deals selbst, aber in dieser Antwort hatte nichts einen Preis. Sie wartet deshalb auf dich.",
+        "Dieses Formular startet Verkäufe selbst, aber in dieser Antwort hatte nichts einen Preis. Sie wartet deshalb auf dich.",
       notFullyPriced:
         "Dieses Formular sendet das erste Dokument selbst, aber eine Antwort hier hat keinen Preis. Sie wartet deshalb auf deine Prüfung.",
       failed:
-        "Dieses Formular startet Deals selbst, aber das hat bei dieser Antwort nicht geklappt. Sie wartet deshalb auf dich.",
+        "Dieses Formular startet Verkäufe selbst, aber das hat bei dieser Antwort nicht geklappt. Sie wartet deshalb auf dich.",
     },
     deals: {
-      title: "Aus dieser Antwort wurde ein Deal",
+      title: "Aus dieser Antwort wurde ein Verkauf",
       description:
-        "Verfolge ihn im Deal: Dokumente, Zahlungen und Nachrichten.",
+        "Verfolge ihn im Verkauf: Dokumente, Zahlungen und Nachrichten.",
       status: {
         open: "Offen",
         won: "Gewonnen",
@@ -102,7 +102,7 @@ export default {
         "Hallo {{name}}, danke, dass du dich für {{business}} entschieden hast. Wir haben deine Anfrage{{when}} erhalten und schicken dir in Kürze das Angebot und die Zahlungsdetails.",
       at: " um ",
       whatsappWhen: " für {{when}}",
-      manualDeal: "Deal selbst anlegen",
+      manualDeal: "Verkauf selbst anlegen",
     },
     priced: {
       title: "Aus deinen Preisregeln",
@@ -163,9 +163,9 @@ export default {
       conditionalName:
         "Die Frage nach dem Namen kann nicht ausgeblendet werden.",
       outcomeNeedsWorkflow:
-        "Um Deals selbst zu starten, braucht das Formular einen Workflow. Wähle ihn in den Einstellungen.",
+        "Um Verkäufe selbst zu starten, braucht das Formular einen Workflow. Wähle ihn in den Einstellungen.",
       outcomeNeedsPrices:
-        "Um Deals selbst zu starten, verknüpfe mindestens eine Antwort mit einem Produkt.",
+        "Um Verkäufe selbst zu starten, verknüpfe mindestens eine Antwort mit einem Produkt.",
     },
     address: "Adresse des Formulars",
     addressHint:
@@ -286,13 +286,13 @@ export default {
     outcomes: {
       request: "Auf mich warten",
       draft: "Das erste Dokument für mich entwerfen",
-      startDeal: "Den Deal starten und senden",
+      startDeal: "Den Verkauf starten und senden",
     },
     outcomeHints: {
       request:
         "Antworten warten unter Formulare, bis du entwirfst und sendest.",
       draft:
-        "Der Deal startet mit dem ersten Dokument als Entwurf aus deinen Preisen. Du prüfst es und tippst auf Senden.",
+        "Der Verkauf startet mit dem ersten Dokument als Entwurf aus deinen Preisen. Du prüfst es und tippst auf Senden.",
       startDeal:
         "Das erste Dokument geht sofort an den Kunden, und die Dankeseite führt ihn dorthin, wo er bezahlen kann, wenn dein Workflow es erlaubt. Nur für feste Preise: Eine Antwort, die das Formular nicht ganz bepreisen kann, wartet auf dich.",
     },
@@ -304,7 +304,7 @@ export default {
       "Das Formular schließt nach diesem Tag. Leer lassen, um es offen zu halten.",
     availability: {
       title: "Verfügbarkeit",
-      hint: "Formulare, die dieselben Leute oder Dinge buchen, können eine teilen. Ein Tag schließt, wenn du ihn sperrst oder genug Buchungen dafür zu Deals wurden.",
+      hint: "Formulare, die dieselben Leute oder Dinge buchen, können eine teilen. Ein Tag schließt, wenn du ihn sperrst oder genug Buchungen dafür zu Verkäufen wurden.",
       select: "Buchbare Tage",
       none: "Jeder Tag",
       newOne: "Neue Verfügbarkeit…",
@@ -312,7 +312,7 @@ export default {
       name: "Name",
       perDay: "Buchungen pro Tag",
       perDayHint:
-        "Leer lassen für keine Grenze. Ein stornierter Deal gibt seinen Tag frei.",
+        "Leer lassen für keine Grenze. Ein stornierter Verkauf gibt seinen Tag frei.",
       blocked: "Gesperrte Tage",
       addBlocked: "Tag sperren",
       removeBlocked: "{{date}} freigeben",
@@ -568,9 +568,9 @@ export default {
       bodyEmpty:
         "Noch niemand hat dieses Formular beantwortet. Es wird endgültig gelöscht und seine Adresse wird frei. Das kann nicht rückgängig gemacht werden.",
       bodyKept_one:
-        "Sein Link funktioniert nicht mehr. Die erhaltene Antwort und ein daraus entstandener Deal bleiben unter Antworten.",
+        "Sein Link funktioniert nicht mehr. Die erhaltene Antwort und ein daraus entstandener Verkauf bleiben unter Antworten.",
       bodyKept_other:
-        "Sein Link funktioniert nicht mehr. Die {{count}} erhaltenen Antworten und daraus entstandene Deals bleiben unter Antworten.",
+        "Sein Link funktioniert nicht mehr. Die {{count}} erhaltenen Antworten und daraus entstandene Verkäufe bleiben unter Antworten.",
       cancel: "Abbrechen",
       confirm: "Formular löschen",
       deleting: "Wird gelöscht…",

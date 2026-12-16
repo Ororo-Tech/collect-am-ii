@@ -8,7 +8,6 @@ import {
   HandshakeIcon,
   MessageCircleIcon,
   SendIcon,
-  ShoppingCartIcon,
   UserPlusIcon,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -246,7 +245,7 @@ export function NeedsAttention({
         iconClassName: attentionLooks[reason].tone,
         key: deal.id,
         title: t(attentionKeys[reason].title, values),
-        to: href("/organizations/:organizationSlug/deals/:dealId", {
+        to: href("/organizations/:organizationSlug/sales/:dealId", {
           dealId: deal.id,
           organizationSlug,
         }),
@@ -343,7 +342,7 @@ export function OpenDeals({
   });
   const locale = i18n.language;
   const { counts, deals, valueMinor } = openDeals;
-  const dealsUrl = href("/organizations/:organizationSlug/deals", {
+  const dealsUrl = href("/organizations/:organizationSlug/sales", {
     organizationSlug,
   });
 
@@ -413,7 +412,7 @@ export function OpenDeals({
               >
                 <Link
                   className="min-w-0 hover:underline"
-                  to={href("/organizations/:organizationSlug/deals/:dealId", {
+                  to={href("/organizations/:organizationSlug/sales/:dealId", {
                     dealId: deal.id,
                     organizationSlug,
                   })}
@@ -544,7 +543,6 @@ const activityIcons: Record<
   DashboardActivity["kind"],
   ComponentType<SVGProps<SVGSVGElement>>
 > = {
-  checkoutPageCreated: ShoppingCartIcon,
   memberJoined: UserPlusIcon,
   payment: CreditCardIcon,
   templateCreated: FileTextIcon,
@@ -580,9 +578,6 @@ export function RecentActivity({
       }
       case "templateCreated": {
         return t("templateCreated", { name: event.name });
-      }
-      case "checkoutPageCreated": {
-        return t("checkoutPageCreated", { name: event.name });
       }
     }
   };

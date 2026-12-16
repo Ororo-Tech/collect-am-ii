@@ -1,10 +1,10 @@
 import type { Route } from "./+types/stripe.webhooks.checkout";
 import { stripeAdmin } from "~/features/billing/stripe-admin.server";
 import {
-  handleStripeCheckoutPaymentIntentCanceled,
-  handleStripeCheckoutPaymentIntentFailed,
-  handleStripeCheckoutPaymentIntentSucceeded,
-} from "~/features/checkout/stripe-checkout-webhook.server";
+  handleStripePaymentIntentCanceled,
+  handleStripePaymentIntentFailed,
+  handleStripePaymentIntentSucceeded,
+} from "~/features/payments/stripe-payment-webhook.server";
 import { getErrorMessage } from "~/utils/get-error-message";
 
 const json = (payload: unknown, init?: ResponseInit) =>
@@ -46,17 +46,17 @@ export async function action({ request }: Route.ActionArgs) {
 
     switch (event.type) {
       case "payment_intent.succeeded": {
-        await handleStripeCheckoutPaymentIntentSucceeded(event.data.object);
+        await handleStripePaymentIntentSucceeded(event.data.object);
         return json({ message: "OK" });
       }
 
       case "payment_intent.payment_failed": {
-        await handleStripeCheckoutPaymentIntentFailed(event.data.object);
+        await handleStripePaymentIntentFailed(event.data.object);
         return json({ message: "OK" });
       }
 
       case "payment_intent.canceled": {
-        await handleStripeCheckoutPaymentIntentCanceled(event.data.object);
+        await handleStripePaymentIntentCanceled(event.data.object);
         return json({ message: "OK" });
       }
 

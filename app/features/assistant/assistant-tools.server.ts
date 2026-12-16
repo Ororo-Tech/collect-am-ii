@@ -49,6 +49,10 @@ import {
   listTemplateDesigns,
   listWorkflowSamples,
 } from "./assistant-setup.server";
+import {
+  generateStandaloneDocument,
+  standaloneDocumentInputSchema,
+} from "./assistant-standalone.server";
 import type { AssistantTool, AssistantToolContext } from "./assistant-tool";
 import {
   AssistantToolError,
@@ -481,6 +485,16 @@ const getDeal = defineAssistantTool({
     await getDealForAssistant({ dealId, organizationId }),
 });
 
+const createStandaloneDocumentTool = defineAssistantTool({
+  description:
+    "Makes a standalone invoice, receipt, quote or estimate with no sale, workflow or sending: for sales that happened outside CollectAm, or when the member just wants a PDF. It is issued at once with the next number, and the reply is a card with Download PDF and Copy link so the member shares it themselves. Use it for receipts too (draft_document can't). Give a saved customer (customerId) or just customerName, the lines, and for receipts how and when it was paid.",
+  effect: "write",
+  input: standaloneDocumentInputSchema,
+  name: "create_standalone_document",
+  run: async (input, context) =>
+    await generateStandaloneDocument(input, context),
+});
+
 const shareDocument = defineAssistantTool({
   description:
     "Shows a card for a document that's already been sent, with a Download PDF button and the customer's link to the deal, so the member can share it themselves (WhatsApp, SMS, anywhere). Leave documentId out for the deal's latest sent document.",
@@ -808,6 +822,7 @@ export const ASSISTANT_TOOLS: readonly AssistantTool[] = [
   reviseDraft,
   listDeals,
   getDeal,
+  createStandaloneDocumentTool,
   shareDocument,
   recordPayment,
   resendDocument,

@@ -6,9 +6,9 @@ import { applyOnlinePaymentToDeal } from "./deal-engine.server";
 import { notifyDealMembers } from "./deal-room.server";
 import { createDealShareToken } from "./deal-share-link.server";
 import { stripeAdmin } from "~/features/billing/stripe-admin.server";
-import { initializePaystackTransaction } from "~/features/checkout/paystack.server";
 import translation from "~/features/localization/locales/en/translation";
 import { formatMoney } from "~/features/organizations/dashboard/dashboard-format";
+import { initializePaystackTransaction } from "~/features/payments/paystack.server";
 import { prisma } from "~/utils/database.server";
 
 const cuid = init({ length: 12 });

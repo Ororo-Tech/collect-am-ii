@@ -4,7 +4,7 @@ export default {
     home: "Home",
     panelDescription:
       "Quotes, invoices, payments and receipts that move on their own, and one link where your customers accept, negotiate and pay.",
-    panelTitle: "Every deal, from quote to paid.",
+    panelTitle: "Every sale, from quote to paid.",
   },
   login: {
     emailLabel: "Email",

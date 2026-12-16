@@ -4107,10 +4107,10 @@ export function PropertiesPanel({
             <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             <div className="flex flex-col gap-1.5 text-xs">
               <span className="font-medium text-sm">
-                Filled in by each deal
+                Filled in by each sale
               </span>
               <span>
-                When a deal sends this document, these come from the deal and
+                When a sale sends this document, these come from the sale and
                 its customer. You see sample values here.
               </span>
               <ul className="list-disc space-y-0.5 pl-4">

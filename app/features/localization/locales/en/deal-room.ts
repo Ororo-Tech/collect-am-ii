@@ -19,8 +19,8 @@ export default {
     paymentDescription:
       "Pay {{organization}} as agreed. They'll confirm here once it arrives, and your receipt will follow.",
     wonTitle: "All done",
-    wonDescription: "Thank you! Every document from this deal is listed below.",
-    closedTitle: "This deal is closed",
+    wonDescription: "Thank you! Every document from this sale is listed below.",
+    closedTitle: "This sale is closed",
     closedDescription:
       "Get in touch with {{organization}} if you have questions.",
     validUntil: "Valid until {{date}}",
@@ -42,7 +42,7 @@ export default {
       "You'll finish paying on the provider's secure page, then come back here.",
     errors: {
       notPayable: "There is nothing to pay right now. Refresh the page.",
-      providerUnavailable: "That payment method isn't available for this deal.",
+      providerUnavailable: "That payment method isn't available for this sale.",
       providerFailed: "We couldn't start the payment. Try again in a moment.",
     },
   },
@@ -219,7 +219,7 @@ export default {
     changesNotAllowed: "This document can't be changed. Accept or decline it.",
     purchaseOrderRequired: "Enter your purchase order number.",
     generic: "Something went wrong. Refresh the page and try again.",
-    dealClosed: "This deal is closed.",
+    dealClosed: "This sale is closed.",
     alreadyAnswered: "This document was already answered. Refresh the page.",
     versionChanged:
       "This document was just updated. Check the new version before you accept.",

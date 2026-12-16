@@ -17,7 +17,7 @@ export default {
       answer: {
         description:
           "Frag, was fällig ist, wer noch nicht gezahlt hat oder was ein Kunde bestellt hat, und bekomm eine klare Antwort.",
-        title: "Antworten zu deinen Deals",
+        title: "Antworten zu deinen Verkäufen",
       },
       build: {
         description:
@@ -34,7 +34,7 @@ export default {
   },
   bookingForms: {
     description:
-      "Baue ein Buchungsformular in CollectAm — deine Fragen, deine Preise, dein Look. Teile einen Link auf Instagram, WhatsApp oder als QR-Code, und jede Antwort kommt bepreist und bereit, ein Deal zu werden.",
+      "Baue ein Buchungsformular in CollectAm — deine Fragen, deine Preise, dein Look. Teile einen Link auf Instagram, WhatsApp oder als QR-Code, und jede Antwort kommt bepreist und bereit, ein Verkauf zu werden.",
     eyebrow: "Buchungsformulare",
     mock: {
       business: "Eko Hall",
@@ -80,8 +80,8 @@ export default {
   },
   dealRoom: {
     description:
-      "Jeder Deal bekommt einen privaten Link. Dein Kunde öffnet ihn auf jedem Handy oder Laptop und erledigt seinen Teil, ohne sich zu registrieren.",
-    eyebrow: "Der Deal-Raum",
+      "Jeder Verkauf bekommt einen privaten Link. Dein Kunde öffnet ihn auf jedem Handy oder Laptop und erledigt seinen Teil, ohne sich zu registrieren.",
+    eyebrow: "Der Verkaufsraum",
     mock: {
       accept: "Angebot annehmen",
       business: "Eko Hall",
@@ -109,7 +109,7 @@ export default {
       },
       pay: {
         description:
-          "Per Karte oder Überweisung über Paystack oder Stripe. Der Deal geht weiter, sobald das Geld da ist.",
+          "Per Karte oder Überweisung über Paystack oder Stripe. Der Verkauf geht weiter, sobald das Geld da ist.",
         title: "Online bezahlen",
       },
       purchaseOrder: {
@@ -129,17 +129,17 @@ export default {
       },
       {
         answer:
-          "Baue ein Buchungsformular mit deinen Fragen und Preisen, veröffentliche es und teile den Link oder seinen QR-Code. Antworten kommen bepreist in dein Postfach, und ein Formular kann den Deal entwerfen oder von selbst starten.",
+          "Baue ein Buchungsformular mit deinen Fragen und Preisen, veröffentliche es und teile den Link oder seinen QR-Code. Antworten kommen bepreist in dein Postfach, und ein Formular kann den Verkauf entwerfen oder von selbst starten.",
         question: "Wie funktionieren Buchungsformulare?",
       },
       {
         answer:
-          "Nein. Jeder Deal hat einen eigenen privaten Link. Dein Kunde öffnet ihn, um Dokumente zu lesen, anzunehmen, zu verhandeln, zu bezahlen und Belege herunterzuladen, ganz ohne Konto oder Passwort.",
+          "Nein. Jeder Verkauf hat einen eigenen privaten Link. Dein Kunde öffnet ihn, um Dokumente zu lesen, anzunehmen, zu verhandeln, zu bezahlen und Belege herunterzuladen, ganz ohne Konto oder Passwort.",
         question: "Brauchen meine Kunden ein Konto?",
       },
       {
         answer:
-          "Verbinde Paystack oder Stripe, dann können Kunden im Deal-Raum per Karte oder Überweisung zahlen. Du kannst auch Bargeld oder Überweisungen erfassen, die du selbst erhalten hast, und der Deal geht genauso weiter.",
+          "Verbinde Paystack oder Stripe, dann können Kunden im Verkaufsraum per Karte oder Überweisung zahlen. Du kannst auch Bargeld oder Überweisungen erfassen, die du selbst erhalten hast, und der Verkauf geht genauso weiter.",
         question: "Wie bezahlen Kunden?",
       },
       {
@@ -170,7 +170,7 @@ export default {
       },
       products: {
         description:
-          "Speichere einmal, was du verkaufst, und füge es mit einem Klick zu jedem Deal hinzu, oder tippe eine eigene Position.",
+          "Speichere einmal, was du verkaufst, und füge es mit einem Klick zu jedem Verkauf hinzu, oder tippe eine eigene Position.",
         title: "Produktkatalog",
       },
       team: {
@@ -185,7 +185,7 @@ export default {
       },
       timeline: {
         description:
-          "Jeder Aufruf, jede Annahme, Zahlung und Änderung wird festgehalten, damit du immer weißt, wo ein Deal steht.",
+          "Jeder Aufruf, jede Annahme, Zahlung und Änderung wird festgehalten, damit du immer weißt, wo ein Verkauf steht.",
         title: "Der ganze Verlauf",
       },
     },
@@ -261,7 +261,7 @@ export default {
       deal: {
         description:
           "Wähle einen Kunden und füge Produkte hinzu, oder lass ein Buchungsformular ihn starten. Das erste Dokument ist bereit zum Prüfen und Senden.",
-        title: "Deal starten, oder ein Formular",
+        title: "Verkauf starten, oder ein Formular",
       },
       run: {
         description:

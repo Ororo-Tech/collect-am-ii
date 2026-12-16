@@ -89,7 +89,7 @@ export function CautionEmail({
       {hasEvidence ? (
         <EmailText muted>
           {organizationName} added photos or videos to explain what they kept.
-          You'll find them on the deal page.
+          You'll find them on the sale page.
         </EmailText>
       ) : null}
       <EmailHighlight

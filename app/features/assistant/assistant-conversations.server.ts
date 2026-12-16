@@ -18,6 +18,7 @@ import type {
   DocumentCard,
   DraftCard,
   SentDocument,
+  StandaloneDocumentCard,
 } from "./assistant-types";
 import { DRAFT_TOOL_NAMES } from "./assistant-types";
 import { templateChoices } from "./template-choices.server";
@@ -67,8 +68,37 @@ export async function retrieveConversation({
   userId,
 }: Owner & { id: string }) {
   return await prisma.assistantConversation.findFirst({
-    where: { id, organizationId, userId },
+    where: { deletedAt: null, id, organizationId, userId },
   });
+}
+
+/**
+ * Removes a chat for the member who started it. Its messages are kept out of
+ * sight so they still count towards today's cap; any draft still waiting on
+ * a card is cancelled.
+ */
+export async function deleteConversation({
+  id,
+  organizationId,
+  userId,
+}: Owner & { id: string }) {
+  const conversation = await retrieveConversation({
+    id,
+    organizationId,
+    userId,
+  });
+  if (!conversation) return false;
+  await prisma.$transaction([
+    prisma.assistantPendingAction.updateMany({
+      data: { status: "cancelled" },
+      where: { conversationId: id, status: "pending" },
+    }),
+    prisma.assistantConversation.update({
+      data: { deletedAt: new Date(), pendingNotes: [] },
+      where: { id },
+    }),
+  ]);
+  return true;
 }
 
 export async function listConversations({
@@ -80,7 +110,7 @@ export async function listConversations({
     orderBy: { updatedAt: "desc" },
     select: { id: true, title: true, updatedAt: true },
     take,
-    where: { organizationId, userId },
+    where: { deletedAt: null, organizationId, userId },
   });
 }
 
@@ -411,6 +441,14 @@ export async function buildChatItems({
               },
             });
             items.push(null as unknown as ChatItem);
+          }
+        }
+        if (!block.is_error && name === "create_standalone_document") {
+          const card = parseToolResult(
+            block.content,
+          ) as StandaloneDocumentCard | null;
+          if (card?.documentId) {
+            items.push({ card, id: itemId, kind: "standalone" });
           }
         }
         if (!block.is_error && name && DRAFT_TOOLS.has(name)) {
