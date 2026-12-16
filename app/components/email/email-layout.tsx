@@ -143,10 +143,10 @@ function PoweredBy({ appName }: { appName: string }) {
       </Text>
       <Img
         alt={appName}
-        height="24"
+        height="30"
         src={LOGO_URL}
         style={{ display: "block", margin: "0 auto" }}
-        width="58"
+        width="72"
       />
     </Section>
   );
