@@ -95,19 +95,18 @@ describe("app emails", () => {
     expect(text).toContain("Powered by");
   });
 
-  test("given: a new booking, should: show the business at the top and the app at the bottom", async () => {
+  test("given: a new booking for the team, should: show the app's logo, not the business's, and no powered-by line", async () => {
     const html = await render(
       <BookingRequestEmail
         appName="Sequai"
         bookingUrl="https://app.example.com/b/1"
         details={[{ label: "Customer", value: "Tolu" }]}
         formName="Booking form"
-        organizationLogoUrl="https://res.cloudinary.com/demo/mascot.png"
         organizationName="Mascot 'N' Momentz"
       />,
     );
 
-    expect(html).toContain("https://res.cloudinary.com/demo/mascot.png");
-    expect(html).toContain("Powered by");
+    expect(html).toContain("sequai-logo-email");
+    expect(html).not.toContain("Powered by");
   });
 });

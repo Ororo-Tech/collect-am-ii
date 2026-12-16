@@ -1,64 +1,83 @@
-# Welcome to Sequai!
+# Sequai
 
-A modern, production-ready template for building full-stack B2B & B2C SaaS
-applications using React Router.
+**Every deal, moving forward.**
 
-[![YouTbe thumbnail](https://i.ytimg.com/vi/5p45AbpL4bo/maxresdefault.jpg)](https://www.youtube.com/watch?v=5p45AbpL4bo)
+Sequai is a sales workflow app for small businesses. You set up your process
+once (quote, booking invoice, payment, receipt), and every sale follows it.
+Customers get one link where they accept, negotiate and pay, and you stay in
+control of each step.
 
-You can
-[click here to watch the video](https://www.youtube.com/watch?v=5p45AbpL4bo)
-explaining the template.
+## What it does
+
+- 🧭 **Workflows** – Build the steps a sale goes through and reuse them. Each
+  sale moves through its workflow, with the next step always clear.
+- 🤝 **Sales and the deal room** – Every sale has a customer-facing page where
+  the customer reviews documents, accepts terms and pays, without needing an
+  account. Caution (deposit) and refunds are handled too.
+- 📝 **Booking forms** – Build forms in Sequai, link options to your products so
+  every response comes in costed, set availability, and share one link (or QR
+  code).
+- 📄 **Documents** – Quotes, invoices, receipts and more from templates, with
+  your own letterhead and terms, sent as PDFs by email.
+- 🛍️ **Products and customers** – Your price list and your customers' details,
+  reused across forms, documents and sales.
+- ✨ **Assistant** – Ask Sequai in plain words. It reads your bookings,
+  customers and prices, answers questions, and drafts documents or sets things
+  up for you to review (powered by Claude).
+- 💳 **Payments** – Customers pay through [Paystack](https://paystack.com/) or
+  [Stripe](https://stripe.com/), and the sale updates itself.
+- 👥 **Teams** – Multi-tenant organizations with role-based memberships,
+  notifications, and an email when new form responses arrive.
+- 🌙 Dark mode, and English and German translations.
 
 ## Tech Stack
 
-- 📖 [React Router](https://reactrouter.com/)
-- 🔒 [TypeScript](https://www.typescriptlang.org/) by default
-- 🎉 [TailwindCSS](https://tailwindcss.com/) for styling
-- 🎨 [Shadcn UI](https://ui.shadcn.com/) components
+- 📖 [React Router](https://reactrouter.com/) (v7) and
+  [TypeScript](https://www.typescriptlang.org/)
+- 🎉 [TailwindCSS](https://tailwindcss.com/) and
+  [Shadcn UI](https://ui.shadcn.com/) components
 - 🗄️ [Postgres](https://www.postgresql.org/) (Docker) with
   [Prisma](https://www.prisma.io/)
+- 🔒 [Auth0](https://auth0.com/) (email sign-in code and Google) with
+  app-managed cookie sessions
+- 📧 [Resend](https://resend.com/) for email
+- 🗃️ [Cloudinary](https://cloudinary.com/) for image uploads
+- 🤖 [Anthropic](https://www.anthropic.com/) (Claude) for the assistant
+- 🌐 [i18next](https://www.i18next.com/) and
+  [remix-i18next](https://github.com/sergiodxa/remix-i18next) for translations
 - 🧹 [Biome](https://biomejs.dev/) for linting and formatting
-- ⚡️ [Vitest](https://vitest.dev/) for testing
-- 🎭 [Playwright](https://playwright.dev/) for E2E testing
-- 🛠️ [Commitizen](https://commitizen-tools.github.io/commitizen/),
-  [Commitlint](https://commitlint.js.org/), and
-  [Husky](https://typicode.github.io/husky/) for enforced commit conventions.
+- ⚡️ [Vitest](https://vitest.dev/) for unit tests and
+  [Playwright](https://playwright.dev/) for end-to-end tests (with
+  [Axe](https://www.npmjs.com/package/@axe-core/playwright) for accessibility)
+- 🛠️ [Commitlint](https://commitlint.js.org/) and
+  [Husky](https://typicode.github.io/husky/) for enforced conventional commits
 
-## Features
+## Brand
 
-- 🔒 Authentication with [Auth0](https://auth0.com/) (email sign-in code
-  delivered through Resend, Google OAuth) and app-managed cookie sessions
-- 📦 Postgres in Docker (`docker compose`)
-- 🗃️ Image uploads with [Cloudinary](https://cloudinary.com/)
-- 💳 Billing with [Stripe](https://stripe.com/)
-- 📧 Emails with [Resend](https://resend.com/)
-- 👥 Multi-tenant organizations with role-based memberships
-- 🌙 Dark mode
-- 🔔 Notifications
-- 🔍 [Axe](https://www.npmjs.com/package/@axe-core/playwright) for accessibility
-  testing
-- 🌐 Internationalization with [i18next](https://www.i18next.com/) and
-  [remix-i18next](https://github.com/sergiodxa/remix-i18next)
-- 📦 And much more...
+The logo is a rounded lowercase `sequai` wordmark over a forward-pointing green
+arrow. The files live in `public/`: `sequai-logo.svg` (for light backgrounds),
+`sequai-logo-dark-mode.svg`, `sequai-icon.svg` (the `s` tile used for the
+favicon), `sequai-logo-email.png` (emails), `apple-touch-icon.png` and
+`sequai-og.png` (link previews). Colours: Deep Forest `#153F32`, Fresh Green
+`#A9D98D`, Soft Canvas `#F5F6EF`, Charcoal `#26332D`, Sage Mist `#DDE9DF`.
 
-All the services this template uses have generous free tiers, so you can get
-started at any budget.
+Emails sent to your team show the Sequai logo. Emails a business sends its
+customers show that business's logo and name, with "Powered by" Sequai at the
+bottom.
 
-## General
+## Testing
 
-This template is tens of thousands of lines of code. It can be scary to navigate
-such a big foreign project. Luckily this template has good test coverage.
-
-Why is good test coverage important for a template? For the same reason why it's
-good for your own code base. You want to avoid accidentally breaking something
-when you update the template and change or ammend its code.
+The project has good test coverage (Vitest for logic and components, Playwright
+for flows). Run the tests before you change behaviour, so you notice quickly if
+something breaks.
 
 ## Getting Started
 
 Get the code:
 
 ```bash
-npx create-react-router@latest --template Orololuwa/react-router-saas-template
+git clone https://github.com/Ororo-Tech/collect-am-ii.git
+cd collect-am-ii
 ```
 
 ### Installation
@@ -209,6 +228,22 @@ This function is under the hood in `validateFormData` in
 3. Set the `RESEND_API_KEY` environment variable to the API key you just
    created.
 
+### Paystack
+
+Customers pay for sales through Paystack (amounts are in naira). Set
+`PAYSTACK_SECRET_KEY` to your secret key (use a test key in development) and
+point a Paystack webhook at `/api/v1/paystack/webhooks/checkout`.
+
+### Assistant (Anthropic)
+
+The in-app assistant uses Claude. Set `ANTHROPIC_API_KEY` to turn it on; leave
+it empty to turn the assistant off. You can also set:
+
+- `ASSISTANT_MODEL` – `claude-haiku-5-5` (default, cheapest), `claude-sonnet-5-5`
+  or `claude-opus-5-5`.
+- `ASSISTANT_DAILY_MESSAGE_LIMIT` – messages each organization may send per UTC
+  day (default 100).
+
 ### Stripe
 
 Install the Stripe CLI:
@@ -258,7 +293,7 @@ This project comes with a specific pricing pre-configured:
 trial. The free trial is 14 days and always for the highest plan.
 
 If you need different pricing structures (e.g. freemium, one-time payments,
-etc.) you'll have to write that code yourself. But this template's structure
+etc.) you'll have to write that code yourself. But the code's structure
 makes it easy to customize the pricing page, the web hook handlers, etc. (NOTE:
 the public `/pricing` page has a free tier, but that's just to show you how to
 do it in the UI. The actual app has no free tier.)
@@ -635,7 +670,7 @@ connecting to real Stripe or Auth0 instances.
 
 ### Routing
 
-This template uses [flat routes](https://github.com/kiliman/remix-flat-routes).
+Sequai uses [flat routes](https://github.com/kiliman/remix-flat-routes).
 
 ### i18n
 
@@ -819,7 +854,7 @@ for CI).
 
 ### AI-Driven Development
 
-This template leverages and was written with **AI-Driven Development (AIDD)**,
+Sequai is built with **AI-Driven Development (AIDD)**,
 where you steer high-level design and let AI generate the bulk of your
 implementation via
 [**SudoLang**](https://github.com/paralleldrive/sudolang-llm-support), a
@@ -875,7 +910,7 @@ npm run build
 
 ### Docker Deployment
 
-This template includes three Dockerfiles optimized for different package
+The repository includes three Dockerfiles optimized for different package
 managers:
 
 - `Dockerfile` - for npm
@@ -940,19 +975,10 @@ your tests will tell you if anything is broken.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for more information.
 
-## Check Out the Epic Stack
+## Acknowledgements
 
-Some of the code of this starter template was taken from or inspired by the
-[Epic Stack](https://github.com/epicweb-dev/epic-stack) from
-[Kent C. Dodds](http://kentcdodds.com/). His template has different defaults, so
-check it out if you're looking for a different opinionated starter template.
-
-## Built with ❤️ by [ReactSquad](https://reactsquad.io/)
-
-If you want to hire senior React developers to augment your team, or build your
-entire product from scratch,
-[schedule a call with us](https://www.reactsquad.io/schedule-a-call).
-
-## [Buidl!](https://www.urbandictionary.com/define.php?term=%23BUIDL)
-
-Now go out there make some magic! 🧙‍♂️
+Sequai started from the
+[React Router SaaS template](https://github.com/janhesters/react-router-saas-template)
+by [ReactSquad](https://reactsquad.io/), some of which was taken from or
+inspired by the [Epic Stack](https://github.com/epicweb-dev/epic-stack) from
+[Kent C. Dodds](http://kentcdodds.com/).
