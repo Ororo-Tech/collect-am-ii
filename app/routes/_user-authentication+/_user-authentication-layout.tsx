@@ -63,8 +63,11 @@ export default function UserAuthenticationLayout() {
           className="relative flex items-center gap-2 font-semibold"
           to={href("/")}
         >
-          <img alt="" className="size-6" src={SEQUAI_LOGO_DARK_MODE_URL} />
-          <span className="font-mono">{tCommon("appName")}</span>
+          <img
+            alt={tCommon("appName")}
+            className="h-7 w-auto"
+            src={SEQUAI_LOGO_DARK_MODE_URL}
+          />
         </Link>
         <div className="relative my-auto py-10">
           <StepsIllustration />

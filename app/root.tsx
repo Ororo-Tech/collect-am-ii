@@ -43,25 +43,11 @@ import { getDomainUrl } from "./utils/get-domain-url.server";
 import { honeypot } from "./utils/honeypot.server";
 import { useNonce } from "./utils/nonce-provider";
 import { securityMiddleware } from "./utils/security-middleware.server";
-import {
-  SEQUAI_LOGO_DARK_MODE_URL,
-  SEQUAI_LOGO_URL,
-} from "./utils/static-assets";
+import { SEQUAI_ICON_URL } from "./utils/static-assets";
 import { getToast } from "./utils/toast.server";
 
 export const links: Route.LinksFunction = () => [
-  {
-    rel: "icon",
-    type: "image/svg+xml",
-    href: SEQUAI_LOGO_URL,
-    media: "(prefers-color-scheme: light)",
-  },
-  {
-    rel: "icon",
-    type: "image/svg+xml",
-    href: SEQUAI_LOGO_DARK_MODE_URL,
-    media: "(prefers-color-scheme: dark)",
-  },
+  { href: SEQUAI_ICON_URL, rel: "icon", type: "image/svg+xml" },
   { href: "/favicon.ico", rel: "icon", sizes: "32x32" },
   { href: "/apple-touch-icon.png", rel: "apple-touch-icon" },
   { href: sonnerStyles, rel: "stylesheet" },
