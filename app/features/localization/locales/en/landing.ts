@@ -1,7 +1,7 @@
 export default {
   assistant: {
     description:
-      "Ask CollectAm in plain words. It reads your bookings, customers and prices, drafts the documents and sets things up — you stay in control, and nothing goes out until you say so.",
+      "Ask Sequai in plain words. It knows the workflows you've set up and reads your bookings, customers and prices, then drafts the documents and sets things up — you stay in control, and nothing goes out until you say so.",
     eyebrow: "The assistant",
     mock: {
       ask: "Draft Adaeze's booking",
@@ -11,7 +11,7 @@ export default {
       reply:
         "I've drafted an invoice from the booking's package and extras. Review and send when you're ready.",
       review: "Review & send",
-      title: "Ask CollectAm",
+      title: "Ask Sequai",
     },
     points: {
       answer: {
@@ -30,11 +30,11 @@ export default {
         title: "Drafts your documents",
       },
     },
-    title: "An assistant that knows your business",
+    title: "An assistant that knows your workflows",
   },
   bookingForms: {
     description:
-      "Build a booking form in CollectAm — your questions, your prices, your branding. Share one link on Instagram, WhatsApp or a QR code, and every response arrives priced and ready to become a sale.",
+      "Capture interest with a booking form built in Sequai — your questions, your prices, your branding. Share one link on Instagram, WhatsApp or a QR code, and every enquiry arrives priced and ready to become a sale.",
     eyebrow: "Booking forms",
     mock: {
       business: "Eko Hall",
@@ -67,21 +67,21 @@ export default {
         title: "Share it anywhere",
       },
     },
-    title: "Take bookings from a single link",
+    title: "Turn enquiries into opportunities",
   },
   cta: {
     buttons: {
-      primary: "Get started free",
+      primary: "Get started",
       secondary: "See pricing",
     },
     description:
-      "Set up your first workflow in minutes. No card needed, and your customers never need an account.",
-    title: "Your next sale can run itself",
+      "Give your business a clearer process and spend less time coordinating every transaction. No card needed, and your customers never need an account.",
+    title: "Your next deal can move itself forward.",
   },
   dealRoom: {
     description:
-      "Every sale gets a private link. Your customer opens it on any phone or laptop and handles their side without signing up.",
-    eyebrow: "The sale room",
+      "Every deal gets a private link. Your customer opens it on any phone or laptop to review the offer, negotiate, accept terms and pay, without signing up. The deal moves forward on both sides.",
+    eyebrow: "The deal room",
     mock: {
       accept: "Accept quote",
       business: "Eko Hall",
@@ -151,7 +151,7 @@ export default {
     title: "Questions, answered",
   },
   features: {
-    eyebrow: "Everything around the sale",
+    eyebrow: "Everything around the deal",
     items: {
       caution: {
         description:
@@ -192,7 +192,7 @@ export default {
     title: "The rest is already taken care of",
   },
   footer: {
-    copyright: "© {{year}} CollectAm. All rights reserved.",
+    copyright: "© {{year}} Sequai. All rights reserved.",
     links: {
       documentation: "Documentation",
       pricing: "Pricing",
@@ -206,7 +206,7 @@ export default {
       twitter: "X formerly known as Twitter",
     },
     tagline:
-      "Bookings, quotes, invoices, payments and receipts that run themselves.",
+      "Every deal, moving forward. Bookings, quotes, invoices, payments and receipts in one connected process.",
   },
   header: {
     login: "Log in",
@@ -222,15 +222,15 @@ export default {
     register: "Get started",
   },
   hero: {
-    badge: "Sales automation with an AI assistant",
+    badge: "Structured momentum for every deal",
     cta: {
-      primary: "Get started free",
+      primary: "Get started",
       secondary: "See how it works",
     },
     description:
-      "CollectAm runs every sale through your own workflow — booking forms, quotes, invoices, payments and receipts go out on their own. An AI assistant drafts and answers for you, so you just review and get paid.",
+      "Turn customer enquiries into completed sales with a business process that runs itself. Sequai connects every step, from the first interaction to the final payment, while keeping you in control.",
     mock: {
-      assistantName: "Ask CollectAm",
+      assistantName: "Ask Sequai",
       assistantPrompt: "Draft Adaeze's booking",
       customer: "Adaeze Okafor",
       dealTitle: "Hall booking · 14 December",
@@ -253,7 +253,7 @@ export default {
       workflow: "Event booking",
     },
     note: "Free to start. No card needed.",
-    title: "Turn enquiries into paid, <1>without the admin.</1>",
+    title: "Every deal, <1>moving forward.</1>",
   },
   howItWorks: {
     eyebrow: "How it works",
@@ -274,7 +274,12 @@ export default {
         title: "Map how you sell",
       },
     },
-    title: "Set it up once. Every sale follows it.",
+    title: "Set up your process once. Let every deal follow it.",
+  },
+  meta: {
+    description:
+      "Set up your sales process once and every deal follows it. Sequai connects booking forms, quotes, invoices, payments and receipts, and you step in only when something needs you.",
+    title: "Sequai — Every deal, moving forward.",
   },
   trades: {
     items: {

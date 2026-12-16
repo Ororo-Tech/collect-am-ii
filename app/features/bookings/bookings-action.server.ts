@@ -91,7 +91,7 @@ export async function createBookingFormAction({
 }
 
 /**
- * Creates a booking form built in CollectAm from a sample, and opens it in
+ * Creates a booking form built in Sequai from a sample, and opens it in
  * the builder. The member who makes it hears about its bookings.
  */
 export async function buildBookingFormAction({

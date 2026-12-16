@@ -52,7 +52,7 @@ test.describe("account settings", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: /settings/i }),
     ).toBeVisible();
-    await expect(page).toHaveTitle(/account | CollectAm/i);
+    await expect(page).toHaveTitle(/account | Sequai/i);
     await expect(page.getByText(/manage your account settings/i)).toBeVisible();
     await expect(page.getByRole("link", { name: /back/i })).toHaveAttribute(
       "href",
@@ -171,7 +171,7 @@ test.describe("account settings", () => {
     expect(updatedUser?.name).toEqual(newName);
     // With server-side uploads, the file is uploaded to Cloudinary
     expect(updatedUser?.imageUrl).toMatch(
-      /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/v\d+\/CollectAm\/user-avatars\//,
+      /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/v\d+\/Sequai\/user-avatars\//,
     );
 
     await deleteUserAccountFromDatabaseById(user.id);
@@ -241,7 +241,7 @@ test.describe("account settings", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /CollectAm/i,
+        name: /Sequai/i,
       }),
     ).toBeVisible();
     expect(getPath(page)).toEqual("/");
@@ -291,7 +291,7 @@ test.describe("account settings", () => {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /CollectAm/i,
+        name: /Sequai/i,
       }),
     ).toBeVisible();
     expect(getPath(page)).toEqual("/");

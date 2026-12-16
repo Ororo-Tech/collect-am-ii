@@ -26,7 +26,7 @@ beforeEach(() => {
   captured = undefined;
   nextResponse = () => HttpResponse.json({ id: "email_123" });
   vi.stubEnv("RESEND_API_KEY", "re_test_key");
-  vi.stubEnv("EMAIL_FROM", "CollectAm <documents@example.com>");
+  vi.stubEnv("EMAIL_FROM", "Sequai <documents@example.com>");
   return () => {
     vi.unstubAllEnvs();
   };
@@ -53,7 +53,7 @@ describe("sendDocumentEmail()", () => {
       attachments: [
         { content: pdfBuffer.toString("base64"), filename: "invoice.pdf" },
       ],
-      from: "CollectAm <documents@example.com>",
+      from: "Sequai <documents@example.com>",
       html: "<p>Hello <strong>there</strong></p>",
       reply_to: "sender@example.org",
       subject: "Your invoice",

@@ -1,10 +1,15 @@
 export default {
   layout: {
-    backgroundPathsTitle: "Animated background paths",
     home: "Home",
     panelDescription:
       "Quotes, invoices, payments and receipts that move on their own, and one link where your customers accept, negotiate and pay.",
     panelTitle: "Every sale, from quote to paid.",
+    steps: {
+      invoice: "Booking invoice",
+      payment: "Payment",
+      quote: "Quote",
+      receipt: "Receipt",
+    },
   },
   login: {
     emailLabel: "Email",

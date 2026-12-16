@@ -200,7 +200,7 @@ export default {
     role: "What this answer is",
     noRole: "Just an answer",
     roleHint:
-      "CollectAm uses these to find the customer and the event's date, time and place.",
+      "Sequai uses these to find the customer and the event's date, time and place.",
     roles: {
       company: "Company",
       address: "Customer address",
@@ -409,7 +409,7 @@ export default {
   forms: {
     title: "Your forms",
     description:
-      "Booking forms you build here, and forms that send their responses to CollectAm, such as a Google Form.",
+      "Booking forms you build here, and forms that send their responses to Sequai, such as a Google Form.",
     kindNative: "Booking form",
     kindGoogle: "Google Form",
     statusDraft: "Not published",
@@ -435,7 +435,7 @@ export default {
       creating: "Creating…",
     },
     nativeSettings:
-      "This is a booking form built in CollectAm. Its questions and prices are in the builder.",
+      "This is a booking form built in Sequai. Its questions and prices are in the builder.",
     openBuilder: "Open the builder",
     add: "Connect a form",
     addTitle: "Connect a form",
@@ -464,7 +464,7 @@ export default {
     settings: "Settings",
     recipients: "Who hears about new responses",
     recipientsHint:
-      "They get a notification in CollectAm and an email. If nobody is ticked, every member hears.",
+      "They get a notification in Sequai and an email. If nobody is ticked, every member hears.",
     notifyEmails: "Also email",
     notifyEmailsHint:
       "Up to 5 addresses outside your team, one per line. Each email shows the customer's name, phone, email, package, event and venue.",
@@ -474,13 +474,13 @@ export default {
     pausedHintNative:
       "While paused, the form's page says bookings are paused and takes no responses.",
     pausedHint:
-      "While paused, CollectAm refuses new responses. They stay in Google Forms; run sendAllResponses later to bring them in.",
+      "While paused, Sequai refuses new responses. They stay in Google Forms; run sendAllResponses later to bring them in.",
     save: "Save",
     saving: "Saving…",
     reload: "Something on this page changed. Reload it and try again.",
     fieldMap: "Which question is which",
     fieldMapHint:
-      "CollectAm reads these details from every response. It guessed from the question titles; check each one.",
+      "Sequai reads these details from every response. It guessed from the question titles; check each one.",
     fieldMapWaiting:
       "Submit one response to the form first. Its questions will show up here to match.",
     quoteMap: {
@@ -525,8 +525,7 @@ export default {
       step2: "Replace what's in the editor with the script below and save.",
       step3:
         "Project Settings → Script Properties → add collect-am-api-key with your API key as the value.",
-      step4:
-        "Triggers → Add trigger: sendToCollectAm, From form, On form submit.",
+      step4: "Triggers → Add trigger: sendToSequai, From form, On form submit.",
       step5:
         "Submit a test response. It shows up in Forms within a few seconds.",
     },

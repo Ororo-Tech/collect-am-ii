@@ -69,7 +69,7 @@ test.describe("login page", () => {
     await page.goto(path);
 
     // The page title is correct.
-    await expect(page).toHaveTitle(/login | CollectAm/i);
+    await expect(page).toHaveTitle(/login | Sequai/i);
 
     // The register button has the correct link.
     await expect(page.getByRole("link", { name: /sign up/i })).toHaveAttribute(

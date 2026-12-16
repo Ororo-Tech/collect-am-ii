@@ -45,7 +45,7 @@ async function workflowIsActive(organizationId: string, workflowId: string) {
 
 export const listBookingFormsInputSchema = z.object({});
 
-/** The organization's forms, built in CollectAm or connected. */
+/** The organization's forms, built in Sequai or connected. */
 export async function listBookingForms(
   _input: z.output<typeof listBookingFormsInputSchema>,
   { organizationId }: AssistantToolContext,

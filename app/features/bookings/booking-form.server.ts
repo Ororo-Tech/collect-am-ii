@@ -42,7 +42,7 @@ import { prisma } from "~/utils/database.server";
 import { slugify } from "~/utils/slugify";
 
 /**
- * Booking forms built in CollectAm, on the server: creating one from a
+ * Booking forms built in Sequai, on the server: creating one from a
  * sample, saving its draft, publishing it, and taking a customer's
  * submission through the same intake as connected Google Forms.
  */

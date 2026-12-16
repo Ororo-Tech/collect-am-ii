@@ -1,10 +1,15 @@
 export default {
   layout: {
-    backgroundPathsTitle: "Animierte Hintergrundpfade",
     home: "Startseite",
     panelDescription:
       "Angebote, Rechnungen, Zahlungen und Belege, die von selbst weiterlaufen, und ein Link, über den deine Kunden annehmen, verhandeln und bezahlen.",
     panelTitle: "Jeder Verkauf, vom Angebot bis zur Zahlung.",
+    steps: {
+      invoice: "Buchungsrechnung",
+      payment: "Zahlung",
+      quote: "Angebot",
+      receipt: "Beleg",
+    },
   },
   login: {
     emailLabel: "E-Mail",

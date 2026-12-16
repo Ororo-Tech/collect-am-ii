@@ -487,7 +487,7 @@ const getDeal = defineAssistantTool({
 
 const createStandaloneDocumentTool = defineAssistantTool({
   description:
-    "Makes a standalone invoice, receipt, quote or estimate with no sale, workflow or sending: for sales that happened outside CollectAm, or when the member just wants a PDF. It is issued at once with the next number, and the reply is a card with Download PDF and Copy link so the member shares it themselves. Use it for receipts too (draft_document can't). Give a saved customer (customerId) or just customerName, the lines, and for receipts how and when it was paid.",
+    "Makes a standalone invoice, receipt, quote or estimate with no sale, workflow or sending: for sales that happened outside Sequai, or when the member just wants a PDF. It is issued at once with the next number, and the reply is a card with Download PDF and Copy link so the member shares it themselves. Use it for receipts too (draft_document can't). Give a saved customer (customerId) or just customerName, the lines, and for receipts how and when it was paid.",
   effect: "write",
   input: standaloneDocumentInputSchema,
   name: "create_standalone_document",
@@ -510,7 +510,7 @@ const shareDocument = defineAssistantTool({
 
 const recordPayment = defineAssistantTool({
   description:
-    "Prepares recording a payment the customer made outside CollectAm (cash, bank transfer, …) for the deal's current payment step. The amount is what that step is due; partial payments aren't supported yet. Nothing is recorded until the member confirms on the card; a receipt follows if the workflow has a receipt step.",
+    "Prepares recording a payment the customer made outside Sequai (cash, bank transfer, …) for the deal's current payment step. The amount is what that step is due; partial payments aren't supported yet. Nothing is recorded until the member confirms on the card; a receipt follows if the workflow has a receipt step.",
   effect: "draft",
   input: z.object({
     dealId: z.string().min(1),
@@ -608,7 +608,7 @@ const listWorkflowSamplesTool = defineAssistantTool({
 
 const createWorkflow = defineAssistantTool({
   description:
-    "Prepares creating a workflow from a built-in sample. Nothing is created until the member confirms on the card; a [CollectAm update] then gives its id, and you can draft with it. paymentTermsDays sets when the first invoice is due (null for no due date). paymentOptions limits how customers pay (default: all); the bank account is where bank transfers go, all three parts or none.",
+    "Prepares creating a workflow from a built-in sample. Nothing is created until the member confirms on the card; a [Sequai update] then gives its id, and you can draft with it. paymentTermsDays sets when the first invoice is due (null for no due date). paymentOptions limits how customers pay (default: all); the bank account is where bank transfers go, all three parts or none.",
   effect: "draft",
   input: z
     .object({
@@ -776,7 +776,7 @@ const draftFromBookingTool = defineAssistantTool({
 
 const listBookingFormsTool = defineAssistantTool({
   description:
-    "Lists the business's forms, built in CollectAm (builtIn) or connected Google Forms: formId, name, public link, whether it's published or paused, its workflow and how many responses it has.",
+    "Lists the business's forms, built in Sequai (builtIn) or connected Google Forms: formId, name, public link, whether it's published or paused, its workflow and how many responses it has.",
   effect: "read",
   input: listBookingFormsInputSchema,
   name: "list_booking_forms",

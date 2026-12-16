@@ -68,7 +68,7 @@ test.describe("general organization settings", () => {
     await expect(
       page.getByRole("link", { name: /return home/i }),
     ).toHaveAttribute("href", "/");
-    expect(await page.title()).toMatch(/404|CollectAm/i);
+    expect(await page.title()).toMatch(/404|Sequai/i);
 
     await teardownOrganizationAndMember({
       organization: otherOrganization,
@@ -91,7 +91,7 @@ test.describe("general organization settings", () => {
     await page.goto(`/organizations/${organization.slug}/settings/general`);
 
     // Verify page content
-    await expect(page).toHaveTitle(/general | CollectAm/i);
+    await expect(page).toHaveTitle(/general | Sequai/i);
     await expect(
       page.getByText(/general settings for this organization/i),
     ).toBeVisible();
@@ -129,7 +129,7 @@ test.describe("general organization settings", () => {
     await page.goto(`/organizations/${organization.slug}/settings/general`);
 
     // Verify page content
-    await expect(page).toHaveTitle(/general | CollectAm/i);
+    await expect(page).toHaveTitle(/general | Sequai/i);
     await expect(
       page.getByText(/general settings for this organization/i),
     ).toBeVisible();
@@ -165,7 +165,7 @@ test.describe("general organization settings", () => {
       await page.goto(`/organizations/${organization.slug}/settings/general`);
 
       // Verify page content
-      await expect(page).toHaveTitle(/general | CollectAm/i);
+      await expect(page).toHaveTitle(/general | Sequai/i);
       await expect(
         page.getByText(/general settings for this organization/i),
       ).toBeVisible();
@@ -226,7 +226,7 @@ test.describe("general organization settings", () => {
       expect(updatedOrganization?.name).toEqual(newName);
       // With server-side uploads, the file is uploaded to Cloudinary
       expect(updatedOrganization?.imageUrl).toMatch(
-        /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/v\d+\/CollectAm\/organization-logos\//,
+        /^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/v\d+\/Sequai\/organization-logos\//,
       );
 
       await teardownOrganizationAndMember({ organization, user });
@@ -243,7 +243,7 @@ test.describe("general organization settings", () => {
       await page.goto(`/organizations/${organization.slug}/settings/general`);
 
       // Verify page content
-      await expect(page).toHaveTitle(/general | CollectAm/i);
+      await expect(page).toHaveTitle(/general | Sequai/i);
       await expect(
         page.getByText(/general settings for this organization/i),
       ).toBeVisible();

@@ -21,9 +21,9 @@ import {
 import type { QuoteMap } from "./booking-quote";
 
 /**
- * Turns a connected form (a Google Form CollectAm has been receiving) into
+ * Turns a connected form (a Google Form Sequai has been receiving) into
  * a draft booking form: its questions in order, what each answer means, and
- * the prices already set up for it. A connected form only tells CollectAm
+ * the prices already set up for it. A connected form only tells Sequai
  * its questions' wording, so each question's type is read from its role, or
  * guessed from the answers customers gave. The business checks the draft in
  * the builder before publishing.

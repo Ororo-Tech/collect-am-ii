@@ -1,23 +1,23 @@
 import { APPS_SCRIPT_KEY_PROPERTY } from "./bookings-constants";
 
 /**
- * The Apps Script a Google Form needs to send its responses to CollectAm,
+ * The Apps Script a Google Form needs to send its responses to Sequai,
  * with this form's address filled in. The API key lives in Script
  * Properties, never in the code.
  */
 export function buildAppsScript(endpointUrl: string) {
   return `// Form → Extensions → Apps Script. Paste this, then:
 // 1. Project Settings → Script Properties → Add script property:
-//    ${APPS_SCRIPT_KEY_PROPERTY} = your CollectAm API key (sk_live_…)
-// 2. Triggers → Add trigger: sendToCollectAm, From form, On form submit.
+//    ${APPS_SCRIPT_KEY_PROPERTY} = your Sequai API key (sk_live_…)
+// 2. Triggers → Add trigger: sendToSequai, From form, On form submit.
 var COLLECT_AM_URL = '${endpointUrl}';
 
-function sendToCollectAm(e) {
+function sendToSequai(e) {
   post(e.response);
 }
 
 // Run once by hand to send responses that came in before the trigger.
-// Responses CollectAm already has are skipped.
+// Responses Sequai already has are skipped.
 function sendAllResponses() {
   FormApp.getActiveForm().getResponses().forEach(post);
 }
@@ -44,7 +44,7 @@ function post(response) {
     muteHttpExceptions: true
   });
   if (res.getResponseCode() >= 300) {
-    console.error('CollectAm said ' + res.getResponseCode() + ': ' + res.getContentText());
+    console.error('Sequai said ' + res.getResponseCode() + ': ' + res.getContentText());
   }
 }
 `;

@@ -452,7 +452,7 @@ export default {
       workflowView: {
         allowSwitch: "Mitglieder dürfen die Ansicht im Editor wechseln",
         allowSwitchDescription:
-          "Zeigt oben in jedem Workflow den Umschalter zwischen Schritten und Canvas. CollectAm merkt sich die Wahl jeder Person.",
+          "Zeigt oben in jedem Workflow den Umschalter zwischen Schritten und Canvas. Sequai merkt sich die Wahl jeder Person.",
         canvas: "Canvas",
         canvasDescription:
           "Eine Karte des Verkaufs von Anfang bis Ende, die bei jedem Schritt zeigt, wer handelt: du oder die Kundschaft.",

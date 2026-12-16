@@ -32,7 +32,7 @@ export function DealRoomSection() {
     <section className="border-foreground border-y-2 bg-surface-sunken py-24 sm:py-32">
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
         <div>
-          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-accent-pink text-xs shadow-[2px_2px_0_0_var(--foreground)]">
+          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-brand text-xs shadow-[2px_2px_0_0_var(--foreground)]">
             {t("eyebrow")}
           </span>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
@@ -45,7 +45,7 @@ export function DealRoomSection() {
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
             {POINTS.map((point) => (
               <li className="flex items-start gap-4" key={point.key}>
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-accent-pink/15 text-accent-pink shadow-[2px_2px_0_0_var(--foreground)]">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-brand-accent/15 text-brand shadow-[2px_2px_0_0_var(--foreground)]">
                   <point.icon aria-hidden="true" className="size-5" />
                 </span>
                 <div>
@@ -117,7 +117,7 @@ function DealRoomMock() {
           <div className="rounded-lg border-2 border-foreground bg-card py-2 text-center text-sm font-semibold shadow-[3px_3px_0_0_var(--foreground)]">
             {t("suggest")}
           </div>
-          <div className="bg-accent-pink text-white rounded-lg border-2 border-foreground py-2 text-center text-sm font-semibold shadow-[3px_3px_0_0_var(--foreground)]">
+          <div className="bg-brand-accent text-on-brand-accent rounded-lg border-2 border-foreground py-2 text-center text-sm font-semibold shadow-[3px_3px_0_0_var(--foreground)]">
             {t("accept")}
           </div>
         </div>

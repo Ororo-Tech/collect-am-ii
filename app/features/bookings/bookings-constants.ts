@@ -11,7 +11,7 @@ export const BOOKING_INTAKE_RATE_LIMIT = 30;
 export const BOOKINGS_PAGE_SIZE = 25;
 
 export const CREATE_BOOKING_FORM_INTENT = "createBookingForm";
-/** Creates a booking form built in CollectAm, from a sample. */
+/** Creates a booking form built in Sequai, from a sample. */
 export const BUILD_BOOKING_FORM_INTENT = "buildBookingForm";
 export const SAVE_BOOKING_FORM_INTENT = "saveBookingForm";
 export const DELETE_BOOKING_FORM_INTENT = "deleteBookingForm";

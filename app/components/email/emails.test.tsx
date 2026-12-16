@@ -10,7 +10,7 @@ describe("app emails", () => {
   test("given: a sender's message, should: render it inside the layout with the logo", async () => {
     const html = await render(
       <DocumentEmail
-        appName="CollectAm"
+        appName="Sequai"
         bodyHtml="<p>Please find our <strong>invoice</strong> attached.</p>"
         organizationName="Studio"
         subject="Invoice INV-0042"
@@ -21,14 +21,14 @@ describe("app emails", () => {
     // No logo: the business's initials at the top, the app's logo at the bottom.
     expect(html).toContain(">S</p>");
     expect(html).toContain("Powered by");
-    expect(html).toContain("collectam-logo-email");
+    expect(html).toContain("sequai-logo-email");
     expect(html).toContain("Reply to this email to reach Studio");
   });
 
   test("given: a deal document from a business with a logo, should: show its logo, point to the attachment and leave out the raw link", async () => {
     const email = (
       <DealDocumentEmail
-        appName="CollectAm"
+        appName="Sequai"
         buttonText="View receipt online"
         customerName="Emmanuel"
         dealTitle="End-of-Year Staff Appreciation"
@@ -58,7 +58,7 @@ describe("app emails", () => {
   test("given: a logo that isn't an https address, should: fall back to initials", async () => {
     const html = await render(
       <DealDocumentEmail
-        appName="CollectAm"
+        appName="Sequai"
         buttonText="View invoice and pay"
         customerName="Tolu"
         dealTitle="Surprise"
@@ -79,7 +79,7 @@ describe("app emails", () => {
     const text = await render(
       <AcceptedTermsEmail
         acceptedOn="9 December 2026"
-        appName="CollectAm"
+        appName="Sequai"
         customerName="Tolu"
         documentLabel="quote QUO-0004"
         sender={{ logoUrl: null, name: "Mascot 'N' Momentz" }}
@@ -98,7 +98,7 @@ describe("app emails", () => {
   test("given: a new booking, should: show the business at the top and the app at the bottom", async () => {
     const html = await render(
       <BookingRequestEmail
-        appName="CollectAm"
+        appName="Sequai"
         bookingUrl="https://app.example.com/b/1"
         details={[{ label: "Customer", value: "Tolu" }]}
         formName="Booking form"

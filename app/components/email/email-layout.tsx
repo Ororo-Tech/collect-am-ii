@@ -16,18 +16,17 @@ import type { CSSProperties, ReactNode } from "react";
 import { createContext, useContext } from "react";
 
 /** The app's primary colour, as hex for email clients. */
-export const EMAIL_PRIMARY = "#f44250";
+export const EMAIL_PRIMARY = "#153F32";
 
-const LOGO_URL =
-  "https://res.cloudinary.com/df1fw15ei/image/upload/v1793261538/CollectAm/app-assets/collectam-logo-email_abjxmi.png";
+const LOGO_URL = "https://collect-am.orololuwa.dev/sequai-logo-email.png";
 
 const colors = {
-  border: "#e7e7ea",
+  border: "#DDE9DF",
   faint: "#a1a1aa",
-  muted: "#52525b",
-  page: "#f6f6f7",
-  subtle: "#71717a",
-  text: "#18181b",
+  muted: "#55645C",
+  page: "#F5F6EF",
+  subtle: "#5E6D65",
+  text: "#26332D",
 };
 
 const fontFamily =

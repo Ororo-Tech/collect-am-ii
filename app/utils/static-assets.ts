@@ -1,6 +1,6 @@
 // The brand logos ship with the app, from `public/`.
-export const COLLECTAM_LOGO_URL = "/collectam-logo.svg";
-export const COLLECTAM_LOGO_DARK_MODE_URL = "/collectam-logo-dark-mode.svg";
+export const SEQUAI_LOGO_URL = "/sequai-logo.svg";
+export const SEQUAI_LOGO_DARK_MODE_URL = "/sequai-logo-dark-mode.svg";
 
 /**
  * Sample company logos used by the document templates. They are full URLs

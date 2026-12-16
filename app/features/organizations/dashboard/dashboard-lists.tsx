@@ -320,7 +320,7 @@ const stageTones = {
 
 /** Fill for each stage in the split bar and its legend key. */
 const stageFills = {
-  awaitingPayment: "bg-accent-orange",
+  awaitingPayment: "bg-warning",
   toSend: "bg-icon",
   withCustomer: "bg-info",
 } as const satisfies Record<DealStage, string>;

@@ -14,7 +14,7 @@ import { normalizePhone } from "~/features/customers/phone";
 z.config({ jitless: true });
 
 /**
- * Booking forms built in CollectAm: what a form is made of, the checks it
+ * Booking forms built in Sequai: what a form is made of, the checks it
  * must pass to be published, how publishing turns its questions into the
  * field map and pricing rules every connected form has, and how a customer's
  * submission becomes the answers a booking stores. Shared by the builder, the
@@ -117,7 +117,7 @@ export type FormQuestion = {
   label: string;
   help: string;
   required: boolean;
-  /** What the answer means to CollectAm: the customer's name, the date… */
+  /** What the answer means to Sequai: the customer's name, the date… */
   role: BookingField | null;
   showIf: FormCondition | null;
   /** Choice and checkboxes. */

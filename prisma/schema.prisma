@@ -925,7 +925,7 @@ model DocumentSequence {
 }
 
 /// An invoice, receipt, quote or estimate made on its own: no deal, no
-/// workflow. For sales that happened outside CollectAm, or a quick PDF to
+/// workflow. For sales that happened outside Sequai, or a quick PDF to
 /// download and share. It keeps the look it was issued with.
 model StandaloneDocument {
   id              String       @id @default(cuid(2))
@@ -1055,7 +1055,7 @@ model BusinessDocument {
 enum BookingSourceKind {
   /// A Google Form whose Apps Script posts each response.
   googleForm
-  /// A booking form built in CollectAm, answered at /book/:slug.
+  /// A booking form built in Sequai, answered at /book/:slug.
   native
 }
 
@@ -1068,7 +1068,7 @@ enum BookingRequestStatus {
   spam
 }
 
-/// A booking form connected to CollectAm, such as a Google Form that posts
+/// A booking form connected to Sequai, such as a Google Form that posts
 /// its responses here.
 model BookingSource {
   id             String                   @id @default(cuid(2))
@@ -1081,7 +1081,7 @@ model BookingSource {
   /// The workflow bookings from this form follow.
   workflowId     String?
   workflow       Workflow?                @relation(fields: [workflowId], references: [id], onDelete: SetNull)
-  /// Which question holds each detail CollectAm uses, by the form's item id:
+  /// Which question holds each detail Sequai uses, by the form's item id:
   /// `{ customerName?, phone?, email?, eventDate?, eventTime?, venue?, package? }`
   fieldMap       Json                     @default("{}")
   /// The questions seen in the latest response: `[{ itemId, question }]`.
@@ -1098,13 +1098,13 @@ model BookingSource {
   createdBy      UserAccount?             @relation("BookingSourceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   recipients     BookingSourceRecipient[]
   requests       BookingRequest[]
-  /// The form itself, for a booking form built in CollectAm.
+  /// The form itself, for a booking form built in Sequai.
   form           BookingForm?
 
   @@index([organizationId, archivedAt])
 }
 
-/// A booking form built in CollectAm. Edits go to the draft; customers see
+/// A booking form built in Sequai. Edits go to the draft; customers see
 /// the published version.
 model BookingForm {
   sourceId           String               @id

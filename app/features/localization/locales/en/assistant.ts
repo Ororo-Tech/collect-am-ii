@@ -218,10 +218,10 @@ export default {
     untitled: "Untitled chat",
   },
   newChat: "New chat",
-  open: "Ask CollectAm",
+  open: "Ask Sequai",
   pageTitle: "Assistant",
   panelDescription: "Drafts wait for you to press Send.",
-  panelTitle: "Ask CollectAm",
+  panelTitle: "Ask Sequai",
   thinking: "Thinking…",
   setup: {
     cancel: "Cancel",

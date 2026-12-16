@@ -2,23 +2,23 @@ import type { ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";
 import {
-  COLLECTAM_LOGO_DARK_MODE_URL,
-  COLLECTAM_LOGO_URL,
+  SEQUAI_LOGO_DARK_MODE_URL,
+  SEQUAI_LOGO_URL,
 } from "~/utils/static-assets";
 
-export function CollectAmLogo({ className, ...props }: ComponentProps<"img">) {
+export function SequaiLogo({ className, ...props }: ComponentProps<"img">) {
   return (
     <>
       <img
-        alt="CollectAm"
+        alt="Sequai"
         className={cn("h-8 w-auto dark:hidden", className)}
-        src={COLLECTAM_LOGO_URL}
+        src={SEQUAI_LOGO_URL}
         {...props}
       />
       <img
-        alt="CollectAm"
+        alt="Sequai"
         className={cn("hidden h-8 w-auto dark:block", className)}
-        src={COLLECTAM_LOGO_DARK_MODE_URL}
+        src={SEQUAI_LOGO_DARK_MODE_URL}
         {...props}
       />
     </>

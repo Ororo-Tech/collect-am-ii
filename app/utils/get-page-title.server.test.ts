@@ -10,7 +10,7 @@ const createMockT = (pageTitle: string): TFunction => {
         return pageTitle.split(".")[0];
       }
       case "appName": {
-        return "CollectAm";
+        return "Sequai";
       }
       default: {
         return key;
@@ -26,7 +26,7 @@ describe("getPageTitle", () => {
     const mockT = createMockT("login.pageTitle");
 
     const actual = getPageTitle(mockT, "login.pageTitle");
-    const expected = "login | CollectAm";
+    const expected = "login | Sequai";
 
     expect(actual).toEqual(expected);
   });
@@ -35,7 +35,7 @@ describe("getPageTitle", () => {
     const mockT = createMockT("register.pageTitle");
 
     const actual = getPageTitle(mockT, "register.pageTitle");
-    const expected = "register | CollectAm";
+    const expected = "register | Sequai";
 
     expect(actual).toEqual(expected);
   });

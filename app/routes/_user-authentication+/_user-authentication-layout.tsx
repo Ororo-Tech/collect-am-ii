@@ -1,85 +1,94 @@
-import { ChevronLeftIcon } from "lucide-react";
+import { CheckIcon, ChevronLeftIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { href, Link, Outlet, useMatch } from "react-router";
 
-import type { Route } from "./+types/_user-authentication-layout";
-import { CollectAmLogo } from "~/components/collectam-logo";
 import { Button } from "~/components/ui/button";
 import { ThemeToggle } from "~/features/color-scheme/theme-toggle";
-import { FloatingPaths } from "~/features/user-authentication/floating-paths";
+import { cn } from "~/lib/utils";
+import { SEQUAI_LOGO_DARK_MODE_URL } from "~/utils/static-assets";
 
-/**
- * Loader for the auth layout.
- * Determines whether to show animations based on the environment.
- * We disable animations in test mode to significantly speed up Playwright tests
- * and prevent performance issues in CI environments.
- */
-export async function loader() {
-  return {
-    shouldShowAnimations: process.env.NODE_ENV !== "test",
-  };
+const STEPS = ["quote", "invoice", "payment", "receipt"] as const;
+
+/** Flat, hard-edged stepped path of cards: an illustration, no images. */
+function StepsIllustration() {
+  const { t } = useTranslation("userAuthentication", {
+    keyPrefix: "layout.steps",
+  });
+
+  return (
+    <ol aria-hidden="true" className="relative flex flex-col gap-4">
+      {STEPS.map((step, index) => {
+        const last = index === STEPS.length - 1;
+        return (
+          <li
+            className={cn(
+              "relative flex w-56 items-center gap-3 rounded-xl border-2 border-foreground bg-card px-4 py-3 font-semibold text-foreground text-sm shadow-[5px_5px_0_0_var(--brand-accent)]",
+              index === 1 && "ml-12",
+              index === 2 && "ml-24",
+              index === 3 && "ml-36",
+            )}
+            key={step}
+          >
+            <span
+              className={cn(
+                "flex size-7 items-center justify-center rounded-full border-2 border-foreground font-mono text-xs",
+                last ? "bg-brand-accent text-on-brand-accent" : "bg-brand-soft",
+              )}
+            >
+              {last ? <CheckIcon className="size-4" /> : index + 1}
+            </span>
+            {t(step)}
+          </li>
+        );
+      })}
+    </ol>
+  );
 }
 
-export default function UserAuthenticationLayout({
-  loaderData,
-}: Route.ComponentProps) {
+export default function UserAuthenticationLayout() {
   const { t } = useTranslation("userAuthentication", { keyPrefix: "layout" });
   const { t: tCommon } = useTranslation("translation");
   const loginMatch = useMatch(href("/login"));
   const registerMatch = useMatch(href("/register"));
-  const { shouldShowAnimations } = loaderData;
 
   return (
     <main className="relative md:h-screen md:overflow-hidden lg:grid lg:grid-cols-2">
       {/* Left side */}
-      <div className="bg-muted/60 relative hidden h-full flex-col border-r p-10 lg:flex">
-        <div className="from-background to-transparent absolute inset-0 z-10 bg-linear-to-t" />
-        <Link
-          className="z-10 flex items-center gap-2 font-medium"
-          to={href("/")}
-        >
-          <CollectAmLogo alt="" className="size-6" />
-          {tCommon("appName")}
-        </Link>
-        <div className="z-10 mt-auto max-w-md space-y-3">
-          <p className="text-3xl font-medium tracking-tight text-balance">
-            {t("panelTitle")}
-          </p>
-          <p className="text-muted-foreground text-pretty">
-            {t("panelDescription")}
-          </p>
-        </div>
-        <div className="absolute inset-0">
-          {shouldShowAnimations && (
-            <>
-              <FloatingPaths position={1} />
-              <FloatingPaths position={-1} />
-            </>
-          )}
-        </div>
-        {/* Covers the paths once public/images/auth-panel.jpg exists; a missing file just leaves them showing. */}
+      <div className="relative hidden h-full flex-col overflow-hidden border-foreground border-r-2 bg-brand-deep p-10 text-white lg:flex">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[url(/images/auth-panel.jpg)] bg-cover bg-center"
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.07)_1px,transparent_1px)] bg-size-[56px_56px]"
         />
+        <Link
+          className="relative flex items-center gap-2 font-semibold"
+          to={href("/")}
+        >
+          <img alt="" className="size-6" src={SEQUAI_LOGO_DARK_MODE_URL} />
+          <span className="font-mono">{tCommon("appName")}</span>
+        </Link>
+        <div className="relative my-auto py-10">
+          <StepsIllustration />
+        </div>
+        <div className="relative max-w-md space-y-3">
+          <p className="text-3xl font-extrabold tracking-tight text-balance">
+            {t("panelTitle")}
+          </p>
+          <p className="text-pretty text-white/70">{t("panelDescription")}</p>
+        </div>
       </div>
 
       {/* Right side */}
       <div className="relative flex flex-col justify-center">
         <div
           aria-hidden
-          className="absolute inset-0 isolate opacity-60 contain-strict"
-        >
-          <div className="-translate-y-87.5 absolute top-0 right-0 h-320 w-140 rounded-full bg-[radial-gradient(68.54%_68.72%_at_55.02%_31.46%,--theme(--color-primary/.06)_0,hsla(0,0%,55%,.02)_50%,--theme(--color-primary/.01)_80%)]" />
-          <div className="absolute top-0 right-0 h-320 w-60 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,--theme(--color-primary/.04)_0,--theme(--color-primary/.01)_80%,transparent_100%)] [translate:5%_-50%]" />
-          <div className="-translate-y-87.5 absolute top-0 right-0 h-320 w-60 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,--theme(--color-primary/.04)_0,--theme(--color-primary/.01)_80%,transparent_100%)]" />
-        </div>
+          className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_6%,transparent)_1px,transparent_1px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_80%_70%_at_50%_40%,black_30%,transparent)]"
+        />
         {(loginMatch || registerMatch) && (
           <>
             <Button
               asChild
-              className="absolute top-7 left-5 z-10"
-              variant="ghost"
+              className="absolute top-7 left-5 z-10 border-2 border-foreground bg-card shadow-[3px_3px_0_0_var(--foreground)]"
+              variant="outline"
             >
               <Link to={href("/")}>
                 <ChevronLeftIcon />

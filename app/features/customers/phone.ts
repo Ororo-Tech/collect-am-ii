@@ -1,4 +1,4 @@
-/** Nigeria, where most CollectAm businesses are. */
+/** Nigeria, where most Sequai businesses are. */
 export const DEFAULT_PHONE_COUNTRY_CODE = "234";
 
 /**

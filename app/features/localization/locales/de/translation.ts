@@ -1,5 +1,5 @@
 export default {
-  appName: "CollectAm",
+  appName: "Sequai",
   breadcrumbNavigation: "Navigationspfad",
   notFound: {
     description:

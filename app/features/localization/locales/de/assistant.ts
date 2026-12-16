@@ -226,10 +226,10 @@ export default {
     untitled: "Chat ohne Titel",
   },
   newChat: "Neuer Chat",
-  open: "CollectAm fragen",
+  open: "Sequai fragen",
   pageTitle: "Assistent",
   panelDescription: "Entwürfe warten, bis du auf Senden drückst.",
-  panelTitle: "CollectAm fragen",
+  panelTitle: "Sequai fragen",
   thinking: "Denkt nach…",
   setup: {
     cancel: "Abbrechen",
