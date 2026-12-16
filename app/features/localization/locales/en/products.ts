@@ -1,6 +1,8 @@
 export default {
   breadcrumb: "Products",
   detail: {
+    back: "Back to products",
+    backToDetails: "Back to product",
     active: "Active",
     added: "Added",
     archive: "Archive",

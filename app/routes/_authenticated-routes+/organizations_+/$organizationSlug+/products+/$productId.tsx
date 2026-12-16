@@ -1,7 +1,7 @@
 import type { SubmissionResult } from "@conform-to/react/future";
-import { ArchiveIcon, ArchiveRestoreIcon } from "lucide-react";
+import { ArchiveIcon, ArchiveRestoreIcon, ChevronLeftIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { data, href, useFetcher, useNavigation } from "react-router";
+import { data, href, Link, useFetcher, useNavigation } from "react-router";
 
 import type { Route } from "./+types/$productId";
 import { Badge } from "~/components/ui/badge";
@@ -90,6 +90,16 @@ export default function EditProductRoute({
   if (!isEditing) {
     return (
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
+        <Button asChild className="-ml-2 self-start" size="sm" variant="ghost">
+          <Link
+            to={href("/organizations/:organizationSlug/products", {
+              organizationSlug: params.organizationSlug,
+            })}
+          >
+            <ChevronLeftIcon aria-hidden="true" />
+            {t("detail.back")}
+          </Link>
+        </Button>
         <ProductDetail
           editTo={`${href(
             "/organizations/:organizationSlug/products/:productId",
@@ -106,6 +116,17 @@ export default function EditProductRoute({
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6 lg:px-6">
+      <Button asChild className="-ml-2 self-start" size="sm" variant="ghost">
+        <Link
+          to={href("/organizations/:organizationSlug/products/:productId", {
+            organizationSlug: params.organizationSlug,
+            productId: product.id,
+          })}
+        >
+          <ChevronLeftIcon aria-hidden="true" />
+          {t("detail.backToDetails")}
+        </Link>
+      </Button>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
