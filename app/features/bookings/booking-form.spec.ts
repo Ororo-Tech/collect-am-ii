@@ -152,7 +152,7 @@ const answers: Record<string, string[]> = {
 const read = (values: Record<string, string[]>) => (id: string) =>
   values[id] ?? [];
 
-describe("booking forms built in CollectAm", () => {
+describe("booking forms built in Sequai", () => {
   test("given: a new form from a sample, should: start as an unpublished draft at its own address", async () => {
     const { source } = await setup();
     const form = await prisma.bookingForm.findUniqueOrThrow({

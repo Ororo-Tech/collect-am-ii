@@ -231,7 +231,7 @@ export function AssistantWorkspace({
         <div className="hidden items-center gap-2 border-b px-5 py-3 md:flex">
           <span
             aria-hidden="true"
-            className="from-accent-orange to-accent-pink flex size-7 items-center justify-center rounded-full bg-gradient-to-br text-white"
+            className="from-brand-deep to-brand-accent flex size-7 items-center justify-center rounded-full bg-gradient-to-br text-white"
           >
             <SparklesIcon className="size-3.5" />
           </span>

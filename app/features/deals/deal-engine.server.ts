@@ -382,7 +382,7 @@ async function completeStep(
 }
 
 /**
- * How a sent document reaches the customer: by email from CollectAm, or
+ * How a sent document reaches the customer: by email from Sequai, or
  * downloaded by the business to share themselves (nothing is emailed).
  */
 export type DocumentDelivery = "email" | "download";

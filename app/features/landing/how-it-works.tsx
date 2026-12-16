@@ -13,9 +13,9 @@ const STEPS = ["workflow", "deal", "run"] as const;
 
 /** A flat tint per card header, for playful variety. */
 const STEP_TINTS: Record<(typeof STEPS)[number], string> = {
-  deal: "bg-accent-orange/20",
+  deal: "bg-brand-soft",
   run: "bg-emerald-400/20",
-  workflow: "bg-accent-pink/20",
+  workflow: "bg-brand-accent/20",
 };
 
 export function HowItWorks() {
@@ -30,7 +30,7 @@ export function HowItWorks() {
     <section className="scroll-mt-20 py-24 sm:py-32" id="how-it-works">
       <div className="container mx-auto px-4">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-accent-pink text-xs shadow-[2px_2px_0_0_var(--foreground)]">
+          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-brand text-xs shadow-[2px_2px_0_0_var(--foreground)]">
             {t("eyebrow")}
           </span>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
@@ -51,7 +51,7 @@ export function HowItWorks() {
                 {visuals[step]}
               </div>
               <div className="p-6">
-                <p className="text-accent-pink font-mono text-xs font-semibold">
+                <p className="text-brand font-mono text-xs font-semibold">
                   0{index + 1}
                 </p>
                 <h3 className="mt-2 text-lg font-bold">
@@ -115,7 +115,7 @@ function DealVisual() {
       </div>
       <div className="flex items-center justify-between border-t-2 border-foreground/10 pt-2">
         <div className="bg-foreground/60 h-2 w-10 rounded-full" />
-        <div className="bg-accent-pink h-2 w-14 rounded-full" />
+        <div className="bg-brand-accent h-2 w-14 rounded-full" />
       </div>
     </div>
   );
@@ -135,7 +135,7 @@ function RunVisual() {
               <CheckIcon className="size-2.5" strokeWidth={3} />
             </span>
           ) : (
-            <span className="bg-accent-pink size-2.5 rounded-full border border-foreground" />
+            <span className="bg-brand-accent size-2.5 rounded-full border border-foreground" />
           )}
           <div className="bg-muted-foreground/30 h-2 flex-1 rounded-full" />
         </div>

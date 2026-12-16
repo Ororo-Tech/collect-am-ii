@@ -65,7 +65,7 @@ export default {
   },
   new: {
     settleAfterHint:
-      'Das Veranstaltungs- oder Check-out-Datum. Nutze unten "Kaution hinzufügen", damit die Kaution erfasst wird; CollectAm erinnert dich nach diesem Datum an die Abrechnung. Leer lassen, um das Datum des Termins zu nutzen.',
+      'Das Veranstaltungs- oder Check-out-Datum. Nutze unten "Kaution hinzufügen", damit die Kaution erfasst wird; Sequai erinnert dich nach diesem Datum an die Abrechnung. Leer lassen, um das Datum des Termins zu nutzen.',
     eventAtLabel: "Datum und Uhrzeit des Termins (optional)",
     eventAtHint:
       "Für Buchungen und Veranstaltungen. Rechnungen, die vor dem Termin fällig sind, nutzen es, und die Kaution kann danach abgerechnet werden.",
@@ -344,7 +344,7 @@ export default {
     dealWon: "Alle Schritte erledigt, der Verkauf ist abgeschlossen",
     dealLost: "{{actor}} hat den Verkauf als verloren markiert",
     dealCancelled: "{{actor}} hat den Verkauf abgebrochen",
-    system: "CollectAm",
+    system: "Sequai",
     customer: "Der Kunde",
     someone: "Jemand",
   },

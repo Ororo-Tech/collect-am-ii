@@ -437,7 +437,7 @@ export default {
       workflowView: {
         allowSwitch: "Let members switch views in the editor",
         allowSwitchDescription:
-          "Shows the Steps and Canvas switch at the top of each workflow. CollectAm remembers each person's choice.",
+          "Shows the Steps and Canvas switch at the top of each workflow. Sequai remembers each person's choice.",
         canvas: "Canvas",
         canvasDescription:
           "A map of the sale from start to finish, showing who acts at each step: you or the customer.",

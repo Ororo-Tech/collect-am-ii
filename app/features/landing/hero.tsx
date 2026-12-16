@@ -5,6 +5,7 @@ import {
   FileTextIcon,
   ReceiptIcon,
   SparklesIcon,
+  WorkflowIcon,
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -40,17 +41,17 @@ export function Hero() {
       {/* Flat colour blocks with hard borders — neo-brutalist scenery. */}
       <div
         aria-hidden="true"
-        className="-z-10 absolute -top-16 -right-10 size-64 rotate-12 rounded-3xl border-2 border-foreground/70 bg-accent-pink/20"
+        className="-z-10 absolute -top-16 -right-10 size-64 rotate-12 rounded-3xl border-2 border-foreground/70 bg-brand-accent/20"
       />
       <div
         aria-hidden="true"
-        className="-z-10 absolute top-44 -left-16 size-40 -rotate-6 rounded-3xl border-2 border-foreground/70 bg-accent-orange/20"
+        className="-z-10 absolute top-44 -left-16 size-40 -rotate-6 rounded-3xl border-2 border-foreground/70 bg-brand-deep/20"
       />
 
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-[1fr_1.05fr]">
         <div className="text-center lg:text-left">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3.5 py-1.5 font-semibold text-sm shadow-[3px_3px_0_0_var(--foreground)]">
-            <SparklesIcon className="size-3.5 text-accent-pink" />
+            <WorkflowIcon className="size-3.5 text-brand" />
             {t("badge")}
           </span>
 
@@ -58,7 +59,7 @@ export function Hero() {
             <Trans
               components={{
                 1: (
-                  <span className="-mx-1 -rotate-1 inline-block rounded-lg border-2 border-foreground bg-accent-pink px-2 text-white shadow-[3px_3px_0_0_var(--foreground)]" />
+                  <span className="-mx-1 -rotate-1 inline-block rounded-lg border-2 border-foreground bg-brand-accent px-2 text-on-brand-accent shadow-[3px_3px_0_0_var(--foreground)]" />
                 ),
               }}
               i18nKey="hero.title"
@@ -73,7 +74,7 @@ export function Hero() {
           <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Button
               asChild
-              className="border-2 border-foreground bg-accent-pink text-white shadow-[4px_4px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-accent-pink/90 hover:shadow-[2px_2px_0_0_var(--foreground)]"
+              className="border-2 border-foreground bg-brand-accent text-on-brand-accent shadow-[4px_4px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-brand-accent/90 hover:shadow-[2px_2px_0_0_var(--foreground)]"
               size="lg"
             >
               <Link to={href("/register")}>
@@ -112,7 +113,7 @@ function HeroScene() {
     >
       <div className="relative rounded-2xl border-2 border-foreground bg-card p-5 shadow-[8px_8px_0_0_var(--foreground)] sm:p-6">
         <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-accent-pink font-bold text-sm text-white">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-brand-accent font-bold text-sm text-on-brand-accent">
             AO
           </div>
           <div className="min-w-0 flex-1">
@@ -132,7 +133,7 @@ function HeroScene() {
               className={cn(
                 "flex items-center gap-3 rounded-xl border-2 px-3 py-2.5",
                 step.state === "active"
-                  ? "border-foreground bg-accent-pink/10 shadow-[3px_3px_0_0_var(--foreground)]"
+                  ? "border-foreground bg-brand-accent/10 shadow-[3px_3px_0_0_var(--foreground)]"
                   : "border-transparent",
               )}
               key={step.key}
@@ -159,7 +160,7 @@ function HeroScene() {
                 className={cn(
                   "text-xs",
                   step.state === "active"
-                    ? "font-semibold text-accent-pink"
+                    ? "font-semibold text-brand"
                     : "text-muted-foreground",
                 )}
               >
@@ -173,7 +174,7 @@ function HeroScene() {
       {/* The assistant, drafting for a booking: AI as a co-star up front. */}
       <div className="-right-2 -bottom-6 absolute w-72 rotate-2 rounded-xl border-2 border-foreground bg-card p-4 shadow-[6px_6px_0_0_var(--foreground)] sm:-right-10 sm:-bottom-10">
         <div className="flex items-center gap-2 font-semibold text-muted-foreground text-xs">
-          <SparklesIcon className="size-3.5 text-accent-pink" />
+          <SparklesIcon className="size-3.5 text-brand" />
           {t("assistantName")}
         </div>
         <div className="mt-3 ml-auto w-fit max-w-[80%] rounded-lg rounded-br-sm border-2 border-foreground bg-foreground px-3 py-1.5 text-background text-xs">
@@ -218,8 +219,8 @@ function StepMarker({ state }: { state: StepState }) {
   if (state === "active") {
     return (
       <span className="relative flex size-5 shrink-0 items-center justify-center">
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-pink/40 motion-reduce:animate-none" />
-        <span className="relative size-3 rounded-full border-2 border-foreground bg-accent-pink" />
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-accent/40 motion-reduce:animate-none" />
+        <span className="relative size-3 rounded-full border-2 border-foreground bg-brand-accent" />
       </span>
     );
   }

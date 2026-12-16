@@ -111,7 +111,7 @@ async function issueInvoice(
     ...setupData.context,
     actionId: draft.draftId,
     delivery,
-    email: { appName: "CollectAm", replyTo: setupData.user.email },
+    email: { appName: "Sequai", replyTo: setupData.user.email },
     payloadHash: draft.payloadHash,
   });
   if (outcome.status !== "confirmed") throw new Error("Not confirmed");

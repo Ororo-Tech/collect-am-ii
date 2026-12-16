@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { href, Link } from "react-router";
 
 import { ThemeToggle } from "../color-scheme/theme-toggle";
-import { CollectAmLogo } from "~/components/collectam-logo";
+import { SequaiLogo } from "~/components/sequai-logo";
 import { Button } from "~/components/ui/button";
 import {
   Sheet,
@@ -38,7 +38,7 @@ export function Header({ className, ...props }: ComponentProps<"header">) {
     >
       <div className="container mx-auto flex h-(--header-height) items-center justify-between gap-2 px-4">
         <Link className="flex items-center gap-2 font-semibold" to="/">
-          <CollectAmLogo alt="" className="size-7 sm:size-6" />
+          <SequaiLogo alt="" className="size-7 sm:size-6" />
           <span className="font-mono">{tCommon("appName")}</span>
         </Link>
 
@@ -64,7 +64,7 @@ export function Header({ className, ...props }: ComponentProps<"header">) {
           </Button>
           <Button
             asChild
-            className="border-2 border-foreground bg-accent-pink text-white shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-accent-pink/90 hover:shadow-[1px_1px_0_0_var(--foreground)]"
+            className="border-2 border-foreground bg-brand-accent text-on-brand-accent shadow-[3px_3px_0_0_var(--foreground)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-brand-accent/90 hover:shadow-[1px_1px_0_0_var(--foreground)]"
             size="sm"
           >
             <Link to={href("/register")}>{t("register")}</Link>

@@ -147,7 +147,7 @@ function TypeSection({
             </span>
             <span className="text-muted-foreground text-sm">
               {info.usedInDeals
-                ? `Your deals send ${info.plural.toLowerCase()} in CollectAm's built-in design until you make one.${
+                ? `Your deals send ${info.plural.toLowerCase()} in Sequai's built-in design until you make one.${
                     workflowCount > 0
                       ? ` ${workflowCount === 1 ? "One of your workflows has" : `${workflowCount} of your workflows have`} a step that sends one.`
                       : ""

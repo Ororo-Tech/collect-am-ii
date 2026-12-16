@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-/** The trades CollectAm ships sample workflows for. */
+/** The trades Sequai ships sample workflows for. */
 const TRADES = [
   "eventCentre",
   "shortLet",

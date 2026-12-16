@@ -96,7 +96,7 @@ function AssistantMark() {
   return (
     <span
       aria-hidden="true"
-      className="from-accent-orange to-accent-pink mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white"
+      className="from-brand-deep to-brand-accent mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white"
     >
       <SparklesIcon className="size-3.5" />
     </span>
@@ -181,7 +181,7 @@ function EmptyState({
     <div className="m-auto flex w-full max-w-xl flex-col items-center gap-6 py-6 text-center">
       <span
         aria-hidden="true"
-        className="from-accent-orange to-accent-pink flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md"
+        className="from-brand-deep to-brand-accent flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md"
       >
         <SparklesIcon className="size-7" />
       </span>

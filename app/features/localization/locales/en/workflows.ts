@@ -246,7 +246,7 @@ export default {
       paystack: "Card, bank or USSD online. Recorded for you.",
       stripe: "Card online. Recorded for you.",
     },
-    notSetUp: "Not set up on this CollectAm yet.",
+    notSetUp: "Not set up on this Sequai yet.",
     account: "Account customers pay into",
     bankName: "Bank",
     accountNumber: "Account number",

@@ -247,7 +247,7 @@ describe("assistant chat", { timeout: 20_000 }, () => {
 
     await confirmAssistantAction({
       actionId: card.draftId,
-      email: { appName: "CollectAm", replyTo: setupData.user.email },
+      email: { appName: "Sequai", replyTo: setupData.user.email },
       organizationId: setupData.organization.id,
       payloadHash: card.payloadHash,
       userId: setupData.user.id,
@@ -276,7 +276,7 @@ describe("assistant chat", { timeout: 20_000 }, () => {
     const card = eventsOf(events, "draft")[0]?.card as DraftCard;
     await confirmAssistantAction({
       actionId: card.draftId,
-      email: { appName: "CollectAm", replyTo: setupData.user.email },
+      email: { appName: "Sequai", replyTo: setupData.user.email },
       organizationId: setupData.organization.id,
       payloadHash: card.payloadHash,
       userId: setupData.user.id,
@@ -290,7 +290,7 @@ describe("assistant chat", { timeout: 20_000 }, () => {
     expect(thanks.content).toEqual([
       {
         text: expect.stringMatching(
-          /^\[CollectAm update\] The member pressed Send on draft .+ sent to the customer as INV-0001\.$/,
+          /^\[Sequai update\] The member pressed Send on draft .+ sent to the customer as INV-0001\.$/,
         ),
         type: "text",
       },

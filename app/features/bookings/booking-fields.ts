@@ -2,7 +2,7 @@ import { z } from "zod";
 
 z.config({ jitless: true });
 
-/** The details CollectAm reads from a booking form's answers. */
+/** The details Sequai reads from a booking form's answers. */
 export const BOOKING_FIELDS = [
   "customerName",
   "phone",

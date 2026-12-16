@@ -1,5 +1,5 @@
 /**
- * Businesses don't have a time zone setting yet; CollectAm's are in Nigeria.
+ * Businesses don't have a time zone setting yet; Sequai's are in Nigeria.
  * Event times people type ("19:30") are read in this zone.
  */
 export const BUSINESS_TIME_ZONE = "Africa/Lagos";

@@ -27,7 +27,7 @@ export interface SendEmailResult {
 /**
  * Builds the From header for documents an organization sends: its name as the
  * display name, on the app's own (Resend-verified) address, e.g.
- * `"Acme via CollectAm" <documents@example.com>`.
+ * `"Acme via Sequai" <documents@example.com>`.
  */
 export function getDocumentSender({
   organizationName,

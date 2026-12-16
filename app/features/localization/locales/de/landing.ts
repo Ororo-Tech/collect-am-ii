@@ -1,7 +1,7 @@
 export default {
   assistant: {
     description:
-      "Frag CollectAm in ganz normalen Worten. Es liest deine Buchungen, Kunden und Preise, entwirft die Dokumente und richtet Dinge ein — du behältst die Kontrolle, und nichts geht raus, bevor du es sagst.",
+      "Frag Sequai in ganz normalen Worten. Es liest deine Buchungen, Kunden und Preise, entwirft die Dokumente und richtet Dinge ein — du behältst die Kontrolle, und nichts geht raus, bevor du es sagst.",
     eyebrow: "Der Assistent",
     mock: {
       ask: "Entwirf Adaezes Buchung",
@@ -11,7 +11,7 @@ export default {
       reply:
         "Ich habe aus dem Paket und den Extras der Buchung eine Rechnung entworfen. Prüfe und sende sie, wenn du bereit bist.",
       review: "Prüfen & senden",
-      title: "Frag CollectAm",
+      title: "Frag Sequai",
     },
     points: {
       answer: {
@@ -30,11 +30,11 @@ export default {
         title: "Entwirft deine Dokumente",
       },
     },
-    title: "Ein Assistent, der dein Geschäft kennt",
+    title: "Ein Assistent, der deine Workflows kennt",
   },
   bookingForms: {
     description:
-      "Baue ein Buchungsformular in CollectAm — deine Fragen, deine Preise, dein Look. Teile einen Link auf Instagram, WhatsApp oder als QR-Code, und jede Antwort kommt bepreist und bereit, ein Verkauf zu werden.",
+      "Erfasse Interesse mit einem in Sequai erstellten Buchungsformular — deine Fragen, deine Preise, dein Look. Teile einen Link auf Instagram, WhatsApp oder als QR-Code, und jede Anfrage kommt bepreist und bereit, ein Verkauf zu werden.",
     eyebrow: "Buchungsformulare",
     mock: {
       business: "Eko Hall",
@@ -67,21 +67,21 @@ export default {
         title: "Teile es überall",
       },
     },
-    title: "Buchungen über einen einzigen Link",
+    title: "Aus Anfragen werden Chancen",
   },
   cta: {
     buttons: {
-      primary: "Kostenlos starten",
+      primary: "Loslegen",
       secondary: "Preise ansehen",
     },
     description:
-      "Richte deinen ersten Workflow in wenigen Minuten ein. Ohne Kreditkarte, und deine Kunden brauchen nie ein Konto.",
-    title: "Dein nächster Verkauf kann von selbst laufen",
+      "Gib deinem Geschäft einen klareren Ablauf und verbringe weniger Zeit damit, jede Transaktion zu koordinieren. Ohne Kreditkarte, und deine Kunden brauchen nie ein Konto.",
+    title: "Dein nächster Deal kann sich selbst voranbringen.",
   },
   dealRoom: {
     description:
-      "Jeder Verkauf bekommt einen privaten Link. Dein Kunde öffnet ihn auf jedem Handy oder Laptop und erledigt seinen Teil, ohne sich zu registrieren.",
-    eyebrow: "Der Verkaufsraum",
+      "Jeder Deal bekommt einen privaten Link. Dein Kunde öffnet ihn auf jedem Handy oder Laptop, prüft das Angebot, verhandelt, akzeptiert die Bedingungen und bezahlt, ohne sich zu registrieren. So kommt der Deal auf beiden Seiten voran.",
+    eyebrow: "Der Deal-Raum",
     mock: {
       accept: "Angebot annehmen",
       business: "Eko Hall",
@@ -151,7 +151,7 @@ export default {
     title: "Fragen und Antworten",
   },
   features: {
-    eyebrow: "Alles rund um den Verkauf",
+    eyebrow: "Alles rund um den Deal",
     items: {
       caution: {
         description:
@@ -192,7 +192,7 @@ export default {
     title: "Um den Rest ist schon gesorgt",
   },
   footer: {
-    copyright: "© {{year}} CollectAm. Alle Rechte vorbehalten.",
+    copyright: "© {{year}} Sequai. Alle Rechte vorbehalten.",
     links: {
       documentation: "Dokumentation",
       pricing: "Preise",
@@ -206,7 +206,7 @@ export default {
       twitter: "X, ehemals Twitter",
     },
     tagline:
-      "Buchungen, Angebote, Rechnungen, Zahlungen und Belege, die von selbst laufen.",
+      "Jeder Deal kommt voran. Buchungen, Angebote, Rechnungen, Zahlungen und Belege in einem verbundenen Ablauf.",
   },
   header: {
     login: "Anmelden",
@@ -222,15 +222,15 @@ export default {
     register: "Loslegen",
   },
   hero: {
-    badge: "Verkaufsautomatisierung mit KI-Assistent",
+    badge: "Strukturierter Schwung für jeden Deal",
     cta: {
-      primary: "Kostenlos starten",
+      primary: "Loslegen",
       secondary: "So funktioniert's",
     },
     description:
-      "CollectAm führt jeden Verkauf durch deinen eigenen Workflow — Buchungsformulare, Angebote, Rechnungen, Zahlungen und Belege gehen von selbst raus. Ein KI-Assistent entwirft und antwortet für dich, du prüfst nur und wirst bezahlt.",
+      "Mach aus Kundenanfragen abgeschlossene Verkäufe, mit einem Geschäftsablauf, der von selbst läuft. Sequai verbindet jeden Schritt, von der ersten Interaktion bis zur letzten Zahlung, und du behältst die Kontrolle.",
     mock: {
-      assistantName: "Frag CollectAm",
+      assistantName: "Frag Sequai",
       assistantPrompt: "Entwirf Adaezes Buchung",
       customer: "Adaeze Okafor",
       dealTitle: "Saalbuchung · 14. Dezember",
@@ -253,7 +253,7 @@ export default {
       workflow: "Buchung Eventlocation",
     },
     note: "Kostenlos starten. Ohne Kreditkarte.",
-    title: "Aus Anfragen wird Bezahltes, <1>ohne den Papierkram.</1>",
+    title: "Jeder Deal, <1>kommt voran.</1>",
   },
   howItWorks: {
     eyebrow: "So funktioniert's",
@@ -274,7 +274,12 @@ export default {
         title: "Abbilden, wie du verkaufst",
       },
     },
-    title: "Einmal einrichten. Jeder Verkauf folgt.",
+    title: "Einmal einrichten. Jeder Deal folgt dem Ablauf.",
+  },
+  meta: {
+    description:
+      "Richte deinen Verkaufsprozess einmal ein, und jeder Deal folgt ihm. Sequai verbindet Buchungsformulare, Angebote, Rechnungen, Zahlungen und Belege, und du greifst nur ein, wenn etwas dich braucht.",
+    title: "Sequai — Jeder Deal kommt voran.",
   },
   trades: {
     items: {

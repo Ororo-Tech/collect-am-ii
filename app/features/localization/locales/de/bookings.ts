@@ -205,7 +205,7 @@ export default {
     helpPlaceholder: "Ein Hinweis unter der Frage (optional)",
     role: "Was diese Antwort ist",
     noRole: "Nur eine Antwort",
-    roleHint: "CollectAm findet damit den Kunden sowie Datum, Uhrzeit und Ort.",
+    roleHint: "Sequai findet damit den Kunden sowie Datum, Uhrzeit und Ort.",
     roles: {
       company: "Firma",
       address: "Adresse des Kunden",
@@ -424,7 +424,7 @@ export default {
   forms: {
     title: "Deine Formulare",
     description:
-      "Buchungsformulare, die du hier erstellst, und Formulare, die ihre Antworten an CollectAm senden, zum Beispiel ein Google-Formular.",
+      "Buchungsformulare, die du hier erstellst, und Formulare, die ihre Antworten an Sequai senden, zum Beispiel ein Google-Formular.",
     kindNative: "Buchungsformular",
     kindGoogle: "Google-Formular",
     statusDraft: "Nicht veröffentlicht",
@@ -450,7 +450,7 @@ export default {
       creating: "Wird erstellt…",
     },
     nativeSettings:
-      "Dies ist ein in CollectAm erstelltes Buchungsformular. Seine Fragen und Preise sind im Editor.",
+      "Dies ist ein in Sequai erstelltes Buchungsformular. Seine Fragen und Preise sind im Editor.",
     openBuilder: "Editor öffnen",
     add: "Formular verbinden",
     addTitle: "Formular verbinden",
@@ -479,7 +479,7 @@ export default {
     settings: "Einstellungen",
     recipients: "Wer von neuen Antworten erfährt",
     recipientsHint:
-      "Sie erhalten eine Benachrichtigung in CollectAm und eine E-Mail. Ist niemand ausgewählt, erfahren es alle Mitglieder.",
+      "Sie erhalten eine Benachrichtigung in Sequai und eine E-Mail. Ist niemand ausgewählt, erfahren es alle Mitglieder.",
     notifyEmails: "Zusätzlich per E-Mail an",
     notifyEmailsHint:
       "Bis zu 5 Adressen außerhalb deines Teams, eine pro Zeile. Jede E-Mail zeigt Name, Telefon, E-Mail, Paket, Termin und Ort.",
@@ -489,14 +489,14 @@ export default {
     pausedHintNative:
       "Während der Pause zeigt die Seite des Formulars, dass Buchungen pausiert sind, und nimmt keine Antworten an.",
     pausedHint:
-      "Während der Pause lehnt CollectAm neue Antworten ab. Sie bleiben in Google Forms; führe später sendAllResponses aus, um sie zu übernehmen.",
+      "Während der Pause lehnt Sequai neue Antworten ab. Sie bleiben in Google Forms; führe später sendAllResponses aus, um sie zu übernehmen.",
     save: "Speichern",
     saving: "Wird gespeichert…",
     reload:
       "Auf dieser Seite hat sich etwas geändert. Lade sie neu und versuche es noch einmal.",
     fieldMap: "Welche Frage ist welche",
     fieldMapHint:
-      "CollectAm liest diese Angaben aus jeder Antwort. Die Zuordnung wurde anhand der Fragetitel geraten; prüfe sie.",
+      "Sequai liest diese Angaben aus jeder Antwort. Die Zuordnung wurde anhand der Fragetitel geraten; prüfe sie.",
     fieldMapWaiting:
       "Sende zuerst eine Antwort über das Formular. Seine Fragen erscheinen dann hier zum Zuordnen.",
     quoteMap: {
@@ -544,7 +544,7 @@ export default {
       step3:
         "Projekteinstellungen → Skripteigenschaften → füge collect-am-api-key mit deinem API-Schlüssel als Wert hinzu.",
       step4:
-        "Trigger → Trigger hinzufügen: sendToCollectAm, Aus Formular, Beim Senden des Formulars.",
+        "Trigger → Trigger hinzufügen: sendToSequai, Aus Formular, Beim Senden des Formulars.",
       step5:
         "Sende eine Testantwort. Sie erscheint innerhalb weniger Sekunden unter Formulare.",
     },

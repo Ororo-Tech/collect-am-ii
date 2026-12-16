@@ -253,7 +253,7 @@ export default {
       paystack: "Karte, Bank oder USSD online. Wird automatisch erfasst.",
       stripe: "Karte online. Wird automatisch erfasst.",
     },
-    notSetUp: "In diesem CollectAm noch nicht eingerichtet.",
+    notSetUp: "In diesem Sequai noch nicht eingerichtet.",
     account: "Konto für Zahlungen",
     bankName: "Bank",
     accountNumber: "Kontonummer",

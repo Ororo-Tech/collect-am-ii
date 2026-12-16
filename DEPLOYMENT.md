@@ -1,6 +1,6 @@
-# Deploying CollectAm
+# Deploying Sequai
 
-CollectAm runs on a VPS (Contabo) with Docker Compose, behind the server's
+Sequai runs on a VPS (Contabo) with Docker Compose, behind the server's
 existing Caddy container (the `proxy` compose project). Caddy reaches the app
 over the shared external `web` network, like the portfolio and Eleven:
 

@@ -44,8 +44,8 @@ import { honeypot } from "./utils/honeypot.server";
 import { useNonce } from "./utils/nonce-provider";
 import { securityMiddleware } from "./utils/security-middleware.server";
 import {
-  COLLECTAM_LOGO_DARK_MODE_URL,
-  COLLECTAM_LOGO_URL,
+  SEQUAI_LOGO_DARK_MODE_URL,
+  SEQUAI_LOGO_URL,
 } from "./utils/static-assets";
 import { getToast } from "./utils/toast.server";
 
@@ -53,15 +53,17 @@ export const links: Route.LinksFunction = () => [
   {
     rel: "icon",
     type: "image/svg+xml",
-    href: COLLECTAM_LOGO_URL,
+    href: SEQUAI_LOGO_URL,
     media: "(prefers-color-scheme: light)",
   },
   {
     rel: "icon",
     type: "image/svg+xml",
-    href: COLLECTAM_LOGO_DARK_MODE_URL,
+    href: SEQUAI_LOGO_DARK_MODE_URL,
     media: "(prefers-color-scheme: dark)",
   },
+  { href: "/favicon.ico", rel: "icon", sizes: "32x32" },
+  { href: "/apple-touch-icon.png", rel: "apple-touch-icon" },
   { href: sonnerStyles, rel: "stylesheet" },
 ];
 

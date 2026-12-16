@@ -154,7 +154,7 @@ describe("terms in the deal room", () => {
     const { customer, document, token } = await setupQuoteWithTerms();
 
     const emailed = await emailDealDocument({
-      appName: "CollectAm",
+      appName: "Sequai",
       documentId: document.id,
     });
     const { data } = await load(token);

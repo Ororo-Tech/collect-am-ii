@@ -49,7 +49,7 @@ export function usePageContext(): PageContext | null {
 }
 
 /**
- * The "Ask CollectAm" button in the top bar and the chat it opens over the
+ * The "Ask Sequai" button in the top bar and the chat it opens over the
  * current page. ⌘K / Ctrl+K toggles it. Remembers the last chat per
  * organization in this browser.
  */

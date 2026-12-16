@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { href, Link } from "react-router";
 
-import { CollectAmLogo } from "~/components/collectam-logo";
+import { SequaiLogo } from "~/components/sequai-logo";
 import { Button } from "~/components/ui/button";
 import { cn } from "~/lib/utils";
 
@@ -39,7 +39,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             className="flex items-center gap-2 font-semibold"
             to={href("/")}
           >
-            <CollectAmLogo alt="" className="size-6" />
+            <SequaiLogo alt="" className="size-6" />
             <span className="font-mono">{tCommon("appName")}</span>
           </Link>
           <p className="text-muted-foreground mt-3 text-sm">{t("tagline")}</p>

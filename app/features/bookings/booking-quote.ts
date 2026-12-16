@@ -21,7 +21,7 @@ export const MAX_COUNT_FROM_ANSWER = 1000;
  * - `adjust`: when the option is chosen, take a percentage off the priced
  *   lines, or add a percentage on top.
  * Plus, optionally, a refundable caution of a fixed amount. The last three
- * come from booking forms built in CollectAm.
+ * come from booking forms built in Sequai.
  */
 export type QuoteRule =
   | {

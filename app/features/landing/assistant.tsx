@@ -24,12 +24,12 @@ export function Assistant() {
 
   return (
     <section
-      className="scroll-mt-20 border-foreground border-y-2 bg-accent-pink/[0.06] py-24 sm:py-32"
+      className="scroll-mt-20 border-foreground border-y-2 bg-brand-accent/[0.06] py-24 sm:py-32"
       id="assistant"
     >
       <div className="container mx-auto grid grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-accent-pink text-xs shadow-[2px_2px_0_0_var(--foreground)]">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-brand text-xs shadow-[2px_2px_0_0_var(--foreground)]">
             <SparklesIcon className="size-3.5" />
             {t("eyebrow")}
           </span>
@@ -45,7 +45,7 @@ export function Assistant() {
               const Icon = icons[point];
               return (
                 <li className="flex items-start gap-4" key={point}>
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-accent-pink/15 text-accent-pink shadow-[2px_2px_0_0_var(--foreground)]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-brand-accent/15 text-brand shadow-[2px_2px_0_0_var(--foreground)]">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <div>
@@ -80,7 +80,7 @@ function ChatScene() {
       className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border-2 border-foreground bg-card shadow-[8px_8px_0_0_var(--foreground)]"
     >
       <div className="flex items-center gap-2 border-b-2 border-foreground px-5 py-3.5">
-        <SparklesIcon className="size-4 text-accent-pink" />
+        <SparklesIcon className="size-4 text-brand" />
         <span className="font-semibold text-sm">{t("title")}</span>
       </div>
 
@@ -117,7 +117,7 @@ function ChatScene() {
             </span>
           </div>
           <div className="mt-3 flex gap-2">
-            <div className="flex-1 rounded-lg border-2 border-foreground bg-accent-pink py-1.5 text-center font-semibold text-white text-xs shadow-[2px_2px_0_0_var(--foreground)]">
+            <div className="flex-1 rounded-lg border-2 border-foreground bg-brand-accent py-1.5 text-center font-semibold text-on-brand-accent text-xs shadow-[2px_2px_0_0_var(--foreground)]">
               {t("review")}
             </div>
             <div className="rounded-lg border-2 border-foreground bg-card px-3 py-1.5 text-center font-semibold text-xs">

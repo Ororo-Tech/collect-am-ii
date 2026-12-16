@@ -57,7 +57,7 @@ export async function readQuoteMapInput({
   const { rules, caution } = parsed.data;
 
   // A Google Form's pricing card edits these three kinds; the rest come
-  // from forms built in CollectAm.
+  // from forms built in Sequai.
   if (
     rules.some(
       (rule) =>

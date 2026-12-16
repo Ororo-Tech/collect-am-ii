@@ -43,7 +43,7 @@ async function confirm(context: AssistantToolContext, actionId: string) {
   return await confirmAssistantAction({
     ...context,
     actionId,
-    email: { appName: "CollectAm", replyTo: "owner@example.com" },
+    email: { appName: "Sequai", replyTo: "owner@example.com" },
     payloadHash: action.payloadHash,
   });
 }

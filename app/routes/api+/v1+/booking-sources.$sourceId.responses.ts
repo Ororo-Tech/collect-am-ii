@@ -98,7 +98,7 @@ export async function action({ request, params, context }: Route.ActionArgs) {
   } catch (error) {
     if (!(error instanceof BookingIntakeError)) throw error;
     return error.code === "formPaused"
-      ? failure(409, "form_paused", "This form is paused in CollectAm.")
+      ? failure(409, "form_paused", "This form is paused in Sequai.")
       : failure(
           404,
           "form_not_found",

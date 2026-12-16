@@ -28,7 +28,7 @@ export function BookingForms() {
         <FormScene />
 
         <div className="order-first lg:order-last">
-          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-accent-pink text-xs shadow-[2px_2px_0_0_var(--foreground)]">
+          <span className="inline-flex items-center rounded-full border-2 border-foreground bg-card px-3 py-1 font-mono font-semibold text-brand text-xs shadow-[2px_2px_0_0_var(--foreground)]">
             {t("eyebrow")}
           </span>
           <h2 className="mt-4 text-balance font-extrabold text-3xl tracking-tight sm:text-4xl">
@@ -41,7 +41,7 @@ export function BookingForms() {
           <ul className="mt-10 space-y-5">
             {POINTS.map((point) => (
               <li className="flex items-start gap-4" key={point.key}>
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-accent-pink/15 text-accent-pink shadow-[2px_2px_0_0_var(--foreground)]">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border-2 border-foreground bg-brand-accent/15 text-brand shadow-[2px_2px_0_0_var(--foreground)]">
                   <point.icon aria-hidden="true" className="size-5" />
                 </span>
                 <div>
@@ -82,7 +82,7 @@ function FormScene() {
         <div className="space-y-4 p-5">
           <p className="font-semibold text-sm">{t("question")}</p>
           <div className="space-y-2">
-            <div className="flex items-center justify-between rounded-lg border-2 border-foreground bg-accent-pink/10 px-3 py-2.5 text-sm shadow-[2px_2px_0_0_var(--foreground)]">
+            <div className="flex items-center justify-between rounded-lg border-2 border-foreground bg-brand-accent/10 px-3 py-2.5 text-sm shadow-[2px_2px_0_0_var(--foreground)]">
               <span className="font-medium">{t("optionOn")}</span>
               <span className="text-muted-foreground text-xs tabular-nums">
                 {money(35_000_000)}
@@ -99,7 +99,7 @@ function FormScene() {
             <CalendarCheckIcon className="size-4" />
             {t("date")}
           </div>
-          <div className="rounded-lg border-2 border-foreground bg-accent-pink py-2 text-center font-semibold text-white text-sm shadow-[3px_3px_0_0_var(--foreground)]">
+          <div className="rounded-lg border-2 border-foreground bg-brand-accent py-2 text-center font-semibold text-on-brand-accent text-sm shadow-[3px_3px_0_0_var(--foreground)]">
             {t("send")}
           </div>
         </div>
