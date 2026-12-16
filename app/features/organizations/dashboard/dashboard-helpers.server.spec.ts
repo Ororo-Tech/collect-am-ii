@@ -79,7 +79,7 @@ describe("getDashboardData()", () => {
         hasPayment: false,
         hasSale: false,
         hasTeammates: false,
-        hasTemplate: false,
+        hasWorkflow: false,
       },
     });
   });

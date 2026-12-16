@@ -224,11 +224,11 @@ export default {
           detail: "Let teammates manage payments and documents with you.",
           title: "Invite your team",
         },
-        template: {
-          action: "Choose template",
+        workflow: {
+          action: "Create workflow",
           detail:
-            "Customers get it by email after they pay. Start from one of ours.",
-          title: "Pick a receipt template",
+            "Set up the steps every sale follows, from quote to receipt. Start from a ready-made one.",
+          title: "Create a workflow",
         },
       },
       title: "Get set up",
