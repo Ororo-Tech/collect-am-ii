@@ -18,6 +18,7 @@ import {
   AvatarUploadInput,
   AvatarUploadPreviewImage,
 } from "~/components/avatar-upload";
+import { StickyActionBar } from "~/components/sticky-action-bar";
 import { Avatar, AvatarFallback } from "~/components/ui/avatar";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -230,27 +231,27 @@ export function ProductForm({
         </div>
 
         <FieldDescription>{t("pricesNote")}</FieldDescription>
-        <div className="flex justify-end gap-2">
-          <Button asChild variant="outline">
-            <Link
-              to={href("/organizations/:organizationSlug/products", {
-                organizationSlug,
-              })}
-            >
-              {t("cancel")}
-            </Link>
-          </Button>
-          <Button
-            disabled={isSaving}
-            name="intent"
-            type="submit"
-            value={SAVE_PRODUCT_INTENT}
-          >
-            {isSaving ? <Spinner /> : null}
-            {t("save")}
-          </Button>
-        </div>
       </FieldSet>
+      <StickyActionBar className="justify-end lg:col-span-2">
+        <Button asChild variant="outline">
+          <Link
+            to={href("/organizations/:organizationSlug/products", {
+              organizationSlug,
+            })}
+          >
+            {t("cancel")}
+          </Link>
+        </Button>
+        <Button
+          disabled={isSaving}
+          name="intent"
+          type="submit"
+          value={SAVE_PRODUCT_INTENT}
+        >
+          {isSaving ? <Spinner /> : null}
+          {t("save")}
+        </Button>
+      </StickyActionBar>
     </Form>
   );
 }
