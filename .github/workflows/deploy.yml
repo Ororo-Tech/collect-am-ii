@@ -1,9 +1,12 @@
 name: Deploy
 
-# Deploys a commit of `dev` to the dev server (https://collect-am.orololuwa.dev).
-# ci.yml calls this after its checks pass on a push to dev.
+# Deploys a commit of `dev` to the dev server (https://collect-am.orololuwa.dev)
+# when it is pushed or merged. Lint, types, tests and commitlint already ran on
+# the pull request (ci.yml), so this only deploys.
 on:
-  workflow_call:
+  push:
+    branches:
+      - dev
   workflow_dispatch:
 
 permissions:
