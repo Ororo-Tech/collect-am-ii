@@ -31,7 +31,7 @@ export default function OnboardingLayout({ loaderData }: Route.ComponentProps) {
       {/* Left side */}
       <div className="relative hidden h-full flex-col overflow-hidden border-r bg-muted/60 p-10 lg:flex">
         <div className="absolute inset-0 z-10 bg-linear-to-t from-background to-transparent" />
-        <SequaiLogo className="mr-auto h-5" />
+        <SequaiLogo className="mr-auto h-10" />
         <div className="z-10 mt-auto">
           <blockquote className="space-y-2">
             <p className="text-xl">&ldquo;{t("quote")}&rdquo;</p>

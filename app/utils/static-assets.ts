@@ -1,4 +1,5 @@
 // The brand logos ship with the app, from `public/`.
+export const SEQUAI_ICON_URL = "/sequai-icon.svg";
 export const SEQUAI_LOGO_URL = "/sequai-logo.svg";
 export const SEQUAI_LOGO_DARK_MODE_URL = "/sequai-logo-dark-mode.svg";
 

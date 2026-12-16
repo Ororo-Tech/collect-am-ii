@@ -39,8 +39,7 @@ export function Footer({ className, ...props }: ComponentProps<"footer">) {
             className="flex items-center gap-2 font-semibold"
             to={href("/")}
           >
-            <SequaiLogo alt="" className="size-6" />
-            <span className="font-mono">{tCommon("appName")}</span>
+            <SequaiLogo alt={tCommon("appName")} className="h-9" />
           </Link>
           <p className="text-muted-foreground mt-3 text-sm">{t("tagline")}</p>
         </div>
