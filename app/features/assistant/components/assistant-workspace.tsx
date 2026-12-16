@@ -102,8 +102,7 @@ function WorkspaceNavigation({
                       className={({ isActive }) =>
                         cn(
                           "hover:bg-accent flex min-h-10 items-center rounded-lg py-1.5 pr-10 pl-3 text-sm transition-colors",
-                          isActive &&
-                            "bg-accent text-foreground before:bg-primary relative font-medium before:absolute before:inset-y-2 before:left-0.5 before:w-0.5 before:rounded-full",
+                          isActive && "bg-accent text-foreground font-medium",
                         )
                       }
                       onClick={onNavigate}
