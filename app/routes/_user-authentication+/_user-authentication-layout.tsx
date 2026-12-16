@@ -65,7 +65,7 @@ export default function UserAuthenticationLayout() {
         >
           <img
             alt={tCommon("appName")}
-            className="h-7 w-auto"
+            className="h-9 w-auto"
             src={SEQUAI_LOGO_DARK_MODE_URL}
           />
         </Link>

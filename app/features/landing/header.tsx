@@ -38,7 +38,7 @@ export function Header({ className, ...props }: ComponentProps<"header">) {
     >
       <div className="container mx-auto flex h-(--header-height) items-center justify-between gap-2 px-4">
         <Link className="flex items-center gap-2 font-semibold" to="/">
-          <SequaiLogo alt={tCommon("appName")} className="h-7 sm:h-6" />
+          <SequaiLogo alt={tCommon("appName")} className="h-8 sm:h-7" />
         </Link>
 
         <nav
