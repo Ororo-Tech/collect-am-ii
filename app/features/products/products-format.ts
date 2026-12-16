@@ -13,7 +13,7 @@ export function getCurrencyExponent(currency: string) {
 
 /**
  * Converts an amount typed in major units ("1500.50") to minor units
- * (150050). Unlike checkout's `toMinorUnits`, zero is allowed, so free items
+ * (150050). Unlike `toMinorUnits` in payments/money, zero is allowed, so free items
  * can be catalogued.
  */
 export function majorToMinorUnits(amountMajor: string, currency: string) {

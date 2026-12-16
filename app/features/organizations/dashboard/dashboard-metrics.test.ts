@@ -58,7 +58,7 @@ describe("pickDashboardCurrency()", () => {
     ).toEqual("NGN");
   });
 
-  test("given: no payments, should: use the checkout pages' default currency", () => {
+  test("given: no payments, should: use the organization's default currency", () => {
     expect(
       pickDashboardCurrency({
         fallback: "ngn",

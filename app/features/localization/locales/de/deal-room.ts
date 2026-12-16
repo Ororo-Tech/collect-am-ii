@@ -20,8 +20,8 @@ export default {
     paymentDescription:
       "Bezahle {{organization}} wie vereinbart. Sobald die Zahlung da ist, wird sie hier bestätigt und deine Quittung folgt.",
     wonTitle: "Alles erledigt",
-    wonDescription: "Vielen Dank! Alle Dokumente dieses Deals stehen unten.",
-    closedTitle: "Dieser Deal ist geschlossen",
+    wonDescription: "Vielen Dank! Alle Dokumente dieses Verkaufs stehen unten.",
+    closedTitle: "Dieser Verkauf ist geschlossen",
     closedDescription: "Wende dich bei Fragen an {{organization}}.",
     validUntil: "Gültig bis {{date}}",
     dueOn: "Fällig am {{date}}",
@@ -43,7 +43,7 @@ export default {
     errors: {
       notPayable: "Gerade ist nichts zu bezahlen. Lade die Seite neu.",
       providerUnavailable:
-        "Diese Zahlungsart ist für diesen Deal nicht verfügbar.",
+        "Diese Zahlungsart ist für diesen Verkauf nicht verfügbar.",
       providerFailed:
         "Die Zahlung konnte nicht gestartet werden. Versuche es gleich noch einmal.",
     },
@@ -229,7 +229,7 @@ export default {
     purchaseOrderRequired: "Gib deine Bestellnummer ein.",
     generic:
       "Etwas ist schiefgelaufen. Lade die Seite neu und versuche es erneut.",
-    dealClosed: "Dieser Deal ist geschlossen.",
+    dealClosed: "Dieser Verkauf ist geschlossen.",
     alreadyAnswered:
       "Auf dieses Dokument wurde bereits geantwortet. Lade die Seite neu.",
     versionChanged:

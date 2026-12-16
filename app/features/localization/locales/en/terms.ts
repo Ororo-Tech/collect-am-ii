@@ -5,7 +5,7 @@ export default {
   newPageTitle: "New terms",
   newTitle: "New terms and conditions",
   newDescription:
-    "Customers read and accept these in the deal room before your quote or invoice is confirmed, and get a copy by email.",
+    "Customers read and accept these in the sale room before your quote or invoice is confirmed, and get a copy by email.",
   list: {
     title: "Terms & Conditions",
     description:
@@ -52,7 +52,7 @@ export default {
       keyPoints: "The key points were filled in too.",
       leftOutIntro: "The introduction before the clauses was left out.",
       leftOutAcceptance:
-        "The signature section at the end was left out: customers accept in the deal room.",
+        "The signature section at the end was left out: customers accept in the sale room.",
       check: "Check each clause, then save.",
     },
     pasteTitle: "Paste your terms",
@@ -73,7 +73,7 @@ export default {
     create: "Create terms",
     save: "Save",
     versionNote:
-      "Changed wording is saved as a new version. Deals already sent keep the version they started with.",
+      "Changed wording is saved as a new version. Sales already sent keep the version they started with.",
     errors: {
       generic:
         "Something in the terms isn't right. Check the clauses and try again.",
@@ -88,7 +88,7 @@ export default {
   versions: {
     title: "Versions",
     description:
-      "Each saved wording. Customers accept the version their deal started with.",
+      "Each saved wording. Customers accept the version their sale started with.",
     version: "Version {{version}}",
     pdf: "PDF",
     preview: "Preview",
@@ -101,7 +101,7 @@ export default {
   },
   archive: "Archive terms",
   archiveHint:
-    "Workflow steps stop asking for them. Deals already running keep their version.",
+    "Workflow steps stop asking for them. Sales already running keep their version.",
   toasts: {
     created: "Created {{name}}.",
     saved: "Saved. The wording didn't change, so no new version.",

@@ -8,13 +8,13 @@ export default {
   },
   templates: {
     description:
-      "How your documents look when deals send them. A workflow step uses the template you pick for it, or your default for that type.",
+      "How your documents look when sales send them. A workflow step uses the template you pick for it, or your default for that type.",
     new: "New template",
     search: "Search templates",
     noMatch: 'No templates match "{{search}}"',
     empty: "No templates yet",
     emptyHint:
-      "Templates set how your quotes, invoices and receipts look when deals send them.",
+      "Templates set how your quotes, invoices and receipts look when sales send them.",
   },
   templateMenu: {
     button: "Letterhead",
@@ -41,7 +41,7 @@ export default {
     breadcrumb: "Letterhead",
     pageTitle: "Letterhead",
     description:
-      "Your logo, colours, fonts and contact details. New templates start from them, and so do your terms PDF, emails and deal room. Templates you already have keep their own look; update one from its Letterhead menu.",
+      "Your logo, colours, fonts and contact details. New templates start from them, and so do your terms PDF, emails and sale room. Templates you already have keep their own look; update one from its Letterhead menu.",
     notSavedYet:
       "Not saved yet. Until you save, documents show your organization's logo and name only.",
     sections: {

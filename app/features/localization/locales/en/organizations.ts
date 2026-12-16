@@ -55,7 +55,6 @@ export default {
   },
   dashboard: {
     activity: {
-      checkoutPageCreated: "Checkout page {{name}} was created",
       empty: "Nothing has happened in the last 30 days.",
       invite: "Invite",
       memberJoined: "{{member}} joined the organization",
@@ -72,7 +71,7 @@ export default {
         "They gave their account. Pay it from your bank, then mark it as sent",
       allClear: "Nothing needs your attention.",
       dealDeclined: "{{customer}} declined {{document}} in {{deal}}",
-      dealDeclinedDetail: "Revise it and send it again, or close the deal",
+      dealDeclinedDetail: "Revise it and send it again, or close the sale",
       dealDraft: "{{step}} for {{deal}} is ready to send",
       dealDraftDetail: "Check it, then send it to {{customer}}",
       dealExpired: "{{document}} for {{deal}} expired {{when}}",
@@ -92,14 +91,14 @@ export default {
     },
     openDeals: {
       empty:
-        "No open deals. Start one to send a customer their first document.",
+        "No open sales. Start one to send a customer their first document.",
       stages: {
         awaitingPayment: "Awaiting payment",
         toSend: "To send",
         withCustomer: "With customer",
       },
-      title_one: "{{count}} open deal",
-      title_other: "{{count}} open deals",
+      title_one: "{{count}} open sale",
+      title_other: "{{count}} open sales",
       value: "Worth {{amount}}",
       viewAll: "View all",
     },
@@ -121,7 +120,7 @@ export default {
       currencyLabel: "Currency",
       greeting: "Welcome back, {{name}}",
       greetingNoName: "Welcome back",
-      newDeal: "New deal",
+      newDeal: "New sale",
       newWorkflow: "New workflow",
       periodLabel: "Period",
       periodOption_one: "{{count}} day",
@@ -200,11 +199,6 @@ export default {
       progress: "{{done}} of {{total}} done",
       skip: "Skip setup",
       steps: {
-        checkoutPage: {
-          action: "Create page",
-          detail: "A link you share for a product, a deposit or an invoice.",
-          title: "Publish your first checkout page",
-        },
         letterhead: {
           action: "Set up letterhead",
           detail: "Your logo, colours and contact details on every document.",
@@ -216,9 +210,14 @@ export default {
           title: "Create your organization",
         },
         payment: {
-          action: "Open checkout pages",
-          detail: "Share your checkout page link with a customer.",
+          action: "Open sales",
+          detail: "Customers pay from the sale's link, or you record it.",
           title: "Take your first payment",
+        },
+        sale: {
+          action: "Start a sale",
+          detail: "Send a customer a quote or an invoice they can pay online.",
+          title: "Start your first sale",
         },
         team: {
           action: "Invite",
@@ -298,7 +297,7 @@ export default {
           customers: "Customers",
           products: "Products",
           workflows: "Workflows",
-          deals: "Deals",
+          deals: "Sales",
           assistant: "Assistant",
           documents: "Documents",
           bookings: "Forms",
@@ -441,7 +440,7 @@ export default {
           "Shows the Steps and Canvas switch at the top of each workflow. CollectAm remembers each person's choice.",
         canvas: "Canvas",
         canvasDescription:
-          "A map of the deal from start to finish, showing who acts at each step: you or the customer.",
+          "A map of the sale from start to finish, showing who acts at each step: you or the customer.",
         description:
           "Choose how workflows open for everyone in {{organizationName}}. Both views edit the same steps.",
         legend: "Default view",

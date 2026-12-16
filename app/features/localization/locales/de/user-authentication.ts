@@ -4,7 +4,7 @@ export default {
     home: "Startseite",
     panelDescription:
       "Angebote, Rechnungen, Zahlungen und Belege, die von selbst weiterlaufen, und ein Link, über den deine Kunden annehmen, verhandeln und bezahlen.",
-    panelTitle: "Jeder Deal, vom Angebot bis zur Zahlung.",
+    panelTitle: "Jeder Verkauf, vom Angebot bis zur Zahlung.",
   },
   login: {
     emailLabel: "E-Mail",

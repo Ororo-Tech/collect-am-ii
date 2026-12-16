@@ -105,7 +105,7 @@ export function DashboardHeader({
           <Link
             to={
               hasWorkflow
-                ? href("/organizations/:organizationSlug/deals/new", {
+                ? href("/organizations/:organizationSlug/sales/new", {
                     organizationSlug,
                   })
                 : href("/organizations/:organizationSlug/workflows/new", {

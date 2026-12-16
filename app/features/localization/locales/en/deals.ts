@@ -1,8 +1,8 @@
 export default {
-  breadcrumb: "Deals",
-  newBreadcrumb: "New deal",
-  pageTitle: "Deals",
-  newPageTitle: "New deal",
+  breadcrumb: "Sales",
+  newBreadcrumb: "New sale",
+  pageTitle: "Sales",
+  newPageTitle: "New sale",
   status: {
     open: "Open",
     won: "Closed",
@@ -34,22 +34,22 @@ export default {
     refunded: "Refunded",
   },
   list: {
-    title: "Deals",
+    title: "Sales",
     description:
-      "Each deal takes one customer through a workflow, from the first document to the receipt.",
-    newDeal: "New deal",
-    filterLabel: "Deal status",
+      "Each sale takes one customer through a workflow, from the first document to the receipt.",
+    newDeal: "New sale",
+    filterLabel: "Sale status",
     open: "Open",
     closed: "Closed",
-    searchLabel: "Search deals",
+    searchLabel: "Search sales",
     searchPlaceholder: "Search by title or customer",
-    empty: "No deals yet",
+    empty: "No sales yet",
     emptyDescription:
-      "Start a deal to send a customer their first document and follow it through to payment.",
-    noClosed: "No closed deals",
-    noResults: 'No deals match "{{search}}"',
+      "Start a sale to send a customer their first document and follow it through to payment.",
+    noClosed: "No closed sales",
+    noResults: 'No sales match "{{search}}"',
     columns: {
-      deal: "Deal",
+      deal: "Sale",
       step: "Current step",
       value: "Value",
       status: "Status",
@@ -72,12 +72,12 @@ export default {
     eventAtInvalid: "Pick a date and time.",
     settleAfterLabel: "Settle the caution after",
     cautionAmountInvalid: "Enter the caution as an amount, like 50000.",
-    title: "New deal",
+    title: "New sale",
     description:
       "Pick a customer and a workflow, then add what you're offering. The first document is saved as a draft so you can check it before sending.",
-    titleLabel: "Deal title",
+    titleLabel: "Sale title",
     titlePlaceholder: "e.g. Website redesign for Ada",
-    titleRequired: "Give the deal a title.",
+    titleRequired: "Give the sale a title.",
     titleTooLong: "Keep the title under 120 characters.",
     customerLabel: "Customer",
     customerPlaceholder: "Choose a customer",
@@ -92,15 +92,15 @@ export default {
     itemsTitle: "What you're offering",
     itemsDescription:
       "These lines go on the first document. Later documents copy them forward.",
-    submit: "Start deal",
+    submit: "Start sale",
     submitting: "Starting…",
     cancel: "Cancel",
     needWorkflow: "Create a workflow first",
     needWorkflowDescription:
-      "Deals follow a workflow. Start one from a sample, it only takes a minute.",
+      "Sales follow a workflow. Start one from a sample, it only takes a minute.",
     createWorkflow: "Create a workflow",
     needCustomer: "Add a customer first",
-    needCustomerDescription: "Deals are always for a customer.",
+    needCustomerDescription: "Sales are always for a customer.",
   },
   items: {
     addCaution: "Add caution fee",
@@ -136,7 +136,7 @@ export default {
   detail: {
     caution: {
       heldFromInvoice:
-        "From the caution line on this deal's documents. Change it if it's different.",
+        "From the caution line on this sale's documents. Change it if it's different.",
       heldHint: "Usually the caution line on your quote or invoice.",
       heldLabel: "Caution you hold ({{currency}})",
       addEvidence: "Add photos or videos",
@@ -158,7 +158,7 @@ export default {
       markRefunded: "Mark refund as sent",
       noDeductions: "Nothing yet. The whole caution goes back.",
       paymentDescription:
-        "Refundable. The customer pays it from the deal page; it isn't counted as income. Record it here if they paid another way.",
+        "Refundable. The customer pays it from the sale page; it isn't counted as income. Record it here if they paid another way.",
       reasonLabel: "What for",
       reasonPlaceholder: "e.g. Broken chair",
       referenceLabel: "Transfer reference (optional)",
@@ -193,15 +193,15 @@ export default {
     workflow: "Workflow",
     eventOn: "Event: {{date}}",
     startedBy: "Started {{date}} by {{name}}",
-    closeDeal: "Close deal",
+    closeDeal: "Close sale",
     markLost: "Mark as lost",
-    cancelDeal: "Cancel deal",
-    closeLostTitle: "Mark this deal as lost?",
-    closeCancelTitle: "Cancel this deal?",
+    cancelDeal: "Cancel sale",
+    closeLostTitle: "Mark this sale as lost?",
+    closeCancelTitle: "Cancel this sale?",
     closeDescription:
-      "The deal stops where it is. Its documents and trail are kept.",
+      "The sale stops where it is. Its documents and trail are kept.",
     keepOpen: "Keep open",
-    confirmClose: "Close deal",
+    confirmClose: "Close sale",
     steps: "Steps",
     stepStatus: {
       pending: "Not started",
@@ -211,8 +211,8 @@ export default {
     currentStep: "Current step",
     dealWon: "All steps are done",
     dealWonDescription:
-      "This deal is complete. Every document is listed below.",
-    dealClosed: "This deal is closed",
+      "This sale is complete. Every document is listed below.",
+    dealClosed: "This sale is closed",
     documentLabel: "{{type}} {{number}}",
     draftNumber: "Draft",
     version: "Version {{version}}",
@@ -226,7 +226,7 @@ export default {
     draftHint:
       "This document hasn't been sent. Check the lines, then send it to {{email}}.",
     draftHintNoEmail:
-      "This document hasn't been sent. The customer has no email address, so after sending, share the deal's link with them.",
+      "This document hasn't been sent. The customer has no email address, so after sending, share the sale's link with them.",
     awaitingHint:
       "Waiting for {{name}} to answer on the share link. If they answer another way, record it here.",
     preview: "Preview",
@@ -240,12 +240,12 @@ export default {
     markDeclined: "Record decline",
     acceptTitle: "Record that the customer accepted",
     acceptDescription:
-      "Use this when they accepted outside the app, e.g. by email or phone. The deal moves to the next step.",
+      "Use this when they accepted outside the app, e.g. by email or phone. The sale moves to the next step.",
     acceptedByLabel: "Accepted by",
     acceptedByRequired: "Enter who accepted.",
     declineTitle: "Record that the customer declined",
     declineDescription:
-      "The deal stays open, so you can revise the document and send it again.",
+      "The sale stays open, so you can revise the document and send it again.",
     reasonLabel: "Reason (optional)",
     confirm: "Save",
     cancel: "Cancel",
@@ -279,7 +279,7 @@ export default {
     onlineAttempts: "Online payments",
     shareLink: "Share link",
     shareLinkDescription:
-      "Anyone with this link can see the deal's documents, accept them, ask for changes and send you messages. It's in every email you send.",
+      "Anyone with this link can see the sale's documents, accept them, ask for changes and send you messages. It's in every email you send.",
     copyLink: "Copy link",
     copied: "Copied",
     openLink: "Open",
@@ -301,7 +301,7 @@ export default {
   },
   messages: {
     title: "Messages",
-    empty: "No messages yet. Notes you add here stay with the deal.",
+    empty: "No messages yet. Notes you add here stay with the sale.",
     placeholder: "Write a message…",
     send: "Send",
     bodyRequired: "Write a message first.",
@@ -310,7 +310,7 @@ export default {
     customer: "Customer",
   },
   events: {
-    dealCreated: "{{actor}} started the deal",
+    dealCreated: "{{actor}} started the sale",
     documentPrepared: "{{document}} prepared",
     documentRevised: "{{actor}} revised {{document}} (version {{version}})",
     documentSent: "{{document}} sent to the customer",
@@ -336,9 +336,9 @@ export default {
     refundAccountGiven: "{{actor}} gave a refund account at {{bank}}",
     cautionRefunded:
       "{{actor}} marked the caution refund of {{refund}} as sent",
-    dealWon: "All steps done, the deal is closed",
-    dealLost: "{{actor}} marked the deal as lost",
-    dealCancelled: "{{actor}} cancelled the deal",
+    dealWon: "All steps done, the sale is closed",
+    dealLost: "{{actor}} marked the sale as lost",
+    dealCancelled: "{{actor}} cancelled the sale",
     system: "CollectAm",
     customer: "The customer",
     someone: "Someone",
@@ -354,7 +354,7 @@ export default {
     declined: "Decline recorded",
     paymentRecorded: "Payment recorded",
     messagePosted: "Message added",
-    closed: "Deal closed",
+    closed: "Sale closed",
     proposalApproved: "Changes approved and sent",
     proposalRejected: "Changes turned down",
     linkReset: "Share link reset",
@@ -362,11 +362,11 @@ export default {
     emailFailedDescription: "Check the email settings, then use Send again.",
   },
   errors: {
-    dealNotFound: "That deal doesn't exist.",
-    dealClosed: "This deal is closed.",
+    dealNotFound: "That sale doesn't exist.",
+    dealClosed: "This sale is closed.",
     workflowNotFound: "Choose an active workflow.",
     customerNotFound: "Choose an active customer.",
-    notCurrentStep: "That's not the deal's current step. Refresh the page.",
+    notCurrentStep: "That's not the sale's current step. Refresh the page.",
     documentNotDraft: "This document was already sent.",
     documentNotSent: "Send the document first.",
     documentNotAwaitingAnswer: "This document isn't waiting for an answer.",
@@ -383,7 +383,7 @@ export default {
     deductionsTooHigh: "Deductions can't be more than the caution held.",
     refundAccountMissing: "Wait for the customer's refund account first.",
     customerHasNoEmail:
-      "This customer has no email address. Share the deal's link instead.",
+      "This customer has no email address. Share the sale's link instead.",
     termsNotAccepted: "The customer has to accept the terms first.",
   },
 };

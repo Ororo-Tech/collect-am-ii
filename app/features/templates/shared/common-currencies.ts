@@ -35,7 +35,7 @@ export const COMMON_CURRENCIES = [
   { code: "XAF", name: "Central African CFA Franc (FCFA)" },
 ] as const;
 
-/** New products, deals, templates and checkout pages use naira. */
+/** New products, sales and templates use naira. */
 export const DEFAULT_CURRENCY = "NGN";
 
 /** The currencies the pickers offer: naira only, for now. */
@@ -72,16 +72,4 @@ export function readCurrencyFromTemplateGlobalStyles(
     return c.trim().toUpperCase();
   }
   return null;
-}
-
-/**
- * Currency to use for checkout when an invoice template does not set one in
- * `globalStyles` (e.g. legacy data).
- */
-export function getCurrencyFromTemplateForCheckout(
-  template: { globalStyles?: unknown } | null | undefined,
-): string {
-  return supportedCurrencyOr(
-    readCurrencyFromTemplateGlobalStyles(template?.globalStyles),
-  );
 }

@@ -1,10 +1,14 @@
 import crypto from "node:crypto";
 import { createId } from "@paralleldrive/cuid2";
 import { HttpResponse, http } from "msw";
-import { describe, expect, test } from "vitest";
+import { describe, expect, onTestFinished, test } from "vitest";
 
 import { action } from "./paystack.webhooks.checkout";
-import { setupCheckoutPageWithOrganization } from "~/features/checkout/checkout-factories.server";
+import { createPopulatedOrganization } from "~/features/organizations/organizations-factories.server";
+import {
+  deleteOrganizationFromDatabaseById,
+  saveOrganizationToDatabase,
+} from "~/features/organizations/organizations-model.server";
 import { setupMockServerLifecycle } from "~/test/msw-test-utils";
 import { createTestContextProvider } from "~/test/test-utils";
 import { prisma } from "~/utils/database.server";
@@ -66,15 +70,23 @@ function mockVerifiedTransaction(transaction: {
   );
 }
 
+/** A pending Paystack payment on no sale, so only the webhook's own work shows. */
 async function setupPendingPaystackPayment() {
-  const { checkoutPage } = await setupCheckoutPageWithOrganization();
-  const reference = `chk_${createId()}`;
+  const organization = await saveOrganizationToDatabase(
+    createPopulatedOrganization(),
+  );
+  onTestFinished(async () => {
+    await prisma.payment.deleteMany({
+      where: { organizationId: organization.id },
+    });
+    await deleteOrganizationFromDatabaseById(organization.id);
+  });
+  const reference = `ref_${createId()}`;
   const payment = await prisma.payment.create({
     data: {
       amountMinor: 2550,
-      checkoutPageId: checkoutPage.id,
       currency: "NGN",
-      organizationId: checkoutPage.organizationId,
+      organizationId: organization.id,
       customerEmail: "customer@example.com",
       items: [],
       metadata: { paystack: { reference } },
@@ -83,27 +95,16 @@ async function setupPendingPaystackPayment() {
       status: "pending",
     },
   });
-  return { checkoutPage, payment, reference };
+  return { payment, reference };
 }
 
-async function readState({
-  checkoutPageId,
-  paymentId,
-}: {
-  checkoutPageId: string;
-  paymentId: string;
-}) {
-  const [payment, checkoutPage] = await Promise.all([
-    prisma.payment.findUniqueOrThrow({ where: { id: paymentId } }),
-    prisma.checkoutPage.findUniqueOrThrow({ where: { id: checkoutPageId } }),
-  ]);
-  return { checkoutPage, payment };
+async function readPayment(paymentId: string) {
+  return await prisma.payment.findUniqueOrThrow({ where: { id: paymentId } });
 }
 
 describe("/api/v1/paystack/webhooks/checkout route action", () => {
-  test("given: a charge.success whose verified amount matches the payment, should: mark it succeeded and close the page", async () => {
-    const { checkoutPage, payment, reference } =
-      await setupPendingPaystackPayment();
+  test("given: a charge.success whose verified amount matches the payment, should: mark it succeeded", async () => {
+    const { payment, reference } = await setupPendingPaystackPayment();
     mockVerifiedTransaction({ amount: 2550, currency: "NGN" });
 
     const response = await sendSignedWebhook({
@@ -112,16 +113,7 @@ describe("/api/v1/paystack/webhooks/checkout route action", () => {
     });
 
     expect(response.status).toBe(200);
-    const state = await readState({
-      checkoutPageId: checkoutPage.id,
-      paymentId: payment.id,
-    });
-    expect(state.payment.status).toBe("succeeded");
-    expect(state.checkoutPage).toMatchObject({
-      isActive: false,
-      paymentCount: 1,
-      totalRevenueMinor: 2550,
-    });
+    expect((await readPayment(payment.id)).status).toBe("succeeded");
   });
 
   test.each([
@@ -133,11 +125,10 @@ describe("/api/v1/paystack/webhooks/checkout route action", () => {
       given: "a different verified currency",
       transaction: { amount: 2550, currency: "USD" },
     },
-  ])("given: a charge.success with $given, should: leave the payment pending and the page open", async ({
+  ])("given: a charge.success with $given, should: leave the payment pending", async ({
     transaction,
   }) => {
-    const { checkoutPage, payment, reference } =
-      await setupPendingPaystackPayment();
+    const { payment, reference } = await setupPendingPaystackPayment();
     mockVerifiedTransaction(transaction);
 
     const response = await sendSignedWebhook({
@@ -149,19 +140,11 @@ describe("/api/v1/paystack/webhooks/checkout route action", () => {
     expect(await response.json()).toEqual({
       message: "Ignored: amount or currency mismatch",
     });
-    const state = await readState({
-      checkoutPageId: checkoutPage.id,
-      paymentId: payment.id,
-    });
-    expect(state.payment.status).toBe("pending");
-    expect(state.payment.metadata).toEqual({
+    const state = await readPayment(payment.id);
+    expect(state.status).toBe("pending");
+    expect(state.metadata).toEqual({
       paystack: { reference },
       paystackMismatch: transaction,
-    });
-    expect(state.checkoutPage).toMatchObject({
-      isActive: true,
-      paymentCount: 0,
-      totalRevenueMinor: 0,
     });
   });
 

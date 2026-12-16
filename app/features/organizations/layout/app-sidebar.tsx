@@ -6,7 +6,6 @@ import {
   LayoutDashboardIcon,
   PackageIcon,
   SettingsIcon,
-  ShoppingCartIcon,
   SparklesIcon,
   UsersIcon,
   WorkflowIcon,
@@ -74,13 +73,6 @@ export function AppSidebar({
               }),
             },
             {
-              icon: ShoppingCartIcon,
-              title: "Checkout",
-              url: href("/organizations/:organizationSlug/checkout-pages", {
-                organizationSlug,
-              }),
-            },
-            {
               icon: PackageIcon,
               title: t("app.products"),
               url: href("/organizations/:organizationSlug/products", {
@@ -104,7 +96,7 @@ export function AppSidebar({
             {
               icon: HandshakeIcon,
               title: t("app.deals"),
-              url: href("/organizations/:organizationSlug/deals", {
+              url: href("/organizations/:organizationSlug/sales", {
                 organizationSlug,
               }),
             },

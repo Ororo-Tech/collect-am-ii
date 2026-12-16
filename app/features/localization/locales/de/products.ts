@@ -55,7 +55,7 @@ export default {
     deleteLabel: "{{name}} löschen",
     deleteTitle: "{{name}} löschen?",
     description:
-      "Was du verkaufst. Angebote, Rechnungen und Deals werden daraus erstellt.",
+      "Was du verkaufst. Angebote, Rechnungen und Verkäufe werden daraus erstellt.",
     empty: "Noch keine Produkte",
     emptyDescription:
       "Lege einmal an, was du verkaufst, und wähle es dann bei jedem Angebot oder jeder Rechnung aus.",

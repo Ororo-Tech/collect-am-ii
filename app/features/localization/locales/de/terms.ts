@@ -5,7 +5,7 @@ export default {
   newPageTitle: "Neue AGB",
   newTitle: "Neue Geschäftsbedingungen",
   newDescription:
-    "Kunden lesen und akzeptieren sie im Deal-Raum, bevor dein Angebot oder deine Rechnung bestätigt wird, und erhalten eine Kopie per E-Mail.",
+    "Kunden lesen und akzeptieren sie im Verkaufsraum, bevor dein Angebot oder deine Rechnung bestätigt wird, und erhalten eine Kopie per E-Mail.",
   list: {
     title: "Geschäftsbedingungen",
     description:
@@ -52,7 +52,7 @@ export default {
       keyPoints: "Das Wichtigste wurde auch ausgefüllt.",
       leftOutIntro: "Die Einleitung vor den Klauseln wurde weggelassen.",
       leftOutAcceptance:
-        "Der Unterschriftenteil am Ende wurde weggelassen: Kunden akzeptieren im Deal-Raum.",
+        "Der Unterschriftenteil am Ende wurde weggelassen: Kunden akzeptieren im Verkaufsraum.",
       check: "Prüfe jede Klausel und speichere dann.",
     },
     pasteTitle: "Bedingungen einfügen",
@@ -73,7 +73,7 @@ export default {
     create: "AGB erstellen",
     save: "Speichern",
     versionNote:
-      "Geänderter Wortlaut wird als neue Version gespeichert. Bereits gesendete Deals behalten ihre Version.",
+      "Geänderter Wortlaut wird als neue Version gespeichert. Bereits gesendete Verkäufe behalten ihre Version.",
     errors: {
       generic:
         "Etwas an den Bedingungen stimmt nicht. Prüfe die Klauseln und versuche es noch einmal.",
@@ -89,7 +89,7 @@ export default {
   versions: {
     title: "Versionen",
     description:
-      "Jeder gespeicherte Wortlaut. Kunden akzeptieren die Version, mit der ihr Deal begann.",
+      "Jeder gespeicherte Wortlaut. Kunden akzeptieren die Version, mit der ihr Verkauf begann.",
     version: "Version {{version}}",
     pdf: "PDF",
     preview: "Vorschau",
@@ -102,7 +102,7 @@ export default {
   },
   archive: "AGB archivieren",
   archiveHint:
-    "Workflow-Schritte fragen nicht mehr danach. Laufende Deals behalten ihre Version.",
+    "Workflow-Schritte fragen nicht mehr danach. Laufende Verkäufe behalten ihre Version.",
   toasts: {
     created: "{{name}} erstellt.",
     saved:

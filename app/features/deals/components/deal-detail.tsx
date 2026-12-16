@@ -1496,11 +1496,11 @@ export function DealDetail({
     const params = { dealId: deal.id, documentId, organizationSlug };
     return {
       pdf: href(
-        "/organizations/:organizationSlug/deals/:dealId/documents/:documentId/pdf",
+        "/organizations/:organizationSlug/sales/:dealId/documents/:documentId/pdf",
         params,
       ),
       preview: href(
-        "/organizations/:organizationSlug/deals/:dealId/documents/:documentId/preview",
+        "/organizations/:organizationSlug/sales/:dealId/documents/:documentId/preview",
         params,
       ),
     };

@@ -49,7 +49,7 @@ model Organization {
   /// We set this to 14 days from now by default in the Prisma middleware.
   trialEnd                    DateTime
   /// When a member chose to skip the dashboard's setup guide. Until then, an
-  /// organization without checkout pages or payments sees the guide.
+  /// organization without sales or payments sees the guide.
   setupGuideDismissedAt       DateTime?
   /// How the workflow editor opens for everyone in the organization.
   workflowView                WorkflowView                  @default(steps)
@@ -63,12 +63,12 @@ model Organization {
   stripeSubscriptions         StripeSubscription[]
   apiKey                      OrganizationApiKey?
   templates                   Template[]
-  checkoutPages               CheckoutPage[]
   products                    Product[]
   customers                   Customer[]
   workflows                   Workflow[]
   deals                       Deal[]
   documentSequences           DocumentSequence[]
+  standaloneDocuments         StandaloneDocument[]
   payments                    Payment[]
   assistantPendingActions     AssistantPendingAction[]
   assistantConversations      AssistantConversation[]
@@ -270,76 +270,33 @@ model NotificationPanel {
 }
 
 model Template {
-  id                          String                 @id @default(cuid(2))
-  createdAt                   DateTime               @default(now())
-  updatedAt                   DateTime               @updatedAt
-  name                        String
-  type                        TemplateType
-  organizationId              String
-  sections                    Json
-  globalStyles                Json
-  colorPalette                Json?
-  sourceTemplateId            String?
+  id               String                 @id @default(cuid(2))
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  name             String
+  type             TemplateType
+  organizationId   String
+  sections         Json
+  globalStyles     Json
+  colorPalette     Json?
+  sourceTemplateId String?
   /// The template deals use for this type when a workflow step doesn't pick
   /// one. At most one per organization and type.
-  isDefault                   Boolean                @default(false)
+  isDefault        Boolean                @default(false)
   /// Documents from this template carry its letterhead (`letterhead`).
-  usesLetterhead              Boolean                @default(false)
+  usesLetterhead   Boolean                @default(false)
   /// The letterhead copied in when the template was made, or refreshed from
   /// the editor (see `LetterheadSnapshot`). Its colours follow the
   /// template's own palette, so editing the template changes them too.
-  letterhead                  Json?
+  letterhead       Json?
   /// Overrides the copied letterhead's header style; null keeps it.
-  headerStyle                 LetterheadHeaderStyle?
-  organization                Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  checkoutPagesUsingAsReceipt CheckoutPage[]         @relation("CheckoutReceiptTemplate")
-  workflowSteps               WorkflowStep[]
-  dealSteps                   DealStep[]
-  generatedReceipts           Receipt[]
+  headerStyle      LetterheadHeaderStyle?
+  organization     Organization           @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  workflowSteps    WorkflowStep[]
+  dealSteps        DealStep[]
 
   @@index([organizationId, type])
   @@map("templates")
-}
-
-model CheckoutPage {
-  id        String   @id @default(cuid(2))
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
-  name        String
-  slug        String  @unique
-  description String?
-
-  sections     Json
-  globalStyles Json
-  colorPalette Json?
-
-  receiptTemplateId String?
-  receiptTemplate   Template? @relation("CheckoutReceiptTemplate", fields: [receiptTemplateId], references: [id])
-
-  paymentProviders  String[]
-  defaultCurrency   String   @default("NGN")
-  allowedCurrencies String[]
-
-  isPasswordProtected Boolean @default(false)
-  passwordHash        String?
-  passwordHint        String?
-
-  isActive  Boolean   @default(true)
-  expiresAt DateTime?
-
-  viewCount         Int @default(0)
-  paymentCount      Int @default(0)
-  totalRevenueMinor Int @default(0)
-
-  payments Payment[]
-
-  @@index([organizationId])
-  @@index([slug])
-  @@index([isActive])
 }
 
 model Payment {
@@ -349,10 +306,6 @@ model Payment {
 
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-
-  /// Set for payments taken on a checkout page.
-  checkoutPageId String?
-  checkoutPage   CheckoutPage? @relation(fields: [checkoutPageId], references: [id], onDelete: Cascade)
 
   /// Set for payments toward a deal's payment step, online or recorded by hand.
   dealId     String?
@@ -374,45 +327,16 @@ model Payment {
   customerPhone  String?
   billingAddress Json?
 
-  items   Json
-  receipt Receipt?
+  items Json
 
   metadata Json?
 
   @@unique([provider, providerPaymentId])
   @@index([organizationId, createdAt])
-  @@index([checkoutPageId])
   @@index([dealId])
   @@index([providerPaymentId])
   @@index([status])
   @@index([customerEmail])
-}
-
-model Receipt {
-  id        String   @id @default(cuid(2))
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  templateId String
-  template   Template @relation(fields: [templateId], references: [id])
-
-  paymentId String  @unique
-  payment   Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
-
-  sections     Json
-  globalStyles Json
-  colorPalette Json?
-  /// The letterhead as it was when issued; null when it had none.
-  letterhead   Json?
-
-  receiptNumber String   @unique
-  issuedAt      DateTime @default(now())
-
-  sentToEmail String?
-  sentAt      DateTime?
-
-  @@index([paymentId])
-  @@index([receiptNumber])
 }
 
 model OrganizationApiKey {
@@ -998,6 +922,43 @@ model DocumentSequence {
   next           Int          @default(1)
 
   @@id([organizationId, type])
+}
+
+/// An invoice, receipt, quote or estimate made on its own: no deal, no
+/// workflow. For sales that happened outside CollectAm, or a quick PDF to
+/// download and share. It keeps the look it was issued with.
+model StandaloneDocument {
+  id              String       @id @default(cuid(2))
+  createdAt       DateTime     @default(now())
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  type            TemplateType
+  /// From the same sequence as deal documents, so numbers never repeat.
+  number          String
+  issuedAt        DateTime
+  dueAt           DateTime?
+  currency        String
+  totalMinor      Int
+  items           Json
+  /// Receipts: how and when it was paid, `{ method, reference }`.
+  payment         Json?
+  /// The customer as typed or picked, kept as they were.
+  customerName    String
+  customerEmail   String?
+  customerPhone   String       @default("")
+  customerCompany String       @default("")
+  customerAddress String       @default("")
+  /// The rendered document, so later template or letterhead edits don't change it.
+  sections        Json
+  globalStyles    Json
+  colorPalette    Json?
+  letterhead      Json?
+  /// Signed into the share link. Changing it makes old links stop working.
+  shareNonce      String       @default(cuid(2))
+  createdById     String?
+
+  @@unique([organizationId, number])
+  @@index([organizationId, createdAt])
 }
 
 /// A chat between one member and the assistant, inside one organization.

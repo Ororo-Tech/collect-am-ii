@@ -281,7 +281,7 @@ export async function notifyDealMembers({
   }
   await createNotificationForUsersInDatabaseById({
     content: {
-      href: `/organizations/${organization.slug}/deals/${dealId}`,
+      href: `/organizations/${organization.slug}/sales/${dealId}`,
       text,
       type: LINK_NOTIFICATION_TYPE,
     },

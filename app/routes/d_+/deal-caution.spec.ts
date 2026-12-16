@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { action as dealAction } from "../_authenticated-routes+/organizations_+/$organizationSlug+/deals+/$dealId";
+import { action as dealAction } from "../_authenticated-routes+/organizations_+/$organizationSlug+/sales+/$dealId";
 import { action, loader } from "./$token";
 import { createPopulatedCustomer } from "~/features/customers/customers-factories.server";
 import {
@@ -330,11 +330,11 @@ describe("caution fees", () => {
     formData.set("stepId", stepId);
     for (const file of files) formData.append("files", file);
     const params = { dealId, organizationSlug };
-    const pattern = "/organizations/:organizationSlug/deals/:dealId";
+    const pattern = "/organizations/:organizationSlug/sales/:dealId";
     const request = await createAuthenticatedRequest({
       formData,
       method: "POST",
-      url: `http://localhost:3000/organizations/${organizationSlug}/deals/${dealId}`,
+      url: `http://localhost:3000/organizations/${organizationSlug}/sales/${dealId}`,
       user,
     });
     return (await dealAction({
@@ -480,11 +480,11 @@ describe("caution fees", () => {
       fields: Record<string, string>;
     }) {
       const params = { dealId, organizationSlug };
-      const pattern = "/organizations/:organizationSlug/deals/:dealId";
+      const pattern = "/organizations/:organizationSlug/sales/:dealId";
       const request = await createAuthenticatedRequest({
         formData: toFormData(fields),
         method: "POST",
-        url: `http://localhost:3000/organizations/${organizationSlug}/deals/${dealId}`,
+        url: `http://localhost:3000/organizations/${organizationSlug}/sales/${dealId}`,
         user,
       });
       return await dealAction({

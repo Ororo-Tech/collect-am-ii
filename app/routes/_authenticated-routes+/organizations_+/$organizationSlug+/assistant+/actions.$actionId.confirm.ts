@@ -63,7 +63,7 @@ export async function action({ request, params, context }: Route.ActionArgs) {
         alreadyConfirmed: outcome.alreadyConfirmed,
         dealUrl:
           "dealId" in result
-            ? href("/organizations/:organizationSlug/deals/:dealId", {
+            ? href("/organizations/:organizationSlug/sales/:dealId", {
                 dealId: result.dealId,
                 organizationSlug: params.organizationSlug,
               })

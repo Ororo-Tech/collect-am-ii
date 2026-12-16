@@ -297,7 +297,7 @@ function NextStepCard({
     ...(booking.customer ? { customerId: booking.customer.id } : {}),
     ...(booking.workflow ? { workflowId: booking.workflow.id } : {}),
   }).toString();
-  const newDealUrl = `${href("/organizations/:organizationSlug/deals/new", {
+  const newDealUrl = `${href("/organizations/:organizationSlug/sales/new", {
     organizationSlug,
   })}${dealQuery ? `?${dealQuery}` : ""}`;
 
@@ -437,7 +437,7 @@ export default function BookingRoute({
                 >
                   <Link
                     className="font-medium hover:underline"
-                    to={href("/organizations/:organizationSlug/deals/:dealId", {
+                    to={href("/organizations/:organizationSlug/sales/:dealId", {
                       dealId: deal.id,
                       organizationSlug,
                     })}

@@ -18,6 +18,7 @@ import type {
   DocumentCard,
   DraftCard,
   SentDocument,
+  StandaloneDocumentCard,
 } from "./assistant-types";
 import { DRAFT_TOOL_NAMES } from "./assistant-types";
 import { templateChoices } from "./template-choices.server";
@@ -411,6 +412,14 @@ export async function buildChatItems({
               },
             });
             items.push(null as unknown as ChatItem);
+          }
+        }
+        if (!block.is_error && name === "create_standalone_document") {
+          const card = parseToolResult(
+            block.content,
+          ) as StandaloneDocumentCard | null;
+          if (card?.documentId) {
+            items.push({ card, id: itemId, kind: "standalone" });
           }
         }
         if (!block.is_error && name && DRAFT_TOOLS.has(name)) {

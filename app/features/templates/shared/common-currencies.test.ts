@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 import {
   DEFAULT_CURRENCY,
   getCommonCurrencyLabel,
-  getCurrencyFromTemplateForCheckout,
   SUPPORTED_CURRENCIES,
   SUPPORTED_CURRENCY_CODES,
   supportedCurrencyOr,
@@ -22,9 +21,6 @@ describe("supported currencies", () => {
     expect(supportedCurrencyOr("ngn")).toEqual("NGN");
     expect(supportedCurrencyOr("USD")).toEqual("NGN");
     expect(supportedCurrencyOr(null)).toEqual("NGN");
-    expect(
-      getCurrencyFromTemplateForCheckout({ globalStyles: { currency: "USD" } }),
-    ).toEqual("NGN");
   });
 
   test("given: a record saved in another currency, should: still name it", () => {

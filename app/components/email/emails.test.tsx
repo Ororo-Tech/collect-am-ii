@@ -2,7 +2,6 @@ import { render } from "@react-email/components";
 import { describe, expect, test } from "vitest";
 
 import { BookingRequestEmail } from "~/features/bookings/booking-request-email";
-import { ReceiptEmail } from "~/features/checkout/components/receipt-email";
 import { DealDocumentEmail } from "~/features/deals/deal-document-email";
 import { DocumentEmail } from "~/features/templates/shared/components/document-email";
 import { AcceptedTermsEmail } from "~/features/terms/accepted-terms-email";
@@ -74,25 +73,6 @@ describe("app emails", () => {
 
     expect(html).not.toContain("/uploads/logo.png");
     expect(html).toContain(">MM</p>");
-  });
-
-  test("given: a receipt, should: link to it with a button and in plain text", async () => {
-    const email = (
-      <ReceiptEmail
-        amount="₦25,500.00"
-        appName="CollectAm"
-        receiptNumber="RCP-2026-A1B2C3"
-        receiptUrl="https://example.com/receipts/abc"
-        storeName="Studio"
-      />
-    );
-
-    expect(await render(email)).toContain(
-      'href="https://example.com/receipts/abc"',
-    );
-    expect(await render(email, { plainText: true })).toContain(
-      "https://example.com/receipts/abc",
-    );
   });
 
   test("given: accepted terms, should: come from the business and point to the attached copy", async () => {

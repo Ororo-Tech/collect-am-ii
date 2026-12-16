@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
+import { loader as shareLoader } from "../../../../s_+/$token";
 import { action as confirmAction } from "./actions.$actionId.confirm";
 import { loader as previewLoader } from "./actions.$actionId.preview";
 import type { DocumentDraftResult } from "~/features/assistant/assistant-actions.server";
@@ -10,6 +11,7 @@ import {
   assistantToolDefinitions,
   runAssistantTool,
 } from "~/features/assistant/assistant-tools.server";
+import type { StandaloneDocumentCard } from "~/features/assistant/assistant-types";
 import { createPopulatedCustomer } from "~/features/customers/customers-factories.server";
 import { getTemplatesByType } from "~/features/templates/shared/templates";
 import type { WorkflowSampleKey } from "~/features/workflows/workflow-samples";
@@ -380,7 +382,7 @@ describe("assistant action layer", () => {
       where: { id: String(body.dealId) },
     });
     expect(body.dealUrl).toEqual(
-      `/organizations/${setupData.organization.slug}/deals/${deal.id}`,
+      `/organizations/${setupData.organization.slug}/sales/${deal.id}`,
     );
     expect(deal).toMatchObject({
       currency: "NGN",
@@ -406,6 +408,177 @@ describe("assistant action layer", () => {
     ]);
     const email = await readEmail(setupData.customer.email);
     expect(email?.subject).toContain("Invoice INV-0001");
+  });
+
+  test("given: an invoice for someone who isn't a saved customer, should: issue it with no deal and a working link", async () => {
+    const setupData = await setup();
+
+    const card = await tool<StandaloneDocumentCard>(
+      "create_standalone_document",
+      {
+        customerName: "Tolu Bello",
+        dueDate: "2099-12-31",
+        items: [{ productId: setupData.product.id, quantity: 2 }],
+        type: "invoice",
+      },
+      setupData.context,
+    );
+
+    expect(card).toMatchObject({
+      customer: { name: "Tolu Bello" },
+      dueDate: "2099-12-31",
+      label: "Invoice",
+      number: "INV-0001",
+      total: "1700000.00",
+    });
+    expect(
+      await prisma.deal.count({
+        where: { organizationId: setupData.organization.id },
+      }),
+    ).toEqual(0);
+    const saved = await prisma.standaloneDocument.findUniqueOrThrow({
+      where: { id: card.documentId },
+    });
+    expect(saved).toMatchObject({
+      customerName: "Tolu Bello",
+      number: "INV-0001",
+    });
+
+    const token = card.shareUrl.split("/s/")[1] ?? "";
+    const open = async (value: string) =>
+      await shareLoader({
+        params: { token: value },
+        request: new Request(`http://localhost:3000/s/${value}?download=1`),
+      } as never);
+    const statusOf = async (value: string) => {
+      try {
+        return (await open(value)).status;
+      } catch (error) {
+        return (error as { init?: { status?: number } }).init?.status;
+      }
+    };
+    const ok = await open(token);
+    expect(ok.status).toEqual(200);
+    expect(ok.headers.get("Content-Type")).toEqual("application/pdf");
+    expect(ok.headers.get("Content-Disposition")).toContain("attachment");
+    expect(await statusOf(`${token}x`)).toEqual(404);
+    expect(await statusOf(`other.${token.split(".")[1]}`)).toEqual(404);
+  });
+
+  test("given: a receipt for a past payment, should: keep that date and method, and number receipts separately", async () => {
+    const setupData = await setup();
+
+    const first = await tool<StandaloneDocumentCard>(
+      "create_standalone_document",
+      {
+        customerId: setupData.customer.id,
+        documentDate: "2026-11-02",
+        items: [{ name: "Cake", quantity: 1, unitPrice: 25_000 }],
+        paymentMethod: "bankTransfer",
+        paymentReference: "TRX-77",
+        type: "receipt",
+      },
+      setupData.context,
+    );
+    const second = await tool<StandaloneDocumentCard>(
+      "create_standalone_document",
+      {
+        customerName: "Ade",
+        items: [{ name: "Cake", quantity: 1, unitPrice: 25_000 }],
+        type: "receipt",
+      },
+      setupData.context,
+    );
+
+    expect(first).toMatchObject({ issuedOn: "2026-11-02", number: "RCP-0001" });
+    expect(second.number).toEqual("RCP-0002");
+    const saved = await prisma.standaloneDocument.findUniqueOrThrow({
+      where: { id: first.documentId },
+    });
+    expect(saved.payment).toEqual({
+      method: "Bank transfer",
+      reference: "TRX-77",
+    });
+    expect(saved.customerName).toEqual("Adaeze Okafor");
+  });
+
+  test("given: a customer who already has a sale for that amount, should: refuse until the member says it's separate", async () => {
+    const setupData = await setup();
+    const draft = await draftInvoice(setupData);
+    await confirm(setupData, draft.draftId, draft.payloadHash);
+    const receipt = {
+      customerId: setupData.customer.id,
+      items: [{ productId: setupData.product.id, quantity: 2 }],
+      paymentMethod: "cash",
+      type: "receipt",
+    };
+
+    const blocked = await runAssistantTool(
+      "create_standalone_document",
+      receipt,
+      setupData.context,
+    );
+    const confirmed = await runAssistantTool(
+      "create_standalone_document",
+      { ...receipt, separateFromExisting: true },
+      setupData.context,
+    );
+    const again = await runAssistantTool(
+      "create_standalone_document",
+      receipt,
+      setupData.context,
+    );
+
+    expect(blocked).toMatchObject({
+      error: {
+        code: "possibleDuplicate",
+        details: {
+          documents: [],
+          sales: [
+            expect.objectContaining({
+              documentNumber: "INV-0001",
+              documentType: "invoice",
+            }),
+          ],
+        },
+      },
+      ok: false,
+    });
+    expect(confirmed).toMatchObject({ ok: true });
+    expect(again).toMatchObject({
+      error: {
+        code: "possibleDuplicate",
+        details: {
+          documents: [expect.objectContaining({ number: "RCP-0001" })],
+        },
+      },
+      ok: false,
+    });
+  });
+
+  test("given: a missing customer or a due date on a receipt, should: return errors the model can act on", async () => {
+    const setupData = await setup();
+    const items = [{ name: "Cake", quantity: 1, unitPrice: 100 }];
+
+    const noCustomer = await runAssistantTool(
+      "create_standalone_document",
+      { items, type: "invoice" },
+      setupData.context,
+    );
+    const receiptDue = await runAssistantTool(
+      "create_standalone_document",
+      { customerName: "Ade", dueDate: "2099-01-01", items, type: "receipt" },
+      setupData.context,
+    );
+
+    expect(noCustomer).toMatchObject({
+      error: { code: "customerMissing" },
+      ok: false,
+    });
+    expect(receiptDue).toMatchObject({
+      error: { code: "dueDateNotUsed" },
+      ok: false,
+    });
   });
 
   test("given: a double click, should: send once and report the first result", async () => {

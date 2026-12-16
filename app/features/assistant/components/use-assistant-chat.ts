@@ -189,6 +189,16 @@ export function useAssistantChat({
             { card: event.card, id: `document-${event.id}`, kind: "document" },
           ]);
           return;
+        case "standalone":
+          setEntries((current) => [
+            ...current,
+            {
+              card: event.card,
+              id: `standalone-${event.id}`,
+              kind: "standalone",
+            },
+          ]);
+          return;
         case "setup":
           setEntries((current) => [
             ...current,

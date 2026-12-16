@@ -54,7 +54,7 @@ export default {
     deleteLabel: "Delete {{name}}",
     deleteTitle: "Delete {{name}}?",
     description:
-      "The things you sell. Quotes, invoices and deals are built from these.",
+      "The things you sell. Quotes, invoices and sales are built from these.",
     empty: "No products yet",
     emptyDescription:
       "Add what you sell once, then pick from it whenever you write a quote or invoice.",

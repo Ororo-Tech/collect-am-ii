@@ -15,6 +15,7 @@ import { ActionCard } from "./action-card";
 import { DocumentCard } from "./document-card";
 import { DraftCard } from "./draft-card";
 import { SetupCard } from "./setup-card";
+import { StandaloneDocumentCard } from "./standalone-document-card";
 import type { ChatEntry } from "./use-assistant-chat";
 import { useAssistantChat } from "./use-assistant-chat";
 import { Button } from "~/components/ui/button";
@@ -51,6 +52,7 @@ const KNOWN_TOOLS = [
   "search_documents",
   "search_products",
   "set_default_template",
+  "create_standalone_document",
   "share_document",
   "update_customer",
   "update_letterhead",
@@ -268,6 +270,10 @@ export function AssistantChat({
                   key={entry.id}
                   organizationSlug={organizationSlug}
                 />
+              );
+            case "standalone":
+              return (
+                <StandaloneDocumentCard card={entry.card} key={entry.id} />
               );
             case "setup":
               return (

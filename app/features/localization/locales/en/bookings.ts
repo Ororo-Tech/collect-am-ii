@@ -43,19 +43,19 @@ export default {
       "The day this response asks for is already full or closed. Check before you send a quotation.",
     outcomeProblem: {
       noWorkflow:
-        "This form starts deals on its own, but it has no workflow, so this response is waiting for you.",
+        "This form starts sales on its own, but it has no workflow, so this response is waiting for you.",
       noCustomer:
-        "This form starts deals on its own, but this response has no customer yet, so it's waiting for you.",
+        "This form starts sales on its own, but this response has no customer yet, so it's waiting for you.",
       notPriced:
-        "This form starts deals on its own, but nothing in this response was priced, so it's waiting for you.",
+        "This form starts sales on its own, but nothing in this response was priced, so it's waiting for you.",
       notFullyPriced:
         "This form sends the first document on its own, but an answer here has no price, so it's waiting for you to check it.",
       failed:
-        "This form starts deals on its own, but that didn't work for this response, so it's waiting for you.",
+        "This form starts sales on its own, but that didn't work for this response, so it's waiting for you.",
     },
     deals: {
-      title: "This response is a deal",
-      description: "Follow it from the deal: documents, payments and messages.",
+      title: "This response is a sale",
+      description: "Follow it from the sale: documents, payments and messages.",
       status: {
         open: "Open",
         won: "Won",
@@ -100,7 +100,7 @@ export default {
         "Hi {{name}}, thank you for choosing {{business}}. We've received your request{{when}} and will send your quotation and payment details shortly.",
       at: " at ",
       whatsappWhen: " for {{when}}",
-      manualDeal: "Start a deal yourself",
+      manualDeal: "Start a sale yourself",
     },
     priced: {
       title: "From your pricing rules",
@@ -157,9 +157,9 @@ export default {
         "A condition looks at a question that comes after it, was removed, or lost the answer it checks.",
       conditionalName: "The customer's name question can't be hidden.",
       outcomeNeedsWorkflow:
-        "To start deals on its own, the form needs a workflow. Choose one in Settings.",
+        "To start sales on its own, the form needs a workflow. Choose one in Settings.",
       outcomeNeedsPrices:
-        "To start deals on its own, link at least one answer to a product.",
+        "To start sales on its own, link at least one answer to a product.",
     },
     address: "Form address",
     addressHint:
@@ -280,12 +280,12 @@ export default {
     outcomes: {
       request: "Wait for me to look",
       draft: "Draft the first document for me",
-      startDeal: "Start the deal and send it",
+      startDeal: "Start the sale and send it",
     },
     outcomeHints: {
       request: "Responses wait in Forms until you draft and send.",
       draft:
-        "The deal starts with its first document drafted from your prices. You check it and press Send.",
+        "The sale starts with its first document drafted from your prices. You check it and press Send.",
       startDeal:
         "The first document goes to the customer straight away, and the thank-you page takes them to it, where they can pay if your workflow allows. Only for fixed prices: a response the form can't fully price waits for you.",
     },
@@ -297,14 +297,14 @@ export default {
       "The form closes after this day. Leave empty to keep it open.",
     availability: {
       title: "Availability",
-      hint: "Forms that book the same people or things can share one. A day closes when you block it, or once enough of its bookings have become deals.",
+      hint: "Forms that book the same people or things can share one. A day closes when you block it, or once enough of its bookings have become sales.",
       select: "Bookable days",
       none: "Any day",
       newOne: "New availability…",
       defaultName: "Bookings",
       name: "Name",
       perDay: "Bookings per day",
-      perDayHint: "Leave empty for no limit. A cancelled deal frees its day.",
+      perDayHint: "Leave empty for no limit. A cancelled sale frees its day.",
       blocked: "Blocked dates",
       addBlocked: "Block date",
       removeBlocked: "Unblock {{date}}",
@@ -550,9 +550,9 @@ export default {
       bodyEmpty:
         "Nobody has answered this form yet, so it's deleted for good and its address is freed. This can't be undone.",
       bodyKept_one:
-        "Its link stops working. The response it received, and any deal made from it, stays in Responses.",
+        "Its link stops working. The response it received, and any sale made from it, stays in Responses.",
       bodyKept_other:
-        "Its link stops working. The {{count}} responses it received, and any deals made from them, stay in Responses.",
+        "Its link stops working. The {{count}} responses it received, and any sales made from them, stay in Responses.",
       cancel: "Cancel",
       confirm: "Delete form",
       deleting: "Deleting…",

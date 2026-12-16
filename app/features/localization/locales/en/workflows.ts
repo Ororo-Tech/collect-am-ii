@@ -13,7 +13,7 @@ export default {
     addCaution: "Add caution fee",
     addCautionRefund: "Add caution refund",
     cautionDescription:
-      "A refundable caution fee the customer pays from the deal page. You set the amount on each deal, and it isn't counted as income.",
+      "A refundable caution fee the customer pays from the sale page. You set the amount on each sale, and it isn't counted as income.",
     cautionRefundDescription:
       "After the settle-after date, you enter the caution you hold and anything you're keeping, with photos if you like. The customer is asked for the account to refund the rest to; you send it from your bank and mark it sent.",
     cautionRefundGate: {
@@ -27,12 +27,12 @@ export default {
       addHere: "Add a step here",
       addStep: "Add a step",
       addStepHint: "Drag onto a line to insert, or click to add at the end.",
-      end: "Deal closed",
+      end: "Sale closed",
       fit: "Fit",
       insertBefore: "Add a step before {{name}}",
       insertFirst: "Add a step at the start",
       insertLast: "Add a step at the end",
-      start: "Deal starts",
+      start: "Sale starts",
       zoomIn: "Zoom in",
       zoomHint: "Reset to 100%. Hold Ctrl or ⌘ and scroll, or pinch, to zoom.",
       zoomOut: "Zoom out",
@@ -51,15 +51,15 @@ export default {
     hasProblem: "Has a problem to fix",
     lanes: {
       customer: "Customer",
-      customerHint: "On the deal's share link",
+      customerHint: "On the sale's share link",
       you: "You",
       youHint: "Your team",
     },
     moveDownShort: "Move down",
     moveUpShort: "Move up",
-    noOpenDeals: "No open deals use it",
-    openDeals_one: "Used by {{count}} open deal",
-    openDeals_other: "Used by {{count}} open deals",
+    noOpenDeals: "No open sales use it",
+    openDeals_one: "Used by {{count}} open sale",
+    openDeals_other: "Used by {{count}} open sales",
     problems_one: "{{count}} problem to fix",
     problems_other: "{{count}} problems to fix",
     ready: "Ready to use",
@@ -100,7 +100,7 @@ export default {
     carryBalance: "The balance still owed",
     carryDeposit: "A deposit",
     carryItems: "The items agreed so far",
-    carryItemsFirst: "Products you pick for the deal",
+    carryItemsFirst: "Products you pick for the sale",
     defaultTemplate: "Your default template",
     depositPercent: "Deposit (%)",
     description: "Description",
@@ -114,7 +114,7 @@ export default {
     nameRequired: "Enter a name for the workflow.",
     nameTooLong: "Keep the name under 120 characters.",
     paymentDescription:
-      "The customer pays the latest document from the deal page, by card or bank transfer.",
+      "The customer pays the latest document from the sale page, by card or bank transfer.",
     dueWhen: "When it's due",
     dueAfterSending: "After it's sent",
     dueBeforeEvent: "Before the event",
@@ -141,16 +141,16 @@ export default {
       "When they accept, they give their PO number and can attach their PO file. Later documents show the number.",
     requiresAcceptance: "The customer must accept it",
     requiresAcceptanceHint:
-      "They can accept, decline or ask for changes from the deal page.",
+      "They can accept, decline or ask for changes from the sale page.",
     runningDealsNote:
-      "Changes apply to new deals. Deals already running keep their steps.",
+      "Changes apply to new sales. Sales already running keep their steps.",
     save: "Save workflow",
     saved: "Saved",
     stepLabel: "Step {{number}}",
     stepName: "Step name",
     steps: "Steps",
     stepsHint:
-      "A deal moves through these in order. Payments collect the document before them.",
+      "A sale moves through these in order. Payments collect the document before them.",
     template: "Template",
     unsaved: "Unsaved changes",
     validityDays: "Valid for (days)",
@@ -215,7 +215,7 @@ export default {
     archive: "Archive",
     archived: "Archived",
     description:
-      "The documents and payments a deal moves through, from first quote to receipt.",
+      "The documents and payments a sale moves through, from first quote to receipt.",
     empty: "No workflows yet",
     emptyDescription:
       "Start from a real-life sample, like quote to invoice or deposit and balance.",
@@ -234,7 +234,7 @@ export default {
   payment: {
     title: "How customers pay",
     description:
-      "What the deal page offers when a payment is due. New deals use these; deals already running keep theirs.",
+      "What the sale page offers when a payment is due. New sales use these; sales already running keep theirs.",
     options: {
       bankTransfer: "Bank transfer",
       paystack: "Paystack",

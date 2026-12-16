@@ -182,6 +182,20 @@ export type DocumentCard = {
   shareUrl: string;
 };
 
+/** A standalone invoice or receipt, made with no deal, to download or share. */
+export type StandaloneDocumentCard = {
+  documentId: string;
+  label: string;
+  number: string;
+  customer: { name: string };
+  currency: string;
+  total: string;
+  issuedOn: string;
+  dueDate: string | null;
+  /** The customer's link; add `?download=1` to download the PDF. */
+  shareUrl: string;
+};
+
 export type ToolStatus = "running" | "done" | "failed";
 
 /** One entry in the chat as the member sees it. */
@@ -192,6 +206,7 @@ export type ChatItem =
   | { kind: "draft"; id: string; card: DraftCard }
   | { kind: "action"; id: string; card: ActionCard }
   | { kind: "document"; id: string; card: DocumentCard }
+  | { kind: "standalone"; id: string; card: StandaloneDocumentCard }
   | { kind: "setup"; id: string; card: SetupCard };
 
 /**
@@ -208,6 +223,7 @@ export type AssistantEvent =
   | { type: "draft"; id: string; card: DraftCard }
   | { type: "action"; id: string; card: ActionCard }
   | { type: "document"; id: string; card: DocumentCard }
+  | { type: "standalone"; id: string; card: StandaloneDocumentCard }
   | { type: "setup"; id: string; card: SetupCard }
   | { type: "error"; code: AssistantErrorCode }
   | { type: "done" };

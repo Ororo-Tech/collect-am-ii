@@ -17,7 +17,7 @@ export default {
       answer: {
         description:
           "Ask what's due, who hasn't paid or what a customer ordered, and get a straight answer.",
-        title: "Answers about your deals",
+        title: "Answers about your sales",
       },
       build: {
         description:
@@ -34,7 +34,7 @@ export default {
   },
   bookingForms: {
     description:
-      "Build a booking form in CollectAm — your questions, your prices, your branding. Share one link on Instagram, WhatsApp or a QR code, and every response arrives priced and ready to become a deal.",
+      "Build a booking form in CollectAm — your questions, your prices, your branding. Share one link on Instagram, WhatsApp or a QR code, and every response arrives priced and ready to become a sale.",
     eyebrow: "Booking forms",
     mock: {
       business: "Eko Hall",
@@ -80,8 +80,8 @@ export default {
   },
   dealRoom: {
     description:
-      "Every deal gets a private link. Your customer opens it on any phone or laptop and handles their side without signing up.",
-    eyebrow: "The deal room",
+      "Every sale gets a private link. Your customer opens it on any phone or laptop and handles their side without signing up.",
+    eyebrow: "The sale room",
     mock: {
       accept: "Accept quote",
       business: "Eko Hall",
@@ -109,7 +109,7 @@ export default {
       },
       pay: {
         description:
-          "By card or bank transfer through Paystack or Stripe. The deal moves on when the money lands.",
+          "By card or bank transfer through Paystack or Stripe. The sale moves on when the money lands.",
         title: "Pay online",
       },
       purchaseOrder: {
@@ -129,17 +129,17 @@ export default {
       },
       {
         answer:
-          "Build a booking form with your questions and prices, publish it, and share the link or its QR code. Responses arrive priced in your inbox, and a form can draft the deal or start it on its own.",
+          "Build a booking form with your questions and prices, publish it, and share the link or its QR code. Responses arrive priced in your inbox, and a form can draft the sale or start it on its own.",
         question: "How do booking forms work?",
       },
       {
         answer:
-          "No. Each deal has its own private link. Your customer opens it to read documents, accept, negotiate, pay and download receipts, with no account or password.",
+          "No. Each sale has its own private link. Your customer opens it to read documents, accept, negotiate, pay and download receipts, with no account or password.",
         question: "Do my customers need an account?",
       },
       {
         answer:
-          "Connect Paystack or Stripe and customers can pay by card or bank transfer from the deal room. You can also record cash or transfers you received yourself, and the deal moves on just the same.",
+          "Connect Paystack or Stripe and customers can pay by card or bank transfer from the sale room. You can also record cash or transfers you received yourself, and the sale moves on just the same.",
         question: "How do customers pay?",
       },
       {
@@ -170,7 +170,7 @@ export default {
       },
       products: {
         description:
-          "Save what you sell once and add it to any deal in a click, or type a custom line.",
+          "Save what you sell once and add it to any sale in a click, or type a custom line.",
         title: "Product catalogue",
       },
       team: {
@@ -185,7 +185,7 @@ export default {
       },
       timeline: {
         description:
-          "Every view, acceptance, payment and change is recorded, so you always know where a deal stands.",
+          "Every view, acceptance, payment and change is recorded, so you always know where a sale stands.",
         title: "A full history",
       },
     },
@@ -261,7 +261,7 @@ export default {
       deal: {
         description:
           "Pick a customer and add products, or let a booking form start it for you. The first document is ready to check and send.",
-        title: "Start a deal, or let a form",
+        title: "Start a sale, or let a form",
       },
       run: {
         description:

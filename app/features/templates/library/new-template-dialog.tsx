@@ -167,7 +167,7 @@ export function NewTemplateDialog({
               role="radiogroup"
             >
               <span className="px-2.5 pt-1 pb-2 text-ink-muted text-label-caps uppercase">
-                Used in your deals
+                Used in your sales
               </span>
               {dealTypes.map(typeButton)}
               <span className="px-2.5 pt-4 pb-2 text-ink-muted text-label-caps uppercase">

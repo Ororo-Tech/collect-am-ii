@@ -253,7 +253,7 @@ export function NewDealForm({
       >
         <Button asChild variant="ghost">
           <Link
-            to={href("/organizations/:organizationSlug/deals", {
+            to={href("/organizations/:organizationSlug/sales", {
               organizationSlug,
             })}
           >

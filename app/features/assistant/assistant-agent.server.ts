@@ -26,6 +26,7 @@ import type {
   AssistantEvent,
   DocumentCard,
   PageContext,
+  StandaloneDocumentCard,
 } from "./assistant-types";
 import { DRAFT_TOOL_NAMES } from "./assistant-types";
 
@@ -211,6 +212,13 @@ export async function runAssistantTurn({
           card: result.data as DocumentCard,
           id: toolUse.id,
           type: "document",
+        });
+      }
+      if (result.ok && toolUse.name === "create_standalone_document") {
+        emit({
+          card: result.data as StandaloneDocumentCard,
+          id: toolUse.id,
+          type: "standalone",
         });
       }
       results.push({
