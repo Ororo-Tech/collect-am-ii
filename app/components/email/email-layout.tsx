@@ -117,7 +117,22 @@ function HeaderMark({
   );
 }
 
-/** "Powered by", then the app's logo and name, under a business's email. */
+/** The app's full logo (wordmark and arrow), at the top of the app's own emails. */
+function AppHeader({ appName }: { appName: string }) {
+  return (
+    <Section style={{ marginBottom: "24px" }}>
+      <Img
+        alt={appName}
+        height="40"
+        src={LOGO_URL}
+        style={{ display: "block" }}
+        width="96"
+      />
+    </Section>
+  );
+}
+
+/** "Powered by", then the app's full logo, under a business's email. */
 function PoweredBy({ appName }: { appName: string }) {
   return (
     <Section style={{ marginTop: "24px", textAlign: "center" }}>
@@ -126,48 +141,22 @@ function PoweredBy({ appName }: { appName: string }) {
       >
         Powered by
       </Text>
-      <table
-        align="center"
-        cellPadding={0}
-        cellSpacing={0}
-        role="presentation"
-        style={{ margin: "0 auto" }}
-      >
-        <tbody>
-          <tr>
-            <td style={{ paddingRight: "6px", verticalAlign: "middle" }}>
-              <Img
-                alt=""
-                height="20"
-                src={LOGO_URL}
-                style={{ borderRadius: "5px", display: "block" }}
-                width="20"
-              />
-            </td>
-            <td style={{ verticalAlign: "middle" }}>
-              <Text
-                style={{
-                  color: colors.muted,
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  margin: 0,
-                }}
-              >
-                {appName}
-              </Text>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <Img
+        alt={appName}
+        height="30"
+        src={LOGO_URL}
+        style={{ display: "block", margin: "0 auto" }}
+        width="72"
+      />
     </Section>
   );
 }
 
 /**
  * The frame every email the app sends sits in: a logo, a white card for the
- * content and a short footer. Emails a business sends its customers pass
- * `sender`: its logo and name go at the top, and "Powered by" the app at the
- * bottom.
+ * content and a short footer. Emails to the business's own team show the app's
+ * logo at the top. Emails a business sends its customers pass `sender`: its
+ * logo and name go at the top, and "Powered by" the app at the bottom.
  */
 export function EmailLayout({
   preview,
@@ -212,7 +201,7 @@ export function EmailLayout({
                 name={sender.name}
               />
             ) : (
-              <HeaderMark logoUrl={LOGO_URL} name={appName} />
+              <AppHeader appName={appName} />
             )}
 
             {children}

@@ -9,8 +9,6 @@ import {
 type BookingRequestEmailProps = {
   appName: string;
   organizationName: string;
-  /** The business's logo, shown at the top. */
-  organizationLogoUrl?: string | null;
   formName: string;
   /** Label and answer pairs, already in display order; empty answers left out. */
   details: { label: string; value: string }[];
@@ -24,7 +22,6 @@ type BookingRequestEmailProps = {
 export function BookingRequestEmail({
   appName,
   organizationName,
-  organizationLogoUrl,
   formName,
   details,
   bookingUrl,
@@ -36,7 +33,6 @@ export function BookingRequestEmail({
       appName={appName}
       footer={`Sent by ${appName} because this address is set to hear about new form responses for ${organizationName}.`}
       preview={`New response from ${customer} on ${formName}`}
-      sender={{ logoUrl: organizationLogoUrl, name: organizationName }}
     >
       <EmailText>
         <strong>{customer}</strong> filled in {formName} for {organizationName}.

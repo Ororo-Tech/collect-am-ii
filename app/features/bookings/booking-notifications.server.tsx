@@ -42,7 +42,7 @@ export async function notifyNewBooking({
   const booking = await prisma.bookingRequest.findUnique({
     include: {
       organization: {
-        select: { id: true, imageUrl: true, name: true, slug: true },
+        select: { id: true, name: true, slug: true },
       },
       source: {
         include: {
@@ -103,7 +103,6 @@ export async function notifyNewBooking({
             bookingUrl={`${appUrl}${path}`}
             details={summary}
             formName={source.name}
-            organizationLogoUrl={organization.imageUrl}
             organizationName={organization.name}
           />
         ),
