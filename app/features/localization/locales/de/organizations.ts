@@ -236,11 +236,11 @@ export default {
             "Lass dein Team gemeinsam mit dir Zahlungen und Dokumente verwalten.",
           title: "Lade dein Team ein",
         },
-        workflow: {
-          action: "Workflow erstellen",
+        template: {
+          action: "Vorlage wählen",
           detail:
-            "Lege die Schritte fest, die jeder Verkauf durchläuft, vom Angebot bis zum Beleg. Starte mit einem fertigen Workflow.",
-          title: "Erstelle einen Workflow",
+            "Kunden erhalten sie nach der Zahlung per E-Mail. Starte mit einer unserer Vorlagen.",
+          title: "Wähle eine Quittungsvorlage",
         },
       },
       title: "Einrichtung",

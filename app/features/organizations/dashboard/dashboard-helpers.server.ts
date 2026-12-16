@@ -36,8 +36,8 @@ export type DashboardActivity =
  * Whether the organization has done the steps the first-run checklist lists.
  */
 async function getSetupProgress(organizationId: string) {
-  const [workflows, sales, payments, members, letterheads] = await Promise.all([
-    prisma.workflow.count({ where: { organizationId } }),
+  const [templates, sales, payments, members, letterheads] = await Promise.all([
+    prisma.template.count({ where: { organizationId } }),
     prisma.deal.count({ where: { organizationId } }),
     prisma.payment.count({
       where: {
@@ -60,7 +60,7 @@ async function getSetupProgress(organizationId: string) {
     hasLetterhead: letterheads > 0,
     hasPayment: payments > 0,
     hasTeammates: members > 1,
-    hasWorkflow: workflows > 0,
+    hasTemplate: templates > 0,
   };
 }
 

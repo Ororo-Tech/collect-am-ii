@@ -53,12 +53,12 @@ export function SetupChecklist({
       }),
     },
     {
-      done: setup.hasWorkflow,
-      key: "workflow",
-      actionKey: "steps.workflow.action",
-      detailKey: "steps.workflow.detail",
-      titleKey: "steps.workflow.title",
-      to: href("/organizations/:organizationSlug/workflows/new", {
+      done: setup.hasTemplate,
+      key: "template",
+      actionKey: "steps.template.action",
+      detailKey: "steps.template.detail",
+      titleKey: "steps.template.title",
+      to: href("/organizations/:organizationSlug/documents", {
         organizationSlug,
       }),
     },
