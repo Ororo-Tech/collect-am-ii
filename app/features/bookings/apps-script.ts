@@ -10,7 +10,7 @@ export function buildAppsScript(endpointUrl: string) {
 // 1. Project Settings → Script Properties → Add script property:
 //    ${APPS_SCRIPT_KEY_PROPERTY} = your Sequai API key (sk_live_…)
 // 2. Triggers → Add trigger: sendToSequai, From form, On form submit.
-var COLLECT_AM_URL = '${endpointUrl}';
+var SEQUAI_URL = '${endpointUrl}';
 
 function sendToSequai(e) {
   post(e.response);
@@ -31,7 +31,7 @@ function post(response) {
       answer: r.getResponse()
     };
   });
-  var res = UrlFetchApp.fetch(COLLECT_AM_URL, {
+  var res = UrlFetchApp.fetch(SEQUAI_URL, {
     method: 'post',
     contentType: 'application/json',
     headers: { '${APPS_SCRIPT_KEY_PROPERTY}': key },

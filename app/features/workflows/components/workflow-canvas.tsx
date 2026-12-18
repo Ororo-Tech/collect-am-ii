@@ -57,7 +57,7 @@ type GestureEvent = UIEvent & {
   clientX: number;
   clientY: number;
 };
-const DRAG_TYPE = "application/x-collectam-step";
+const DRAG_TYPE = "application/x-sequai-step";
 const KINDS = ["document", "payment", "receipt", "cautionRefund"] as const;
 
 type Row = { kind: "step" | "gate"; stepIndex: number; lane: StepLane };

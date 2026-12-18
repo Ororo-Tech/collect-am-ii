@@ -26,7 +26,7 @@ export function loader() {
 
 /**
  * Receives one booking form response, sent by the form's Apps Script with the
- * organization's API key in the `collect-am-api-key` header. Safe to send the
+ * organization's API key in the `sequai-api-key` header. Safe to send the
  * same response again: the second time returns the first booking.
  */
 export async function action({ request, params, context }: Route.ActionArgs) {

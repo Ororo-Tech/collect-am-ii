@@ -18,7 +18,7 @@ import { createContext, useContext } from "react";
 /** The app's primary colour, as hex for email clients. */
 export const EMAIL_PRIMARY = "#153F32";
 
-const LOGO_URL = "https://collect-am.orololuwa.dev/sequai-logo-email.png";
+const LOGO_URL = "https://sequai.app/sequai-logo-email.png";
 
 const colors = {
   border: "#DDE9DF",

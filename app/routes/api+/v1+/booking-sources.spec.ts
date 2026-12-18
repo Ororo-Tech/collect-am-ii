@@ -129,7 +129,7 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
         responseId: "response-1",
         submittedAt: "2026-12-09T10:15:00.000Z",
       },
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
 
@@ -191,6 +191,29 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
     }
   });
 
+  test("given: the old collect-am-api-key header, should: still accept it, so scripts set up earlier keep working", async () => {
+    const { apiKey, source } = await setup();
+    const body = {
+      answers: bookingAnswers(),
+      responseId: "response-legacy-header",
+      submittedAt: "2026-12-09T10:15:00.000Z",
+    };
+
+    const oldName = await post({
+      body,
+      headers: { "collect-am-api-key": apiKey },
+      sourceId: source.id,
+    });
+    const wrongKey = await post({
+      body: { ...body, responseId: "response-legacy-header-2" },
+      headers: { "collect-am-api-key": "sk_live_not-a-real-key" },
+      sourceId: source.id,
+    });
+
+    expect(statusOf(oldName)).toEqual(201);
+    expect(statusOf(wrongKey)).toEqual(401);
+  });
+
   test("given: the same response twice, should: keep one booking and say it was a duplicate", async () => {
     const { apiKey, source } = await setup();
     const body = {
@@ -201,12 +224,12 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
 
     const first = await post({
       body,
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
     const second = await post({
       body,
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
 
@@ -269,7 +292,7 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
         responseId: "r",
         submittedAt: "2026-12-09T10:15:00.000Z",
       },
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: otherSource.id,
     });
 
@@ -290,7 +313,7 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
         responseId: "r",
         submittedAt: "2026-12-09T10:15:00.000Z",
       },
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
 
@@ -305,12 +328,12 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
 
     const notJson = await post({
       body: "{",
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
     const missing = await post({
       body: { answers: [] },
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
 
@@ -340,7 +363,7 @@ describe("/api/v1/booking-sources/:sourceId/responses route action", () => {
         responseId: "legacy",
         submittedAt: "2026-12-09T10:15:00.000Z",
       },
-      headers: { "collect-am-api-key": apiKey },
+      headers: { "sequai-api-key": apiKey },
       sourceId: source.id,
     });
 

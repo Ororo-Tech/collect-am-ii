@@ -235,7 +235,7 @@ describe("bookings routes", () => {
     expect(page.data.script).toContain(
       `/api/v1/booking-sources/${source.id}/responses`,
     );
-    expect(page.data.script).toContain("collect-am-api-key");
+    expect(page.data.script).toContain("sequai-api-key");
   });
 
   test("given: more than five extra emails, should: refuse to save", async () => {

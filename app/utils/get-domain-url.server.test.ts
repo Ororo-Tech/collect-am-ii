@@ -10,11 +10,11 @@ describe("getDomainUrl()", () => {
   });
 
   test("given: a request forwarded over HTTPS by a proxy, should: return https", () => {
-    const request = new Request("http://collect-am.orololuwa.dev/login", {
+    const request = new Request("http://sequai.app/login", {
       headers: { "X-Forwarded-Proto": "https" },
     });
 
-    expect(getDomainUrl(request)).toEqual("https://collect-am.orololuwa.dev");
+    expect(getDomainUrl(request)).toEqual("https://sequai.app");
   });
 
   test("given: a list of forwarded protocols, should: use the first one", () => {
