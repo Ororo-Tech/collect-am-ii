@@ -67,7 +67,7 @@ Clone the app:
 ```bash
 sudo mkdir -p /srv/collect-am
 sudo chown "$USER": /srv/collect-am
-git clone --branch dev https://github.com/Orololuwa/collect-am-ii.git /srv/collect-am
+git clone --branch dev https://github.com/Ororo-Tech/sequai.git /srv/collect-am
 cd /srv/collect-am
 ```
 
@@ -226,9 +226,10 @@ cd /srv/collect-am && git checkout -- . && git checkout dev && git pull --ff-onl
 ```
 
 The repository is public, so the server fetches it over HTTPS with no
-credentials and no GitHub deploy key. (The repo was renamed to
-`Orololuwa/collect-am-ii`; point an older checkout at the new URL with
-`git remote set-url origin https://github.com/Orololuwa/collect-am-ii.git`.)
+credentials and no GitHub deploy key. (The repo is now
+`Ororo-Tech/sequai`; GitHub redirects the old names, but point an older
+checkout at the new URL with
+`git remote set-url origin https://github.com/Ororo-Tech/sequai.git`.)
 
 If you make it private, give the server read access with a GitHub deploy key:
 create a second key on the server, add its `.pub` under the repo's Settings →
