@@ -202,7 +202,7 @@ the server and:
 3. waits for `collect-am-app` to report healthy, printing its logs if not,
 4. prunes old images,
 
-then checks https://collect-am.orololuwa.dev answers. Deploys run one at a
+then checks https://sequai.app answers. Deploys run one at a
 time, under the `development` GitHub environment.
 
 ### One-time setup

@@ -1,6 +1,6 @@
 name: Deploy
 
-# Deploys a commit of `dev` to the dev server (https://collect-am.orololuwa.dev)
+# Deploys a commit of `dev` to the dev server (https://sequai.app)
 # when it is pushed or merged. Lint, types, tests and commitlint already ran on
 # the pull request (ci.yml), so this only deploys.
 on:
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: development
-      url: https://collect-am.orololuwa.dev
+      url: https://sequai.app
     concurrency:
       group: deploy-development
       cancel-in-progress: false
@@ -101,8 +101,8 @@ jobs:
       - name: 🩺 Check the site
         run: |
           for attempt in $(seq 1 10); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://collect-am.orololuwa.dev/ || true)
-            if [ "$code" = "200" ]; then echo "✔ https://collect-am.orololuwa.dev is up"; exit 0; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://sequai.app/ || true)
+            if [ "$code" = "200" ]; then echo "✔ https://sequai.app is up"; exit 0; fi
             echo "Attempt $attempt: HTTP $code"; sleep 6
           done
           exit 1
