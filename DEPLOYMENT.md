@@ -10,7 +10,7 @@ internet ──443──▶ caddy (proxy project) ──(web network)──▶ c
 
 |                |                                                     |
 | -------------- | --------------------------------------------------- |
-| URL            | https://collect-am.orololuwa.dev                    |
+| URL            | https://sequai.app                                  |
 | Checkout       | `/srv/collect-am`                                   |
 | Compose project| `collect-am` (from the folder name)                 |
 | Containers     | `collect-am-db`, `collect-am-app`                   |
@@ -30,24 +30,23 @@ with `docker network create web` (`npm run db:up` doesn't need it).
 
 1. **Push the code.** The server deploys the `dev` branch from GitHub, so
    commit and push `dev`.
-2. **DNS.** Add an `A` record `collect-am.orololuwa.dev` → the VPS's IPv4
-   address (and an `AAAA` record if the VPS has IPv6), set up the same way as
-   `orololuwa.dev`. Caddy gets a Let's Encrypt certificate for it; if the
-   domain's DNS is on Cloudflare, keep the record **DNS only** (grey cloud), as
-   for `orololuwa.dev`, so the certificate challenge reaches Caddy. `.dev` sites
-   only work over HTTPS.
-3. **Auth0** (Applications → CollectAm → Settings):
-   - **Allowed Callback URLs:** add `https://collect-am.orololuwa.dev/auth/callback`
+2. **DNS.** Add an `A` record `sequai.app` → the VPS's IPv4 address (and an
+   `AAAA` record if the VPS has IPv6; a stale one pointing elsewhere breaks
+   TLS). Caddy gets a Let's Encrypt certificate for it. On Cloudflare the
+   record can be proxied (orange cloud) or **DNS only**; Caddy's certificate
+   works either way. `.app` sites only work over HTTPS.
+3. **Auth0** (Applications → Sequai → Settings). The full tenant setup is in
+   [auth0/README.md](./auth0/README.md); for this server:
+   - **Allowed Callback URLs:** `https://sequai.app/auth/callback`
      (keep `http://localhost:3001/auth/callback` for local dev).
-   - The passwordless email template is in [auth0/](./auth0/README.md).
 4. **Stripe** (Developers → Webhooks), add endpoints:
-   - `https://collect-am.orololuwa.dev/api/v1/stripe/webhooks` (billing).
+   - `https://sequai.app/api/v1/stripe/webhooks` (billing).
      Its signing secret is `STRIPE_WEBHOOK_SECRET`.
-   - `https://collect-am.orololuwa.dev/api/v1/stripe/webhooks/checkout`
+   - `https://sequai.app/api/v1/stripe/webhooks/checkout`
      (checkout payments). Its signing secret is `STRIPE_WEBHOOK_SECRET_CHECKOUT`;
      without it the app falls back to `STRIPE_WEBHOOK_SECRET`.
 5. **Paystack** (Settings → API Keys & Webhooks): set the webhook URL to
-   `https://collect-am.orololuwa.dev/api/v1/paystack/webhooks/checkout`.
+   `https://sequai.app/api/v1/paystack/webhooks/checkout`.
 
 ## 2. Server setup (once)
 
@@ -95,7 +94,7 @@ Then edit `.env`:
 | `POSTGRES_DB` | `collectam` |
 | `POSTGRES_PORT` | `5434` (5433 is taken by Eleven's database) |
 | `DATABASE_URL` | `postgresql://collectam:<password>@localhost:5434/collectam` (for tools on the host; the container gets its own `db:5432` URL from compose) |
-| `APP_URL` | `https://collect-am.orololuwa.dev` |
+| `APP_URL` | `https://sequai.app` |
 | `COOKIE_SECRET` | a generated secret |
 | `HONEYPOT_SECRET` | a generated secret |
 | `DEAL_LINK_SECRET` | a generated secret. Signs the deal share links sent to customers. Optional (falls back to `COOKIE_SECRET`), but set it so rotating the cookie secret doesn't break links customers already have. Changing it makes every share link stop working. |
@@ -161,8 +160,9 @@ In Caddy's folder (the `proxy` compose project), add this block to its
 `Caddyfile`, after `orololuwa.dev`:
 
 ```caddyfile
-# ── CollectAm ──
-collect-am.orololuwa.dev {
+# ── Sequai ──
+# (the container is still named collect-am-app)
+sequai.app {
         encode zstd gzip
         reverse_proxy collect-am-app:3001
 }
@@ -186,7 +186,7 @@ by replacing the file, and the container then keeps seeing the old one; if
 of `reload`.
 
 Caddy fetches the certificate on the first request; open
-https://collect-am.orololuwa.dev and sign in. Ports 80 and 443 must be open
+https://sequai.app and sign in. Ports 80 and 443 must be open
 (`sudo ufw status`); Caddy needs 80 for the certificate challenge.
 
 ## Continuous deployment
@@ -321,10 +321,11 @@ docker compose exec -T db sh -c 'pg_restore --clean --if-exists --no-owner -U "$
 - **"network web declared as external, but could not be found":** run
   `docker network create web`.
 - **Auth0 "Callback URL mismatch":** add
-  `https://collect-am.orololuwa.dev/auth/callback` to Allowed Callback URLs.
-- **Certificate errors:** check DNS points at the VPS (`dig +short
-  collect-am.orololuwa.dev`) and that port 80 is reachable, then
-  `docker compose logs --tail=50 caddy` in Caddy's folder. With Cloudflare
-  DNS, the record must be DNS only (grey cloud).
+  `https://sequai.app/auth/callback` to Allowed Callback URLs.
+- **Certificate errors (Cloudflare 525):** check DNS points at the VPS (`dig
+  +short sequai.app`), that ports 80 and 443 are reachable, and that Caddy has
+  actually loaded the block (`docker compose exec caddy caddy reload ...`),
+  then `docker compose logs --tail=50 caddy | grep -i sequai` in Caddy's
+  folder.
 - **PDF generation fails:** look for Puppeteer errors in `docker compose logs
   app`; PDF rendering needs roughly 1 GB of free memory.

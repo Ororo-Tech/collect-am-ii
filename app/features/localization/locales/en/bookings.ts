@@ -524,7 +524,7 @@ export default {
       step1: "Open the form in Google Forms, then Extensions → Apps Script.",
       step2: "Replace what's in the editor with the script below and save.",
       step3:
-        "Project Settings → Script Properties → add collect-am-api-key with your API key as the value.",
+        "Project Settings → Script Properties → add sequai-api-key with your API key as the value.",
       step4: "Triggers → Add trigger: sendToSequai, From form, On form submit.",
       step5:
         "Submit a test response. It shows up in Forms within a few seconds.",

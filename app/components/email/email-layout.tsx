@@ -18,7 +18,14 @@ import { createContext, useContext } from "react";
 /** The app's primary colour, as hex for email clients. */
 export const EMAIL_PRIMARY = "#153F32";
 
-const LOGO_URL = "https://collect-am.orololuwa.dev/sequai-logo-email.png";
+/**
+ * The app's logo, served by the app itself so a domain change only needs a new
+ * `APP_URL`. Email clients fetch it from the internet, so on localhost it
+ * shows as a missing image: fine for development.
+ */
+function appLogoUrl() {
+  return `${(process.env.APP_URL ?? "").replace(/\/$/, "")}/sequai-logo-email.png`;
+}
 
 const colors = {
   border: "#DDE9DF",
@@ -124,7 +131,7 @@ function AppHeader({ appName }: { appName: string }) {
       <Img
         alt={appName}
         height="40"
-        src={LOGO_URL}
+        src={appLogoUrl()}
         style={{ display: "block" }}
         width="96"
       />
@@ -144,7 +151,7 @@ function PoweredBy({ appName }: { appName: string }) {
       <Img
         alt={appName}
         height="30"
-        src={LOGO_URL}
+        src={appLogoUrl()}
         style={{ display: "block", margin: "0 auto" }}
         width="72"
       />

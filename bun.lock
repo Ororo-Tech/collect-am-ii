@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "collectam",
+      "name": "sequai",
       "dependencies": {
         "@anthropic-ai/sdk": "1.13.0",
         "@conform-to/react": "1.14.0",

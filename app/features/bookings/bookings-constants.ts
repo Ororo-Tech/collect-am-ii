@@ -18,4 +18,4 @@ export const DELETE_BOOKING_FORM_INTENT = "deleteBookingForm";
 export const SET_BOOKING_STATUS_INTENT = "setBookingStatus";
 
 /** The script property the Apps Script reads the API key from. */
-export const APPS_SCRIPT_KEY_PROPERTY = "collect-am-api-key";
+export const APPS_SCRIPT_KEY_PROPERTY = "sequai-api-key";

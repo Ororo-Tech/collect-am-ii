@@ -1,5 +1,5 @@
 /** Fired on window to open the assistant panel and ask it something. */
-export const ASK_ASSISTANT_EVENT = "collectam:ask-assistant";
+export const ASK_ASSISTANT_EVENT = "sequai:ask-assistant";
 
 export type AskAssistantDetail = { message: string };
 

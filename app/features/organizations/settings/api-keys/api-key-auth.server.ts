@@ -4,16 +4,26 @@ import type { Organization } from "~/generated/client";
 import { prisma } from "~/utils/database.server";
 
 /** The header Google Apps Script and other outside callers send the key in. */
-export const API_KEY_HEADER = "collect-am-api-key";
+export const API_KEY_HEADER = "sequai-api-key";
 
 /**
- * Extracts the API key from the `collect-am-api-key` header, or from the
- * Authorization header as "Bearer sk_live_..." or "sk_live_...".
+ * The header the product used under its old name. Scripts that were set up
+ * back then still send it, so it keeps working.
+ */
+const LEGACY_API_KEY_HEADER = "collect-am-api-key";
+
+/**
+ * Extracts the API key from the `sequai-api-key` header (or the old
+ * `collect-am-api-key` one), or from the Authorization header as
+ * "Bearer sk_live_..." or "sk_live_...".
  * @param request - The incoming request
  * @returns The API key string or null if not found
  */
 function extractApiKeyFromHeader(request: Request): string | null {
-  const keyHeader = request.headers.get(API_KEY_HEADER)?.trim();
+  const keyHeader = (
+    request.headers.get(API_KEY_HEADER) ??
+    request.headers.get(LEGACY_API_KEY_HEADER)
+  )?.trim();
   if (keyHeader) {
     return keyHeader;
   }
@@ -87,7 +97,7 @@ export async function authenticateApiKey(
         error: {
           code: "missing_api_key",
           message:
-            "API key is required. Send it in the collect-am-api-key header, or in the Authorization header as 'Bearer sk_live_...'.",
+            "API key is required. Send it in the sequai-api-key header, or in the Authorization header as 'Bearer sk_live_...'.",
         },
       }),
       {

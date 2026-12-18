@@ -542,7 +542,7 @@ export default {
       step2:
         "Ersetze den Inhalt des Editors durch das Skript unten und speichere.",
       step3:
-        "Projekteinstellungen → Skripteigenschaften → füge collect-am-api-key mit deinem API-Schlüssel als Wert hinzu.",
+        "Projekteinstellungen → Skripteigenschaften → füge sequai-api-key mit deinem API-Schlüssel als Wert hinzu.",
       step4:
         "Trigger → Trigger hinzufügen: sendToSequai, Aus Formular, Beim Senden des Formulars.",
       step5:
