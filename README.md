@@ -76,8 +76,8 @@ something breaks.
 Get the code:
 
 ```bash
-git clone https://github.com/Ororo-Tech/collect-am-ii.git
-cd collect-am-ii
+git clone https://github.com/Ororo-Tech/sequai.git
+cd sequai
 ```
 
 ### Installation
